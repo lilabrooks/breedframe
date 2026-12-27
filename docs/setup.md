@@ -12,7 +12,7 @@ From the repository root, run:
 sh scripts/setup.sh
 ```
 
-Wait for **Setup complete** before continuing. Setup installs locked Python dependencies, the pinned Ollama 0.34.0 runtime, `qwen3:4b` (Q4_K_M, about 2.5 GB), the pinned ViT checkpoint (about 344 MB), and the attributed demo/evaluation photos. It verifies the controller's reviewed digest, classifier label configuration, and downloaded processor against the committed test fixture.
+Wait for **Setup complete** before continuing. Setup installs locked Python dependencies, the pinned Ollama 0.40.26 runtime, `qwen3:4b` (Q4_K_M, about 2.5 GB), the pinned ViT checkpoint (about 344 MB), and the attributed demo/evaluation photos. It verifies the controller's reviewed digest, classifier label configuration, and downloaded processor against the committed test fixture.
 
 Setup selects Python **3.11** from [`.python-version`](../.python-version) and installs into **`.venv/`**. Startup, demo, evaluation and Python helper commands use that environment explicitly. If you previously set `UV_PROJECT_ENVIRONMENT` for checks, run `unset UV_PROJECT_ENVIRONMENT` before setup; setup rejects a different environment path before downloading anything. A successful custom-environment test run does not install the app's dependencies into `.venv/`.
 
@@ -30,6 +30,19 @@ sh scripts/start.sh
 ```
 
 Keep that terminal running. Open [BreedFrame](http://127.0.0.1:8765) and wait for **LOCAL MODELS READY**. Choose your own photo or an explicit demo to start Scout. The first real classification loads the ViT into its worker, so it can take longer than later classifications.
+
+## Upgrading an existing installation
+
+Stop BreedFrame and its Ollama server before upgrading. Run `sh scripts/setup.sh` to refresh the bundled runtime and default assets. To update only the Apple Silicon runtime, use `sh scripts/install_ollama.sh`. It skips a matching executable and verifies the release archive and new executable before replacing the runtime directory.
+
+The default `qwen3:4b` digest is unchanged. If you use the optional `qwen3.5:4b` controller, download its new Apple Silicon MLX build (about 4 GB) separately after the runtime upgrade:
+
+```sh
+sh scripts/download_controller.sh qwen3.5:4b
+BREEDFRAME_CONTROLLER=qwen3.5:4b sh scripts/start.sh
+```
+
+BreedFrame checks the exact digest reported by Ollama before each decision. The previous Qwen3.5 package and the alternative llama.cpp build have different digests. Neither is accepted for this pin. Omit `BREEDFRAME_CONTROLLER` to use the default.
 
 ## Later sessions
 

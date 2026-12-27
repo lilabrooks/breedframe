@@ -20,7 +20,7 @@ done
 PYTHONPATH=. .venv/bin/python - "$model_name" <<'PY'
 import httpx
 import sys
-from breedframe.config import CONTROLLER_MODELS
+from breedframe.model_identity import check_installed_model
 model = sys.argv[1]
 with httpx.Client(trust_env=False, timeout=1800) as client:
     response = client.post('http://127.0.0.1:11435/api/pull', json={'model': model, 'stream': False})
@@ -28,8 +28,8 @@ with httpx.Client(trust_env=False, timeout=1800) as client:
     result = response.json()
     if result.get('status') != 'success':
         raise SystemExit(str(result))
-    tags = client.get('http://127.0.0.1:11435/api/tags').json()['models']
-    if not any(m['name'] == model and m['digest'] == CONTROLLER_MODELS[model] for m in tags):
-        raise SystemExit('Downloaded model differs from the reviewed digest. Do not run it as this comparison.')
+    tags = client.get('http://127.0.0.1:11435/api/tags')
+    tags.raise_for_status()
+    check_installed_model(model, tags.json()['models'])
 print('Downloaded and verified', model)
 PY

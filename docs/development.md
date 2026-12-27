@@ -123,7 +123,7 @@ The frozen paired outputs predate the explicit selected-region action guard and 
 
 ## Explicit local controller selection
 
-The default is `qwen3:4b`. After ordinary setup, the reviewed candidate can be downloaded explicitly:
+The default is `qwen3:4b`. After ordinary setup, the optional Apple Silicon MLX build of `qwen3.5:4b` can be downloaded explicitly:
 
 ```sh
 sh scripts/download_controller.sh qwen3.5:4b
@@ -134,4 +134,4 @@ The download script uses a temporary loopback server on port 11435 and verifies 
 
 The launcher, health endpoint and controller verify the selected model's pinned identity. Saved model events include the requested/returned name, digest, text-only request hash, token counts and loading duration. The memory sampler attributes residency to the selected model and retains the full loaded-model inventory. Raw requests are saved only by the explicit public-development probe.
 
-For the fixed candidate comparison, set the same environment variable before `scripts/evaluate_pairs.py`. Each output must be a new path. The comparison's committed protocol and source snapshots are in `docs/evidence/controller-comparison/`. These public fixtures have already been observed; they are not a fresh holdout for future tuning.
+For a new development comparison, set the same environment variable before `scripts/evaluate_pairs.py`. Each output must be a new path. The historical comparison in `docs/evidence/controller-comparison/` used Ollama 0.34.0 and an earlier Qwen3.5 digest. Its results do not measure the current build. These public fixtures have already been observed and cannot serve as a fresh holdout for future tuning.

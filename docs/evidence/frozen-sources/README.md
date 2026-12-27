@@ -10,14 +10,14 @@ The original runners deliberately reject changed sources. Do not bypass their gu
 
 ```sh
 experiment_copy=$(mktemp -d /tmp/breedframe-historical.XXXXXX)
-git archive HEAD | tar -x -C "$experiment_copy"
+git archive 38f603877a381e73b5f1d2e3837c2d84be474350 | tar -x -C "$experiment_copy"
 cp -R docs/evidence/frozen-sources/scripts "$experiment_copy/"
 cp -R docs/evidence/frozen-sources/breedframe "$experiment_copy/"
 ln -s "$PWD/data" "$experiment_copy/data"
 ln -s "$PWD/models" "$experiment_copy/models"
-experiment_python="$PWD/.venv/bin/python"
 cd "$experiment_copy"
-PYTHONPATH=. "$experiment_python" - <<'PY'
+uv sync --locked --no-dev --python 3.11
+PYTHONPATH=. .venv/bin/python - <<'PY'
 import json
 from pathlib import Path
 from scripts import evaluate_new_identities as identities
@@ -33,7 +33,7 @@ print("Registered inputs match; saved case outcomes reproduced without inference
 PY
 ```
 
-Run from a committed repository with the original local data, weights and pinned Python environment available. The symlinks expose those local inputs to the disposable copy; they do not download anything. A fresh public clone lacks the ignored inputs and cannot run this check unaided. The check reads inputs and recomputes reports from stored predictions; it does not call models or overwrite historical verification records. It leaves the temporary copy available for inspection.
+Use a checkout containing the original public commit and the ignored local data and classifier weights. The archive restores the registered controller code and lockfile. The symlinks expose local inputs to the disposable copy. The isolated Python environment may download historical packages. The check recomputes reports from stored predictions without calling models or overwriting historical records. It leaves the temporary copy available for inspection.
 
 ## Excluded page captures
 

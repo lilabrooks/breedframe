@@ -6,7 +6,7 @@ import pytest
 from breedframe import controller as module
 from breedframe.config import CONTROLLER_MODELS
 from breedframe.controller import Controller
-from breedframe.model_identity import verify_controller
+from breedframe.model_identity import check_installed_model, verify_controller
 from breedframe.store import Store
 from test_agent import textured_photo
 
@@ -62,6 +62,29 @@ def test_wrong_installed_digest_prevents_inference(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="digest changed"):
         Controller(model).choose(Store(tmp_path).create(textured_photo()), 6)
     assert requests == []
+
+
+@pytest.mark.parametrize("model", CONTROLLER_MODELS)
+def test_controller_rechecks_tag_between_decisions(tmp_path, monkeypatch, model):
+    case = Store(tmp_path).create(textured_photo())
+    controller = Controller(model)
+    original_client = httpx.Client
+    requests = []
+    transport = transport_for(model, requests)
+    monkeypatch.setattr(module.httpx, "Client", lambda **kw: original_client(transport=transport, **kw))
+    controller.choose(case, 6)
+    transport = transport_for(model, requests, digest="replaced")
+    with pytest.raises(ValueError, match="digest changed"):
+        controller.choose(case, 5)
+    assert len(requests) == 1
+
+
+def test_missing_or_ambiguous_tag_is_rejected():
+    model = "qwen3.5:4b"
+    pinned = {"name": model, "digest": CONTROLLER_MODELS[model]}
+    for tags in ([], [{"name": model}], [pinned, {"name": model, "digest": "different"}]):
+        with pytest.raises(ValueError, match="No substitution"):
+            check_installed_model(model, tags)
 
 
 def test_returned_model_mismatch_is_rejected(tmp_path, monkeypatch):
