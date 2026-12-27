@@ -33,7 +33,7 @@ Keep that terminal running. Open [BreedFrame](http://127.0.0.1:8765) and wait fo
 
 ## Upgrading an existing installation
 
-Stop BreedFrame and its Ollama server before upgrading. Run `sh scripts/setup.sh` to refresh the bundled runtime and default assets. To update only the Apple Silicon runtime, use `sh scripts/install_ollama.sh`. It skips a matching executable and verifies the release archive and new executable before replacing the runtime directory.
+Stop BreedFrame and its Ollama server before upgrading. If you exported `BREEDFRAME_CONTROLLER`, run `unset BREEDFRAME_CONTROLLER` so setup verifies the default model. Run `sh scripts/setup.sh` to refresh the bundled runtime and default assets. To update only the Apple Silicon runtime, use `sh scripts/install_ollama.sh`. It skips a matching executable and verifies the release archive and new executable before replacing the runtime directory.
 
 The default `qwen3:4b` digest is unchanged. If you use the optional `qwen3.5:4b` controller, download its new Apple Silicon MLX build (about 4 GB) separately after the runtime upgrade:
 
@@ -57,15 +57,18 @@ If the app is reachable but its models are unavailable, a setup panel identifies
 | Message or symptom | What to do |
 |---|---|
 | Ollama is not running or reachable | Keep the startup terminal open. If it exited, run `sh scripts/start.sh` and inspect any terminal error. |
-| Model missing or version does not match | An Ollama server already on port 11434 may use a different model directory. Stop that server from its own terminal, then rerun `sh scripts/setup.sh` and `sh scripts/start.sh` so BreedFrame can use its project-local store. |
+| Ollama is using a different model directory | Stop the other server on port 11434 from its own terminal. Restart BreedFrame with `sh scripts/start.sh` to use the project-local store. |
+| Default `qwen3:4b` is missing or its digest changed | Stop BreedFrame and follow the default controller repair steps below. |
+| Optional `qwen3.5:4b` is missing or its digest changed | Setup downloads only the default controller. Follow the [upgrade steps](#upgrading-an-existing-installation) to download the MLX build separately and restart with `BREEDFRAME_CONTROLLER=qwen3.5:4b`. If the digest still differs, keep the pin intact and use the default controller until the new package is reviewed. |
 | Vision files missing, incomplete, or unreadable | Rerun `sh scripts/setup.sh` online and let it finish. The required files belong in `models/vit/`. Preserve the terminal error if setup still fails. |
 | Scout can’t reach the local app | Restart with `sh scripts/start.sh`, reopen the local page, then choose **Check again**. Cases remain on disk, but browsing them requires the app server. |
 | Setup download fails | Restore internet access and check available disk space, then rerun setup. Readiness checks never pull models themselves. |
 | Processor fixture drift | Keep the reported field names. Check that the pinned model revision and repository fixture belong to the same checkout; follow the [fixture review procedure](../tests/fixtures/vit/README.md) before changing either. |
 
-To explicitly repair the default controller download after the bundled runtime has been installed:
+To repair the default controller after installing the bundled runtime, stop BreedFrame and run these commands from the repository root.
 
 ```sh
+unset BREEDFRAME_CONTROLLER
 sh scripts/download_controller.sh qwen3:4b
 sh scripts/start.sh
 ```
