@@ -88,7 +88,7 @@ RSS and process footprint sample the probe, classifier child, project-local Olla
 
 ## Local use
 
-After normal project setup, explicitly install and select the candidate with:
+The commands below select the current Qwen3.5 package. The [runtime and model pins](setup.md#upgrading-an-existing-installation) have changed since this experiment. The results above apply only to the versions recorded here.
 
 ```sh
 sh scripts/download_controller.sh qwen3.5:4b
@@ -97,7 +97,7 @@ BREEDFRAME_CONTROLLER=qwen3.5:4b sh scripts/start.sh
 
 The downloader uses a temporary local server on port 11435, checks the reviewed digest, then exits. The application uses the existing offline inference policy. Stop a running app before starting another. Omit the environment variable to use Qwen3 4B. Unknown, missing or changed model identities fail visibly; the application does not substitute another controller.
 
-To reproduce a development comparison with a new output path:
+To run a new development comparison with the current pins:
 
 ```sh
 BREEDFRAME_CONTROLLER=qwen3.5:4b PYTHONPATH=. .venv/bin/python scripts/evaluate_pairs.py --split development --mode policy --output data/my-qwen35-development.json

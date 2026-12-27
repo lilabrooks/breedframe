@@ -11,14 +11,10 @@ if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   exit 1
 fi
 command -v uv >/dev/null || { echo 'Install uv first: https://docs.astral.sh/uv/getting-started/installation/' >&2; exit 1; }
-mkdir -p .runtime/ollama models data
+mkdir -p .runtime models data
 export UV_CACHE_DIR="$PWD/.runtime/uv-cache"
 uv sync --locked --python "$(cat .python-version)"
-if [ ! -x .runtime/ollama/ollama ]; then
-  curl -fL https://github.com/ollama/ollama/releases/download/v0.34.0/ollama-darwin.tgz -o .runtime/ollama-darwin.tgz
-  echo 'dd12b00bcce2d6551178e67ada90d5af9f75bdb54a118b96655250fa3e8ef734  .runtime/ollama-darwin.tgz' | shasum -a 256 -c -
-  tar xzf .runtime/ollama-darwin.tgz -C .runtime/ollama
-fi
+sh scripts/install_ollama.sh
 HF_HOME="$PWD/.runtime/huggingface" .venv/bin/python scripts/download_classifier.py
 .venv/bin/python scripts/check_processor.py
 .venv/bin/python scripts/prepare_images.py

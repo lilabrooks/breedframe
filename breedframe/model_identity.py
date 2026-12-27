@@ -13,7 +13,15 @@ def verify_controller(model=CONTROLLER, client=None):
             return verify_controller(model, connection)
     response = client.get(OLLAMA_URL + "/api/tags")
     response.raise_for_status()
-    installed = next((m for m in response.json()["models"] if m["name"] == model), None)
-    if not installed or installed["digest"] != CONTROLLER_MODELS[model]:
+    return check_installed_model(model, response.json()["models"])
+
+
+def check_installed_model(model, models):
+    matches = [m for m in models if m["name"] == model]
+    if (
+        model not in CONTROLLER_MODELS
+        or len(matches) != 1
+        or matches[0].get("digest") != CONTROLLER_MODELS[model]
+    ):
         raise ValueError(f"Pinned controller {model} is unavailable or its digest changed. No substitution.")
-    return dict(model=model, digest=installed["digest"], details=installed.get("details", {}))
+    return dict(model=model, digest=matches[0]["digest"], details=matches[0].get("details", {}))

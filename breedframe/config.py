@@ -8,7 +8,7 @@ OLLAMA_URL = "http://127.0.0.1:11434"
 CONTROLLER = os.environ.get("BREEDFRAME_CONTROLLER", "qwen3:4b")
 CONTROLLER_MODELS = {
     "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
-    "qwen3.5:4b": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+    "qwen3.5:4b": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
 }
 if CONTROLLER not in CONTROLLER_MODELS:
     raise ValueError("BREEDFRAME_CONTROLLER must name a reviewed, pinned local controller.")

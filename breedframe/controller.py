@@ -26,14 +26,13 @@ class Controller:
         if model not in CONTROLLER_MODELS:
             raise ValueError("Unknown controller; choose a reviewed local model.")
         self.model = model
-        self.identity = None
         self.last_request = None
 
     def choose(self, case, remaining, timeout=CONTROLLER_TIMEOUT):
         state, schema = decision_context(case, remaining)
         with httpx.Client(timeout=timeout, trust_env=False) as client:
-            if self.identity is None:
-                self.identity = verify_controller(self.model, client)
+            # A local tag can be replaced while this controller stays alive.
+            identity = verify_controller(self.model, client)
             request = dict(
                 model=self.model,
                 messages=[
@@ -71,7 +70,7 @@ class Controller:
             {
                 "model": self.model,
                 "returned_model": payload["model"],
-                "digest": self.identity["digest"],
+                "digest": identity["digest"],
                 "request_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest(),
                 "image_count": sum(len(m.get("images", [])) for m in request["messages"]),
                 "think": request["think"],
