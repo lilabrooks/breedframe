@@ -2,6 +2,10 @@
 
 Status: Implemented for the prototype; model work closed on 2026-09-12. This records the implementation and closeout without claiming a separate formal owner acceptance.
 
+## Maintenance note
+
+[PR #55](https://github.com/lilabrooks/breedframe/pull/55) upgraded the bundled runtime to Ollama 0.40.26 and refreshed the optional Qwen3.5 4B package for Apple Silicon MLX. Qwen3 4B remains the default. The controller now verifies the selected model's digest before every decision. See the [upgrade guide](../setup.md#upgrading-an-existing-installation) for current installation instructions. The decision below records the original prototype and its runtime.
+
 ## Decision
 
 Use Qwen3 4B Q4_K_M through a project-local Ollama 0.34.0 server. Use the requested ViT through Transformers and PyTorch in a persistent child process. The controller is text-only and chooses one schema-constrained JSON action from numerical evidence per turn.

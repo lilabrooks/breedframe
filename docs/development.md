@@ -40,7 +40,7 @@ Generated weights verify software compatibility. They provide no evidence about 
 
 ## Dependency updates
 
-The supported pair is **torch 2.14.0 / torchvision 0.29.0**. Torchvision 0.29.0's installed package metadata requires exactly torch 2.14.0, so both are pinned in `pyproject.toml`; `uv.lock` records the resolved graph. This identifies the exercised pair without implying that the previous broad torch range was tested.
+[The project manifest](../pyproject.toml) pins **torch 2.16.0 and torchvision 0.29.2**. The installed torchvision 0.29.2 package declares `torch>=2.14.0`. BreedFrame tests the exact pair in [the lockfile](../uv.lock). Check the installed package requirements again when upgrading either library.
 
 [Dependabot configuration](../.github/dependabot.yml) proposes weekly uv and GitHub Actions updates. Torch and torchvision share version-update and security-update groups. Review both package requirements together when changing the pair. The configuration has no major-version ignore rules or automatic merges. [GitHub's option reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) describes the grouping behavior.
 
@@ -112,7 +112,6 @@ Do not use these five inputs to tune thresholds and then claim held-out accuracy
 - Low leading scores are common. The stricter policy withheld all breed reports in the v2 sample. Thresholds are uncalibrated; zero coverage is a limitation.
 - The controller cannot detect a dog or propose a grounded crop. The optional region editor records user-provided coordinates. Breed-reference retrieval is omitted because it would not validate the depicted dog.
 - The required CPU classifier tests use real libraries and generated weights. `make demo` and browser testing cover integration with the trained local models and Ollama. CI does not verify MPS or the macOS launcher and network policy.
-- The current FastAPI/Starlette test client emits two dependency deprecation warnings. Tests pass with the locked versions.
 - Browser state updates arrive by polling, roughly once per second. Cancellation waits for the current bounded call to return, then retains completed observations. Retry preserves consumed attempts and cumulative per-photo inference time.
 
 ## Expanded evidence runs
@@ -132,6 +131,8 @@ BREEDFRAME_CONTROLLER=qwen3.5:4b sh scripts/start.sh
 
 The download script uses a temporary loopback server on port 11435 and verifies the downloaded digest. It stops if that port is occupied. It does not change the inference server's network policy. The application then runs under the existing offline policy on port 8765. Stop an existing app before starting another instance. Omit `BREEDFRAME_CONTROLLER` to use the baseline again; there is no automatic fallback.
 
-The launcher, health endpoint and controller verify the selected model's pinned identity. Saved model events include the requested/returned name, digest, text-only request hash, token counts and loading duration. The memory sampler attributes residency to the selected model and retains the full loaded-model inventory. Raw requests are saved only by the explicit public-development probe.
+The launcher, health endpoint and controller use the same [identity check](../breedframe/model_identity.py). Before each decision, the controller queries Ollama's `/api/tags` and requires exactly one entry with the selected name and the [pinned digest](../breedframe/config.py). It also rejects a chat response that names a different model.
+
+Saved model events include the requested and returned names, digest, text-only request hash, token counts and loading duration. The memory sampler attributes residency to the selected model and retains the full loaded-model inventory. Raw requests are saved only by the explicit public-development probe.
 
 For a new development comparison, set the same environment variable before `scripts/evaluate_pairs.py`. Each output must be a new path. The historical comparison in `docs/evidence/controller-comparison/` used Ollama 0.34.0 and an earlier Qwen3.5 digest. Its results do not measure the current build. These public fixtures have already been observed and cannot serve as a fresh holdout for future tuning.
