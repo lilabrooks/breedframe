@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let current = null, selectedFile = null, polling = null, lastVersion = '', pending = false;
-let savedCases = [];
+let savedCases = [], displayedView = null;
 let runtime = runtimeReadiness(null), healthCheck = null;
 let requestPending = false, connectionLost = false;
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -72,6 +72,10 @@ function controls() {
   if (current) {
     const p = current.photos.at(-1);
     $('region-editor').hidden = !!active() || !!p.regions?.length || (current.attempts[p.id] || 0) > 4;
+    $('select-subject').hidden = current.assessment.action !== 'select' || $('region-editor').hidden;
+    $('retake').hidden = !current.assessment.action || !resumable();
+    $('select-subject').disabled = $('retake').disabled = !!active() || !runtime.ready;
+    $('review-subject').disabled = !!active();
     $('cancel-case').hidden = !['ready','running'].includes(current.status);
     $('cancel-case').disabled = !!current.cancel_pending;
     $('cancel-note').hidden = !current.cancel_pending;
@@ -90,7 +94,7 @@ function renderRuntime(health, hadSetupFocus = false) {
     if ($(id).textContent !== (value || '')) $(id).textContent = value || '';
   }
   $('controller-status').textContent = health ? `${health.controller || 'Local controller'} · ${health.controller_ready ? 'Available' : health.controller_status === 'offline' ? 'Ollama is not running or reachable' : 'Model missing or version does not match'}` : 'Availability not yet confirmed';
-  $('classifier-status').textContent = health ? `120-class ViT · ${health.classifier_ready ? 'Files available' : 'Files missing, incomplete, or unreadable'}` : 'Availability not yet confirmed';
+  $('classifier-status').textContent = health ? `ViT + ResNet-50 + SigLIP 2 + RT-DETRv2 · ${health.classifier_detail || (health.classifier_ready ? 'Files available' : 'Check model files')}` : 'Availability not yet confirmed';
   if (health?.controller) $('controller-name').textContent = health.controller;
   controls();
   if (restoreFocus) $('agent-workspace').focus({ preventScroll: true });
@@ -145,7 +149,25 @@ $('drop-zone').addEventListener('drop', e => { if (!active()) chooseFile(e.dataT
 $('demo-clear').onclick = () => startRequest('/api/demo/clear');
 $('demo-small').onclick = () => startRequest('/api/demo/small');
 $('demo-resume').onclick = () => startRequest(`/api/cases/${current.id}/demo-resume`);
-$('focus-upload').onclick = () => $('photo-input').click();
+$('focus-upload').onclick = $('retake').onclick = () => {
+  $('upload-form').scrollIntoView({block:'center'});
+  $('photo-input').click();
+};
+$('select-subject').onclick = () => {
+  $('region-editor').open = true;
+  $('region-editor').scrollIntoView({block:'center'});
+  $('region-editor').querySelector('summary').focus({preventScroll:true});
+};
+$('review-subject').onclick = async () => {
+  const review = {
+    photo_id: current.photos.at(-1).id,
+    result_id: current.assessment.review_result_id,
+    clear: !current.assessment.subject_confirmed
+  };
+  if (await startRequest(`/api/cases/${current.id}/subject`, {
+    headers: {'Content-Type':'application/json'}, body: JSON.stringify(review)
+  }, false)) $('match-title').focus();
+};
 $('baseline-button').onclick = () => startRequest(`/api/cases/${current.id}/baseline`);
 function resetWorkspace() {
   if (active()) return;
@@ -163,21 +185,43 @@ function summarize(event) {
   const o = event.output || {};
   if (event.status === 'running') return 'Executing locally…';
   if (event.status === 'error') return o.error || 'The action failed validation or execution.';
-  if (event.tool === 'inspect_image') return `${o.width} × ${o.height} pixels. ${o.quality_flags.length ? 'Quality concerns: '+o.quality_flags.join(', ').replaceAll('_',' ')+'.' : 'No pixel-quality flags.'} This does not confirm a dog is present.`;
-  if (event.tool === 'classify_breed') return `Leading candidate: ${o.candidates[0].label.replaceAll('_',' ')} · raw score ${o.candidates[0].score.toFixed(3)}. ${o.device.toUpperCase()} inference.`;
+  if (event.tool === 'inspect_image') {
+    const finding = o.quality_flags.length ? o.quality_flags.join(', ').replaceAll('_',' ') : o.detection?.status === 'checked' ? 'one possible dog, no quality flags' : 'no pixel-quality flags, dog presence unchecked';
+    return `${o.width} × ${o.height} pixels · ${finding}.`;
+  }
+  if (o.withheld_reason) return 'The models could not support a reliable breed list.';
+  if (event.tool === 'classify_breed') return 'Whole-photo ranking recorded. See the assessment for the result.';
   if (event.tool === 'request_another_photo') return `${o.why} Case paused.`;
   if (event.kind === 'user_region') return 'You selected a region on this photo. Its bounds and source are recorded.';
+  if (event.kind === 'user_action' && o.action === 'review_subject') return o.clear
+    ? `You confirmed one clear dog for event ${o.result_id}. No new classification ran.`
+    : `You undid the confirmation for event ${o.result_id}.`;
   if (event.kind === 'user_action') return o.action === 'finish_partial' ? 'You saved a partial assessment with the available evidence.' : 'You retried the case with its remaining action budget.';
-  if (event.tool === 'classify_region') return `Actual inference on ${o.region_id}; this region shares its parent photo’s evidence.`;
+  if (event.tool === 'classify_region') return o.quality_flags?.length ? 'Selection unsuitable. No breeds ranked.' : 'Ranking recorded for your selection. It shares its parent photo’s vote.';
   if (event.tool === 'finish_assessment' && o.version === 2) return o.comparison.summary;
   if (event.tool === 'finish_assessment') return o.outcome === 'inconclusive' ? 'The agent concluded that the evidence is insufficient.' : `The agent selected classifier event ${o.selected_result_id}. Scores copied from that result.`;
   return 'Recorded application event.';
+}
+function renderCandidates(host, candidates) {
+  host.replaceChildren();
+  candidates.forEach((candidate,i) => {
+    const row = el('div','candidate'), body = el('div');
+    body.append(el('div','candidate-name',candidate.display_label));
+    const bar = el('div','bar'), fill = el('div','bar-fill'); fill.style.width = `${candidate.score*100}%`; bar.append(fill); body.append(bar);
+    row.append(el('span','rank',String(i+1).padStart(2,'0')),body,el('span','score',candidate.score_text)); host.append(row);
+  });
 }
 function render(caseData) {
   const version = JSON.stringify(caseData);
   if (version === lastVersion) return;
   lastVersion = version;
-  if (regionCaseId !== caseData.id || regionPhotoId !== caseData.photos.at(-1).id) $('region-editor').open = false;
+  const photo = caseData.photos.at(-1);
+  const view = [caseData.id, photo.id, photo.regions?.at(-1)?.id, caseData.runs.length, caseData.assessment.subject_confirmed].join('/');
+  if (displayedView !== view) {
+    displayedView = view;
+    for (const id of ['region-editor','model-guesses','comparison','assessment-notes','baseline-area']) $(id).open = false;
+    for (const detail of document.querySelectorAll('[data-event][open]')) detail.open = false;
+  }
   const openDetails = new Set([...document.querySelectorAll('[data-event][open]')].map(x => x.dataset.event));
   const scroll = $('trace').scrollTop;
   const followLatest = $('trace').scrollHeight - scroll - $('trace').clientHeight < 48;
@@ -210,52 +254,66 @@ function render(caseData) {
   }
   if (!caseData.events.length) $('trace').append(el('p','subtle','Waiting for the local controller’s first decision…'));
   $('trace').scrollTop = followLatest ? $('trace').scrollHeight : scroll;
-  const photo = caseData.photos.at(-1);
   $('budget').textContent = `${caseData.attempts[photo.id] || 0} / 6 attempts · ${photo.id}`;
   $('duration').textContent = caseData.runs.length ? `${caseData.runs.reduce((s,r)=>s+r.seconds,0).toFixed(1)}s recorded locally` : 'Scout + vision model · local';
   $('request-panel').hidden = caseData.status !== 'awaiting_photo';
   if (caseData.request) { $('request-text').textContent = caseData.request.message; $('request-why').textContent = caseData.request.why; }
   $('demo-resume').hidden = !caseData.demo || !resumable() || caseData.photos[0].width !== 48 || caseData.photos.length > 1;
-  const ranks = caseData.events.filter(e => e.tool === 'classify_breed' && e.status === 'ok');
-  const last = ranks.at(-1);
-  const report = caseData.report;
-  const comparison = report?.comparison || caseData.comparison;
-  const assessment = caseData.assessment;
-  const candidates = assessment?.candidates || [];
-  $('result-tag').textContent = report?.completed_by === 'user' ? 'PARTIAL ASSESSMENT' : candidates.length ? 'VISUAL MATCHES' : 'AWAITING CLASSIFICATION';
-  $('report-intro').hidden = !!candidates.length;
-  $('report-intro').textContent = assessment?.detail || 'Visual breed matches will appear after a classifier result.';
-  $('match-summary').hidden = !candidates.length;
-  $('match-title').textContent = assessment?.title || '';
-  $('match-score').textContent = assessment?.detail || '';
-  $('match-context').textContent = assessment?.context || '';
-  $('match-source').textContent = assessment?.source ? `Latest classification: ${assessment.source}` : '';
-  $('score-note').textContent = assessment?.score_note || '';
-  $('candidates').replaceChildren();
-  candidates.forEach((candidate,i) => {
-    const row = el('div','candidate'), body = el('div');
-    body.append(el('div','candidate-name',candidate.display_label));
-    const bar = el('div','bar'), fill = el('div','bar-fill'); fill.style.width = `${candidate.score*100}%`; bar.append(fill); body.append(bar);
-    row.append(el('span','rank',String(i+1).padStart(2,'0')),body,el('span','score',candidate.score_text)); $('candidates').append(row);
-  });
+  const { report, comparison, assessment } = caseData;
+  const { candidates, possible_matches, guesses, source, score_note } = assessment;
+  const hasMatches = candidates.length || possible_matches.length;
+  $('result-tag').textContent = assessment.tag;
+  $('report-intro').hidden = true;
+  $('match-summary').hidden = false;
+  $('match-title').textContent = assessment.title;
+  $('retake').textContent = assessment.photo_rejected ? 'Choose a clearer photo' : 'Try another photo';
+  $('possible-matches').hidden = !possible_matches.length;
+  $('possible-matches').replaceChildren(...possible_matches.map(label => el('li', '', label)));
+  $('match-score').textContent = assessment.detail;
+  $('match-score').classList.toggle('match-score', !!candidates.length);
+  $('match-context').textContent = assessment.context;
+  $('match-source').textContent = hasMatches ? source : '';
+  $('score-note').textContent = candidates.length ? score_note : '';
+  const needsReview = assessment.review_result_id !== null;
+  $('review-subject').hidden = !needsReview;
+  $('review-subject').textContent = assessment.subject_confirmed ? 'Undo dog confirmation' : 'Yes, I see one clear dog';
+  $('review-subject').className = assessment.subject_confirmed ? 'text-button' : 'button small-button';
+  $('review-image').hidden = !needsReview || assessment.subject_confirmed;
+  $('review-image').replaceChildren();
+  if (!$('review-image').hidden) {
+    const image = el('img'), region = photo.regions?.at(-1);
+    const url = `/api/cases/${caseData.id}/photos/${photo.id}`;
+    image.src = region ? `${url}/regions/${region.id}` : url;
+    image.alt = region ? 'Selected area to check' : 'Current photo to check';
+    $('review-image').append(image);
+  }
+  renderCandidates($('candidates'), candidates);
+  $('model-guesses').hidden = !guesses.length;
+  $('guess-toggle').textContent = hasMatches ? 'See breed rankings and model scores' : 'See model guesses';
+  $('guess-note').textContent = score_note;
+  $('guess-source').textContent = source || '';
+  renderCandidates($('guess-list'), guesses);
+  $('guess-export').href = $('comparison-export').href = `/api/cases/${caseData.id}/report?include_guesses=true`;
+  const hasHistory = comparison.views.length > 1 || photo.regions?.length || comparison.views[0].rankings.length > 1;
+  $('comparison').hidden = !hasHistory || ['ready','running'].includes(caseData.status);
+  $('comparison-export').hidden = !!guesses.length || !comparison.views.some(v => v.rankings.some(r => r.candidates.length));
   renderComparison(caseData, comparison);
-  $('change').hidden = true;
-  $('uncertainty').hidden = !comparison && !report;
-  $('assessment-notes').hidden = $('uncertainty').hidden;
+  $('assessment-notes').hidden = ['ready','running'].includes(caseData.status);
+  $('uncertainty').hidden = false;
   $('uncertainty').replaceChildren();
-  if (report) $('uncertainty').append(el('p','',`Recorded outcome: ${report.outcome.replaceAll('_',' ')}. Visual matches above show the latest classifier ranking.`));
-  if (report && !report.version) $('uncertainty').append(el('p','','Historical report: it was produced before the current comparison policy.'));
-  if (comparison?.blockers) for (const message of comparison.blockers) $('uncertainty').append(el('p','',message));
-  if (report?.quality_flags?.length) $('uncertainty').append(el('p','',`Unresolved quality concerns: ${report.quality_flags.join(', ').replaceAll('_',' ')}.`));
-  if (last || report) $('uncertainty').append(el('p','','Breed identity remains unverified. This classifier can assign a dog breed to a non-dog image. The text controller cannot independently check visible features.'));
-  $('ranking-history').hidden = !ranks.length;
-  $('ranking-rows').replaceChildren(...ranks.map(e => el('p','',`Event ${e.id} · ${e.photo_id}: ${e.output.candidates.map(c => c.label.replaceAll('_',' ')+' '+c.score.toFixed(3)).join(' → ')}`)));
-  $('baseline-area').hidden = ['ready','running'].includes(caseData.status);
+  if (report) $('uncertainty').append(el('p','',`Recorded outcome · ${report.outcome.replaceAll('_',' ')}.`));
+  if (report && !report.version) $('uncertainty').append(el('p','','This report predates the current comparison policy.'));
+  for (const message of comparison.blockers) $('uncertainty').append(el('p','',message));
+  $('uncertainty').append(el('p','',`ViT evidence · ${comparison.policy_note}`), el('p','','The detector can miss dogs and mistake objects for them. The text controller cannot independently check visible features.'));
+  $('baseline-area').hidden = !caseData.allow_direct_comparison;
   const baseline = caseData.baseline;
   $('baseline-result').replaceChildren();
-  if (baseline) {
-    const text = baseline.status === 'running' ? 'Running one direct classifier pass…' : baseline.status === 'failed' ? baseline.error : `${baseline.candidates[0].label.replaceAll('_',' ')} · ${baseline.candidates[0].score.toFixed(3)} raw score · ${baseline.seconds.toFixed(2)}s. One classifier call; no agent actions. Same current photo and processor.`;
-    $('baseline-result').append(el('p','',text));
+  if (caseData.direct_guesses.length) {
+    const guesses = el('div');
+    renderCandidates(guesses, caseData.direct_guesses);
+    $('baseline-result').append(el('p','',`${photo.id} · whole photo · ViT · ${baseline.seconds.toFixed(2)}s. Raw scores are uncalibrated.`), guesses);
+  } else if (baseline?.status === 'running' || baseline?.status === 'failed') {
+    $('baseline-result').textContent = baseline.status === 'running' ? 'Running one direct classifier pass…' : baseline.error;
   }
   $('export').hidden = false; $('export').href = `/api/cases/${caseData.id}`; $('export').target = '_blank';
   controls();
@@ -310,7 +368,16 @@ function renderComparison(caseData, comparison) {
         const crop = el('img'); crop.src = `/api/cases/${caseData.id}/photos/${view.photo_id}/regions/${ranking.region_id}`; crop.alt = 'Your selected region'; card.append(crop);
       }
       card.append(el('p','small',`Event ${ranking.event_id} · ${ranking.region_id ? 'your region' : 'whole photo'}${ranking.weak_scores ? ' · weak scores' : ''}`));
-    for (const c of ranking.candidates) card.append(el('p','view-rank',`${c.label.replaceAll('_',' ')} · ${(c.score*100).toFixed(1)}% model score${c.unresolved_label ? ' · label incomplete' : ''}`));
+      if (ranking.quality_flags.length) card.append(el('p','small','Excluded from comparison · '+ranking.quality_flags.join(', ').replaceAll('_',' ')));
+      if (!ranking.candidates.length) continue;
+      if (ranking.needs_confirmation) card.append(el('p','small','Excluded from comparison · unconfirmed subject'));
+      if (ranking.subject_confirmed) card.append(el('p','small','You confirmed one clear dog.'));
+      if (ranking.suggestions?.candidates?.length) {
+        card.append(el('p','small','ResNet-50 · breed suggestions'));
+        for (const c of ranking.suggestions.candidates) card.append(el('p','view-rank',`${c.label} · ${(c.score*100).toFixed(1)}% model score · overall rank ${c.native_rank}`));
+      }
+      card.append(el('p','small','ViT · breed evidence'));
+      for (const c of ranking.candidates) card.append(el('p','view-rank',`${c.label.replaceAll('_',' ')} · ${(c.score*100).toFixed(1)}% model score${c.unresolved_label ? ' · label incomplete' : ''}`));
     }
     if (!view.rankings.length) card.append(el('p','small','No classification recorded.'));
     host.append(card);
@@ -342,18 +409,39 @@ $('delete-case').onclick = async () => {
 let regionImage = null, regionPhotoId = null, regionCaseId = null, box = null, dragStart = null;
 const canvas = $('region-canvas');
 function drawRegion() {
-  if (!regionImage) return;
+  if (!regionImage?.naturalWidth) return;
   const ctx = canvas.getContext('2d'); ctx.drawImage(regionImage,0,0,canvas.width,canvas.height);
-  if (box) { ctx.strokeStyle='#e2fb8b'; ctx.lineWidth=3; ctx.strokeRect(box.left*canvas.width,box.top*canvas.height,(box.right-box.left)*canvas.width,(box.bottom-box.top)*canvas.height); }
+  if (!box) return;
+  const x = box.left * canvas.width, y = box.top * canvas.height;
+  const width = (box.right - box.left) * canvas.width, height = (box.bottom - box.top) * canvas.height;
+  ctx.beginPath();
+  ctx.rect(0, 0, canvas.width, canvas.height);
+  ctx.rect(x, y, width, height);
+  ctx.fillStyle = 'rgba(15, 24, 52, .48)';
+  ctx.fill('evenodd');
+  ctx.strokeStyle = '#e2fb8b';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(x, y, width, height);
 }
 $('region-editor').addEventListener('toggle', () => {
   if (!$('region-editor').open || !current) return;
-  const p = current.photos.at(-1); regionPhotoId=p.id; regionCaseId=current.id; box=null; dragStart=null;
-  for(const k of ['left','top','right','bottom']) $('region-'+k).value = ['left','top'].includes(k) ? '0' : '100';
-  regionImage = new Image(); regionImage.onload = () => {
-    canvas.width = Math.min(800,regionImage.naturalWidth); canvas.height = Math.round(canvas.width*regionImage.naturalHeight/regionImage.naturalWidth); drawRegion();
+  const p = current.photos.at(-1);
+  regionPhotoId = p.id; regionCaseId = current.id; dragStart = null;
+  box = suggestedRegion(current.comparison.views.at(-1).detection);
+  $('region-hint').textContent = box
+    ? 'Keep one dog in the box from ears to paws. Leave every part of other dogs outside. Drag to redraw or edit the percentages.'
+    : 'Draw a box around one dog’s face and body or enter the bounds below. Leave every part of other dogs outside.';
+  for (const k of ['left','top','right','bottom']) $('region-'+k).value = box ? (box[k]*100).toFixed(1) : ['left','top'].includes(k) ? '0' : '100';
+  const image = new Image();
+  regionImage = image;
+  canvas.width = 0;
+  image.onload = () => {
+    if (image !== regionImage) return;
+    canvas.width = Math.min(800,image.naturalWidth);
+    canvas.height = Math.max(1, Math.round(canvas.width*image.naturalHeight/image.naturalWidth));
+    drawRegion();
   };
-  regionImage.src=`/api/cases/${current.id}/photos/${p.id}`;
+  image.src=`/api/cases/${current.id}/photos/${p.id}`;
 });
 function point(e) { const r=canvas.getBoundingClientRect(); return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}; }
 canvas.addEventListener('pointerdown',e=>{dragStart=point(e);canvas.setPointerCapture(e.pointerId);});
@@ -369,9 +457,10 @@ for(const k of ['left','top','right','bottom']) $('region-'+k).oninput=()=>{
 };
 $('region-save').onclick=async()=>{
   if (!regionPhotoId || regionPhotoId !== current.photos.at(-1).id || regionCaseId !== current.id) return error('Reopen region selection for the current photo.');
+  if (!box) return error('Draw a box or enter the bounds for one dog first.');
+  for (const field of document.querySelectorAll('.region-fields input')) if (!field.reportValidity()) return;
   const bounds=Object.fromEntries(['left','top','right','bottom'].map(key=>[key,Number($('region-'+key).value)/100]));
-  await startRequest(`/api/cases/${current.id}/regions`,{headers:{'Content-Type':'application/json'},body:JSON.stringify({photo_id:regionPhotoId,...bounds})});
-  $('region-editor').open=false;
+  if (await startRequest(`/api/cases/${current.id}/regions`,{headers:{'Content-Type':'application/json'},body:JSON.stringify({photo_id:regionPhotoId,...bounds})})) $('region-editor').open=false;
 };
 async function initialize() {
   controls();

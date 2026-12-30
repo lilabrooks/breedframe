@@ -14,6 +14,11 @@ from breedframe.policies import RulesController
 from breedframe.store import Store
 
 
+def first_ranking(case, tool):
+    """An inspection or a withheld list can complete successfully without a ranking."""
+    return next((e for e in successful(case, tool) if e["output"].get("candidates")), None)
+
+
 def run(output):
     manifest = ROOT / "docs/evidence/crop-pilot-manifest.json"
     protocol = json.loads(manifest.read_text())
@@ -37,7 +42,7 @@ def run(output):
             started = time.monotonic()
             agent = Agent(store, RulesController(), classifier)
             agent.run(case)
-            whole = successful(case, "classify_breed")[0]
+            whole = first_ranking(case, "classify_breed")
             store.add_region(
                 case,
                 dict(
@@ -48,8 +53,7 @@ def run(output):
             agent.run(case)
             if case["status"] == "awaiting_photo":
                 store.finish_partial(case)
-            crops = successful(case, "classify_region")
-            crop = crops[0] if crops else None
+            crop = first_ranking(case, "classify_region")
             region = case["photos"][0]["regions"][0]
             result["rows"].append(
                 dict(
@@ -72,15 +76,19 @@ def run(output):
             output.write_text(json.dumps(result, indent=2) + "\n")
             print(
                 fixture["image_id"],
-                whole["output"]["candidates"][0]["label"],
-                crop["output"]["candidates"][0]["label"] if crop else "CROP FAILED",
+                whole["output"]["candidates"][0]["label"] if whole else "NO WHOLE-PHOTO RANKING",
+                crop["output"]["candidates"][0]["label"] if crop else "NO CROP RANKING",
                 flush=True,
             )
         labeled = [r for r in result["rows"] if r["label"]]
         result["summary"] = dict(
             cases=len(result["rows"]),
             labeled_denominator=len(labeled),
-            whole_correct=sum(r["whole"]["output"]["candidates"][0]["label"] == r["label"] for r in labeled),
+            whole_correct=sum(
+                bool(r["whole"]) and r["whole"]["output"]["candidates"][0]["label"] == r["label"]
+                for r in labeled
+            ),
+            missing_whole_results=sum(not r["whole"] for r in result["rows"]),
             crop_correct=sum(
                 bool(r["crop"]) and r["crop"]["output"]["candidates"][0]["label"] == r["label"]
                 for r in labeled

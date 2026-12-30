@@ -1,0 +1,9 @@
+# Correcting the scope of the learned comparison
+
+The [first complete replay](first-replay/summary.csv) failed the preservation goal. It lost 41 of 326 correct lists on 1,332 photos, including 34 of 93 from the additional 91 breeds. Thirty losses triggered the breed check and eleven the visibility check. On the 544 photos, it lost two of 173. The initial implementation allowed a classifier trained on 25 dog classes to overrule an agreed match for a dog it had no class for. An investigation of previously visible cases also found that both remaining unsupported lists had outside text evidence.
+
+This is a development correction informed by those results. Keep the [original protocol](protocol.md), ordered input files, labels, baselines, complete sample, metrics and failure criteria. Preserve the [first decision function](first-replay/screening.py.txt), registration, outputs and browser counts. Neither set is an independent test of the revision.
+
+- Only use the fitted scores when the native winner is one of the 19 supported labels represented during fitting. Apply neither a veto nor an exemption from that classifier for any other candidate.
+- In the wider vocabulary compare the best supported prompt score with the eight incomplete classes, four known absent breeds and an alternate pit bull name. A tie or win is sufficient evidence to abstain, subject to the existing strong supported projection exemption where applicable. Keep the existing margin for other outside prompts. No new fitting or changes to the inputs, rankings, detection, brightness, detail or visibility checks.
+- Include a readiness check for the additional assets. Recheck the updated app on all 544 and 1,332 public images, starting from the JPEGs. Recheck browser rendering and both report modes. Stop after this comparison and publish the changes and remaining failures even if the preservation or zero-guess goals are missed.

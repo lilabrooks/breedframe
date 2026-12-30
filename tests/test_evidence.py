@@ -9,6 +9,9 @@ from breedframe.store import Store
 from test_agent import FakeClassifier, ScriptedController, photo, textured_photo
 
 
+pytestmark = pytest.mark.usefixtures("single_dog")
+
+
 def assessed(store, first=True):
     case = store.create(textured_photo())
     Agent(store, RulesController(), FakeClassifier()).run(case)
@@ -37,6 +40,9 @@ def test_disagreement_blocks_report_even_with_high_scores(tmp_path):
     case = assessed(store, first=False)
     rank = [e for e in case["events"] if e.get("tool") == "classify_breed"][-1]
     rank["output"]["candidates"][0].update(class_id=1, label="pug", score=0.99)
+    alt = rank["output"]["suggestions"]
+    alt["native_top_id"] = 254
+    alt["candidates"][0].update(class_id=254, label="pug")
     comparison = compare(case)
     assert comparison["relation"] == "disagreement"
     assert comparison["report_eligible_ids"] == []

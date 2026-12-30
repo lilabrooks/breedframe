@@ -3,21 +3,14 @@ import time
 
 from .config import ACTION_BUDGET, CASE_SECONDS, CONTROLLER_TIMEOUT, MAX_PHOTOS
 from .contracts import ARGUMENTS
-from .images import inspect_image
-from .evidence import build_report, compare, request_reasons, successful
+from .policies import required_ranking
+from .subjects import can_rank_photo, inspect_subject
+from .evidence import REASON_TEXT, build_report, compare, ranking_issue, request_reasons, successful
 
 VIEW_TEXT = {
-    "well_lit_full_body": "Add a well-lit full-body photo of the same dog, with the face visible.",
-    "sharp_face_and_body": "Add a sharp photo of the same dog with the face and body in focus.",
-    "closer_full_body": "Move closer and include the same dog's full body and face in the frame.",
-}
-REASON_TEXT = {
-    "low_resolution": "The image has too few pixels for a useful breed comparison.",
-    "exposure": "The measured brightness suggests lost image detail.",
-    "low_detail": "The pixel-detail measurement is low; a sharper view may help.",
-    "ambiguous_scores": "The leading classifier scores are close or weak.",
-    "insufficient_evidence": "The available measurements do not establish a reliable visual match.",
-    "conflicting_views": "The recorded views disagree on the leading class.",
+    "well_lit_full_body": "Add a well-lit photo showing one dog’s face and full body.",
+    "sharp_face_and_body": "Add a sharp photo of one dog with the face and body in focus.",
+    "closer_full_body": "Move closer and include one dog’s full body and face in the frame.",
 }
 
 
@@ -30,7 +23,26 @@ class Agent:
         self.store, self.controller, self.classifier = store, controller, classifier
         self.budget, self.seconds = budget, seconds
 
-    def execute(self, case, name, raw_args):
+    def _classify(self, path, inspection):
+        if not can_rank_photo(inspection):
+            # A region is inspected inside this action. Record that inspection alone.
+            return {"candidates": []}
+        result = self.classifier.classify(
+            path, with_suggestions=True, subject=inspection["detection"]["boxes"][0]
+        )
+        if not isinstance(result.get("suggestions"), dict):
+            raise ValueError("Missing ResNet-50 result.")
+        if issue := ranking_issue(result, inspection["detection"]):
+            # The event log, controller and optional exports must not expose
+            # rejected breed names. Retain execution metadata for diagnostics.
+            result["withheld_reason"] = issue
+            result["candidates"] = []
+            result["suggestions"] = {
+                k: v for k, v in result["suggestions"].items() if k not in {"native_top_id", "candidates"}
+            }
+        return result
+
+    def execute(self, case, name, raw_args, remaining_time=CASE_SECONDS):
         if name not in ARGUMENTS:
             raise ValueError("Unknown tool")
         args = ARGUMENTS[name].model_validate(raw_args)
@@ -40,24 +52,33 @@ class Agent:
                 raise ValueError("Investigate the current photo; earlier observations remain available.")
             if any(e["photo_id"] == current for e in successful(case, name)):
                 raise ValueError("Duplicate action would return identical evidence.")
+            if name == "inspect_image":
+                return inspect_subject(self.store.photo_path(case, current), remaining_time)
+            if required_ranking(case) != name:
+                raise ValueError("Inspect the photo and use only the permitted view for classification.")
             if name == "classify_region":
                 path = self.store.region_path(case, current, args.region_id)
-                quality = inspect_image(path)
+                started = time.monotonic()
+                quality = inspect_subject(path, remaining_time)
+                remaining_time -= time.monotonic() - started
+                if remaining_time <= 0:
+                    raise TimeoutError("Assessment deadline reached during region inspection.")
+                self.classifier.timeout = min(self.classifier.timeout, remaining_time)
                 return dict(
-                    **self.classifier.classify(path),
+                    **self._classify(path, quality),
                     region_id=args.region_id,
                     quality_flags=quality["quality_flags"],
                     region_inspection=quality,
                 )
-            path = self.store.photo_path(case, current)
-            return inspect_image(path) if name == "inspect_image" else self.classifier.classify(path)
+            inspection = next(
+                e["output"] for e in successful(case, "inspect_image") if e["photo_id"] == current
+            )
+            return self._classify(self.store.photo_path(case, current), inspection)
         inspections = [e for e in successful(case, "inspect_image") if e["photo_id"] == current]
         if not inspections:
             raise ValueError("Inspect the current photo before requesting or finishing.")
-        if case["photos"][-1].get("regions") and not any(
-            e.get("tool") == "classify_region" and e["photo_id"] == current for e in case["events"]
-        ):
-            raise ValueError("Investigate the user-selected region before requesting or finishing.")
+        if required_ranking(case):
+            raise ValueError("Attempt the required classification before requesting or finishing.")
         if name == "request_another_photo":
             if len(case["photos"]) >= MAX_PHOTOS:
                 raise ValueError(
@@ -152,8 +173,10 @@ class Agent:
                         raise TimeoutError("Assessment deadline reached before tool execution.")
                     if name in {"classify_breed", "classify_region"}:
                         self.classifier.timeout = min(self.classifier.timeout, remaining_time)
-                    event["output"] = self.execute(case, name, args)
+                    event["output"] = self.execute(case, name, args, remaining_time)
                     event["status"] = "ok"
+                    # An earlier rejected finish may be valid after new evidence.
+                    repeated.clear()
                 except Exception as exc:
                     event["status"] = "error"
                     event["output"] = {"error": f"{type(exc).__name__}: {exc}"[:600]}

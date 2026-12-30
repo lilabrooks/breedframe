@@ -23,9 +23,9 @@
     <div class="prototype-note"><span class="tag">RESEARCH PROTOTYPE</span><p>Explore visual breed matches and the evidence behind them. Results are suggestions, not verified breed identification.</p></div>
     <section id="model-readiness" class="model-readiness" aria-labelledby="readiness-title">
       <div class="readiness-heading"><span class="setup-icon" aria-hidden="true">S</span><div role="status" aria-live="polite" aria-atomic="true"><h2 id="readiness-title">Checking Scout’s local models…</h2><p id="readiness-detail">A quick availability check before you start an investigation.</p></div><button id="check-models" class="button small-button" type="button">Check again ↻</button></div>
-      <div class="readiness-models"><p><strong>Scout · language model</strong><span id="controller-status">Availability not yet confirmed</span></p><p><strong>Vision · breed classifier</strong><span id="classifier-status">Availability not yet confirmed</span></p></div>
+      <div class="readiness-models"><p><strong>Scout · language model</strong><span id="controller-status">Availability not yet confirmed</span></p><p><strong>Vision · breed models</strong><span id="classifier-status">Availability not yet confirmed</span></p></div>
       <details class="setup-steps"><summary>How to set up the local models</summary><p>On an Apple Silicon Mac with Python 3.11 and uv installed, open a terminal in the BreedFrame repository and run:</p><pre><code>sh scripts/setup.sh
-sh scripts/start.sh</code></pre><p>First-time setup needs internet access and several GB of disk space. It downloads both models. Keep the startup terminal running while using Scout, then choose <strong>Check again</strong>.</p><p>Already set up? Run <code>sh scripts/start.sh</code>. If another Ollama server is using port 11434, stop it from its own terminal before retrying setup. The repository’s <code>docs/setup.md</code> has troubleshooting steps.</p></details>
+sh scripts/start.sh</code></pre><p>First-time setup needs internet access and several GB of disk space. It downloads the local controller and all four vision models. Keep the startup terminal running while using Scout, then choose <strong>Check again</strong>.</p><p>Already set up? Run <code>sh scripts/start.sh</code>. If another Ollama server is using port 11434, stop it from its own terminal before retrying setup. The repository’s <code>docs/setup.md</code> has troubleshooting steps.</p></details>
     </section>
     <div id="error" class="error" role="alert" hidden></div>
     <aside id="live-progress" class="live-progress" aria-label="Investigation in progress" hidden>
@@ -42,7 +42,7 @@ sh scripts/start.sh</code></pre><p>First-time setup needs internet access and se
           <div id="thumbnails" class="thumbnails" aria-label="Case photos"></div>
           <form id="upload-form">
             <label id="drop-zone" class="drop-zone" for="photo-input"><span class="upload-icon" aria-hidden="true">↑</span><strong id="upload-label">Choose a photo to investigate</strong><span>Drop a JPEG, PNG or WebP · up to 12 MiB</span><input id="photo-input" disabled type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-limit"></label>
-            <p id="photo-limit" class="small">Upload up to 3 photos of the same dog. Mixing different dogs or breeds in one case won’t give a reliable comparison. Start a separate case for each dog.</p>
+            <p id="photo-limit" class="small">Upload up to 3 photos of the same dog. Keep other dogs completely out of frame, even at the edges. Start a separate case for each dog.</p>
             <button id="upload-button" class="button primary" type="submit" disabled>Choose a photo first <span aria-hidden="true">↗</span></button>
           </form>
           <div class="reset-row"><button id="clear-all" class="button small-button" type="button" aria-describedby="reset-note">↺ Clear all</button><p id="reset-note">Start over with an empty workspace. Previous results stay in Saved cases.</p></div>
@@ -51,19 +51,19 @@ sh scripts/start.sh</code></pre><p>First-time setup needs internet access and se
           <details class="photo-credits"><summary>Photo credit &amp; source</summary><p class="attribution">Demo: <a href="https://commons.wikimedia.org/wiki/File:Beagle_600.jpg" target="_blank" rel="noreferrer">Beagle, sannse</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Low-resolution version resized to 48×32. Demo inputs are separate from evaluation.</p></details>
         </div>
         <details id="region-editor" class="panel region-editor" hidden>
-          <summary>Select a dog region</summary><p>Draw a box around the dog, including its face and body. This is your selection; BreedFrame has no dog detector.</p>
+          <summary>Select one dog</summary><p id="region-hint">Draw a box around one dog, including its face and body.</p>
           <canvas id="region-canvas" aria-label="Draw a dog region or enter its bounds below"></canvas>
-          <div class="region-fields"><label>Left %<input id="region-left" type="number" min="0" max="100" value="0"></label><label>Top %<input id="region-top" type="number" min="0" max="100" value="0"></label><label>Right %<input id="region-right" type="number" min="0" max="100" value="100"></label><label>Bottom %<input id="region-bottom" type="number" min="0" max="100" value="100"></label></div>
+          <div class="region-fields"><label>Left %<input id="region-left" type="number" min="0" max="100" step="0.1" required value="0"></label><label>Top %<input id="region-top" type="number" min="0" max="100" step="0.1" required value="0"></label><label>Right %<input id="region-right" type="number" min="0" max="100" step="0.1" required value="100"></label><label>Bottom %<input id="region-bottom" type="number" min="0" max="100" step="0.1" required value="100"></label></div>
           <button id="region-save" disabled class="button primary">Analyze selected region</button><p id="region-note" class="small">One region per photo. Uses the remaining action budget.</p>
         </details>
-        <div class="privacy-note"><span aria-hidden="true">◎</span><p><strong>Your photos stay on this Mac.</strong><br>120 known classes. Scores describe visual matches, not genetic ancestry.</p></div>
+        <div class="privacy-note"><span aria-hidden="true">◎</span><p><strong>Your photos stay on this Mac.</strong><br>Visual matches can’t establish genetic ancestry.</p></div>
         <details id="saved-cases" class="history"><summary>Saved cases</summary><div class="history-actions"><button id="clear-cases" class="text-button" type="button" aria-describedby="clear-cases-note" disabled>Clear saved cases</button><p id="clear-cases-note" class="small">Permanently deletes all saved cases, including their photos and reports.</p></div><p id="clear-cases-status" class="small" role="status" hidden></p><div id="case-list"></div></details>
       </aside>
       <div class="right-column">
         <section id="agent-workspace" class="panel agent-panel" aria-labelledby="agent-title" tabindex="-1">
           <div class="agent-overview">
             <div class="panel-heading"><div><h2 id="agent-title"><span class="section-number">02</span> Scout’s activity</h2><p class="scout-subtitle">BreedFrame’s local AI agent</p></div><span id="status" class="tag">CHECKING MODELS</span></div>
-            <div class="status-line" role="status" aria-live="polite" aria-atomic="true"><span id="status-dot" class="large-dot" aria-hidden="true"></span><div><span id="current-step-label" class="current-step-label" hidden>CURRENT ACTIVITY</span><strong id="status-title">Checking Scout’s local models…</strong><p id="status-detail">Investigations become available when both local models are ready.</p></div></div>
+            <div class="status-line" role="status" aria-live="polite" aria-atomic="true"><span id="status-dot" class="large-dot" aria-hidden="true"></span><div><span id="current-step-label" class="current-step-label" hidden>CURRENT ACTIVITY</span><strong id="status-title">Checking Scout’s local models…</strong><p id="status-detail">Investigations become available when all local models are ready.</p></div></div>
             <ol class="agent-flow" aria-label="Agent loop, repeats after each tool result">
               <li id="flow-choose"><span class="flow-index">1</span><div><strong>Choose an action</strong><small>Scout decides what to do next</small><span id="flow-choose-state" class="flow-state" hidden></span></div></li>
               <li id="flow-execute"><span class="flow-index">2</span><div><strong>Run the tool</strong><small>Inspect, classify, or prepare a result</small><span id="flow-execute-state" class="flow-state" hidden></span></div></li>
@@ -76,9 +76,9 @@ sh scripts/start.sh</code></pre><p>First-time setup needs internet access and se
             <p class="how-intro">Scout coordinates the investigation. Separate tools check image quality, analyze pixels, and assemble the assessment. All of this runs on this Mac.</p>
             <div class="model-roles">
               <div><span class="role-icon" aria-hidden="true">S</span><p><strong>Scout · chooses the next step</strong><span>A language model reads recorded measurements and rankings to choose an action. Scout does not see the photo itself.</span></p></div>
-              <div><span class="role-icon" aria-hidden="true">Q</span><p><strong>Image checks · measure quality</strong><span>Pixel calculations measure size, brightness, and detail. These checks don’t identify a dog or its breed.</span></p></div>
-              <div><span class="role-icon vision" aria-hidden="true">V</span><p><strong>Vision model · compares breeds</strong><span>A Vision Transformer reads the photo or your selected region and ranks visual matches across 120 breed classes.</span></p></div>
-              <div><span class="role-icon vision" aria-hidden="true">R</span><p><strong>Assessment · presents the evidence</strong><span>BreedFrame assembles recorded rankings and notes. Model scores describe visual matches; they aren’t calibrated probabilities of breed identity.</span></p></div>
+              <div><span class="role-icon" aria-hidden="true">Q</span><p><strong>Image checks · find a clear subject</strong><span>Apple Vision checks for one dog and visible facial features. Scout checks size, lighting and detail before comparing breeds. These checks can miss dogs and mistake objects for them.</span></p></div>
+              <div><span class="role-icon vision" aria-hidden="true">V</span><p><strong>Vision models · compare breeds</strong><span>ViT compares evidence across views. ResNet-50 ranks possible matches. RT-DETRv2 looks for another dog. SigLIP 2 checks for lookalikes and obstructions.</span></p></div>
+              <div><span class="role-icon vision" aria-hidden="true">R</span><p><strong>Assessment · presents the evidence</strong><span>BreedFrame assembles recorded rankings and notes. Model scores are uncalibrated measures of visual resemblance.</span></p></div>
             </div>
             <p class="model-detail">Controller model: <span id="controller-name">Checking local model…</span>. Each timeline entry’s “Inspect input &amp; result” shows its recorded inputs, outputs, and model metadata.</p>
           </details>
@@ -89,11 +89,36 @@ sh scripts/start.sh</code></pre><p>First-time setup needs internet access and se
         <div id="request-panel" class="request-panel" hidden><span class="eyebrow">YOUR TURN</span><h2>Another view could help.</h2><p id="request-text"></p><p id="request-why"></p><button id="focus-upload" disabled class="button small-button">Choose a follow-up photo ↥</button><span class="small">The case is paused. Prior observations stay with it.</span></div>
         <section class="panel results-panel" aria-labelledby="results-title">
           <div class="panel-heading"><h2 id="results-title"><span class="section-number">03</span> Assessment</h2><span class="tag" id="result-tag">AWAITING EVIDENCE</span></div>
-          <p id="report-intro" class="subtle">Your closest visual breed matches and model scores will appear here.</p>
-          <div id="match-summary" class="match-summary" hidden><h3 id="match-title"></h3><p id="match-score" class="match-score"></p><p id="match-context"></p><p id="match-source" class="small"></p><p id="score-note" class="small"></p></div>
-          <div id="candidates"></div><div id="comparison-views" class="comparison-views"></div><p id="change" class="change" hidden></p><details id="assessment-notes" class="assessment-notes" hidden><summary>Notes and assessment details</summary><div id="uncertainty" class="uncertainty" hidden></div></details>
-          <details id="ranking-history" hidden><summary>Ranking history across photos</summary><div id="ranking-rows"></div></details>
-          <div id="baseline-area" hidden><button id="baseline-button" disabled class="text-button">Compare with direct classification ↗</button><div id="baseline-result"></div></div>
+          <p id="report-intro" class="subtle">Scout will suggest up to three visual matches for a clear dog or explain what made the photo hard to assess.</p>
+          <div id="match-summary" class="match-summary" hidden>
+            <h3 id="match-title" tabindex="-1"></h3>
+            <ol id="possible-matches" aria-label="Possible visual matches in model order" hidden></ol>
+            <p id="match-score"></p><p id="match-context"></p>
+            <div id="review-image" hidden></div>
+            <div class="assessment-actions">
+              <button id="review-subject" class="button small-button" type="button" hidden></button>
+              <button id="select-subject" class="button small-button" hidden>Select one dog</button>
+              <button id="retake" class="button small-button" hidden>Choose a clearer photo</button>
+            </div>
+            <p id="match-source" class="small"></p><p id="score-note" class="small"></p>
+          </div>
+          <div id="candidates"></div>
+          <details id="model-guesses" class="model-guesses" hidden>
+            <summary id="guess-toggle">See model guesses</summary>
+            <p id="guess-note"></p><p id="guess-source" class="small"></p>
+            <div id="guess-list"></div>
+            <a id="guess-export" class="text-button">Download assessment with all guesses ↓</a>
+          </details>
+          <details id="comparison" class="assessment-notes" hidden><summary>Compare photos and raw guesses</summary>
+            <p>Guesses can be misleading even at high scores. A crop belongs to the same photo.</p>
+            <div id="comparison-views" class="comparison-views"></div>
+            <a id="comparison-export" class="text-button">Download assessment with all guesses ↓</a>
+          </details>
+          <details id="assessment-notes" class="assessment-notes" hidden><summary>Notes and assessment details</summary><div id="uncertainty" class="uncertainty" hidden></div></details>
+          <details id="baseline-area" class="assessment-notes" hidden><summary>Direct classifier guesses</summary>
+            <p>Compare this whole photo with the ViT ranking alone. It won’t change your assessment.</p>
+            <button id="baseline-button" disabled class="text-button">Compare with direct classification ↗</button><div id="baseline-result" role="status"></div>
+          </details>
         </section>
         <div class="panel management" id="case-management" hidden><button id="cancel-case" class="button small-button" hidden>Cancel investigation</button><button id="retry-case" disabled class="button small-button" hidden>Retry remaining actions</button><button id="finish-partial" class="button small-button" hidden>I can’t provide another photo</button><a id="report-export" class="text-button" hidden>Download assessment ↓</a><button id="delete-case" class="text-button" hidden>Delete this case</button><p id="cancel-note" class="small" hidden>Cancellation waits for the current bounded call to return. Completed observations stay in the case.</p></div>
         <div class="case-controls"><button id="new-case" class="text-button">＋ Start a separate case</button><a id="export" class="text-button" hidden>Open execution record ↗</a></div>

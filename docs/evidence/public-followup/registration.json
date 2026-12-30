@@ -1,0 +1,53 @@
+{
+  "frozen_utc": "2026-12-30T17:50:45.566051+00:00",
+  "counts": {
+    "distant": 36,
+    "shared": 304,
+    "non-dog": 96,
+    "truncated": 32,
+    "unsupported": 64,
+    "group": 12
+  },
+  "sha256": {
+    "breedframe/__init__.py": "83a2148f12df414fbbbcf72f1e137a235ade1d5aae3851abbe71a8ec42ea0cd6",
+    "breedframe/agent.py": "ccc2c10c8f11cc5b30e369c0507a501c4b590fcff7bca3ac0772a3d8302d951f",
+    "breedframe/app.py": "91532e6fb46ec563ec32cfb5a4769d27001f7d4fcc2aeb281c9cb1723b84c11b",
+    "breedframe/classifier.py": "ff32a11b7b7b10889f8ab2aec4d81b1240d3a22c5b97c4cde4a8e846b6fc733a",
+    "breedframe/config.py": "b434ef0ab43a728f1414f61c3d98e8b86c4296f7e7e242c8ba4f153cd9b0f8ce",
+    "breedframe/contracts.py": "5efdb5bd820a3d7c61bfbe4983ccccf84be0fbedf517c6f2cd59f767b07444a7",
+    "breedframe/controller.py": "6237c12741d9f6a3fbd59ea8b041dc8014ce45455de5eb9736bbb8b8955eb4b4",
+    "breedframe/evidence.py": "e432d0dbc89032d2a795520d384683f002cfe96421ad438deedda49be2400eb0",
+    "breedframe/footprint.py": "d366f13553a79b03a62542a11f21cccd90aaaa0321db32b55379dc18c10b880b",
+    "breedframe/images.py": "8a6c3fc18495dddebe78eeb5f7324fcb9d52cd5b9c0fa93910525412b412bc99",
+    "breedframe/metrics.py": "b51ce861a8b734a512da3218f7f31c7c8f8cd2062e7f4eb9db2d89f83c9a10f7",
+    "breedframe/model_identity.py": "0692bead1bb4c7a843b2542433e28ee38dd9ca197a15c79f3b6527c630ed7937",
+    "breedframe/policies.py": "1766a1c375956a6a7422ac9344f34a1a4279e8f662d559049f3f505ff48d2d71",
+    "breedframe/presentation.py": "f5a75016faccf64c302b4881ce21380a76a58ac81f8d0ab432cc7c4f9aa60a9d",
+    "breedframe/store.py": "8d83b76d407b7a1b0fb4a13dddf048583cd7d081e22845514db59f9ec54f453f",
+    "breedframe/subjects.py": "5a61f7e34f48b6b7d40515f35dc620634ceeee471c150c8e8ab14b562a95e2c2",
+    "breedframe/suggestions.py": "c856aa6d5578f0070b43e6b8ab441577eed69b090094b4dbd36edf43fa2ad977",
+    "docs/evidence/public-followup/inputs.csv": "3e67e46acba24009716c5488566c06c0cf1b43b2bc02289164024e05f882a5f3",
+    "docs/evidence/public-followup/protocol.md": "19d3078d440b13fd63ee82b22d5e6def06ae479a915a9cf1857e224043ae072b",
+    "models/resnet50-candidate/config.json": "a1be0f56d516d0b55f9844ce0fbfe5fb359195cba6c6c102d41ae6c202c84d5e",
+    "models/resnet50-candidate/model.safetensors": "9c6061af1f450bb0847e529fd742aa5066017be379c71bbf5546b198e5b13a1e",
+    "models/resnet50-candidate/preprocessor_config.json": "fd575b890da5a949493e1d1e7a70bfcb9e4b99fe444004d2dbfa253add254741",
+    "models/vit/config.json": "58d5da63978fa75fc04bf940df3ff1c3c2c51e667646104a227011283fa0a179",
+    "models/vit/model.safetensors": "4e48fcd3783e463b751846ccbe0e8277aff44b5727e907d1c4809437d8caf2a6",
+    "models/vit/preprocessor_config.json": "a34861a24e781942424ad790b82bc99348404a2e64ea882de88c40905851698d",
+    "scripts/detect_dogs.swift": "b179f8e8bce08d0d695d9cb96b8e0e0661c9a033ee0f7748b4a82175d70efbd4"
+  },
+  "detector_sha256": "7863f05c85d91623427567ad8631aa5797dc168b183133c482a76c0bfea2611f",
+  "macOS": "27.3.1",
+  "python": "3.11.18",
+  "versions": {
+    "torch": "2.16.0",
+    "transformers": "5.27.0",
+    "pillow": "13.0.0",
+    "numpy": "2.4.6"
+  },
+  "source_archives_sha256": {
+    "annotations.tar.gz": "52425fb6de5c424942b7626b428656fcbd798db970a937df61750c0f1d358e91",
+    "images.tar.gz": "67195c5e1c01f1ab5f9b6a5d22b8c27a580d896ece458917e61d459337fa318d",
+    "coco.zip": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268"
+  }
+}

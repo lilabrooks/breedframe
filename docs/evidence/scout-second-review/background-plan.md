@@ -1,0 +1,9 @@
+# Exploratory check of face lighting
+
+This is a supplement to the [frozen review](review-plan.md). Claude raised the question of brightness elsewhere in the frame in a [follow-up](claude-follow-up-response.txt). This check was specified during the run, before the second reader opened any Scout outcomes for the fresh photos. It does not affect the test, its primary results or any clarity labels.
+
+Use only the second reader’s clear supported photos. For the main reader comparison, count stops over all clear photos. For this additional comparison, first separate those that never reached a face brightness measurement. Among the measured faces, compare how often Scout stopped for face exposure by the original dark facial fur tag. Also count faces with median brightness below 40, the existing lower bound. Preserve stops at other checks separately.
+
+For each measured face, calculate the median grayscale value outside the one saved dog box, using the normalized original and outward pixel rounding as in the [app](../../../breedframe/subjects.py). Keep any frame with no pixels outside the box separate. Split the 0–255 range in equal thirds, below 85, 85 to below 170, and 170 or higher. Report counts within each source and over both. Check whether the association has the same direction in different bands. In a separate check, count breeds with both kinds of faces measured and compare their rates within breed. Show ties and small denominators. There is no new decision rule.
+
+A gap persisting in comparably bright surroundings would support studying how local lighting interacts with fur. A gap confined to dark surroundings would weaken that explanation. The background is an imperfect indicator of exposure at the face. A bright scene can be backlit and the box can miss part of the dog. Source, breed composition, facial detail, framing and subjective ratings can all affect the result. No causal or safety conclusion follows from these comparisons.

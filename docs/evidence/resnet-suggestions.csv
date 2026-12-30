@@ -1,0 +1,52 @@
+photo_id,group,reference,prior_display,display,reason,prior_matches,matches,prior_visible_top3,visible_top3,normalized_png_sha256
+barney-01,supported,scotch_terrier,hidden,hidden,no_dog_detected,,,,,986027a9476c9b661905926f5a229171277514890ad69ef102eeb43a8fc7170f
+barney-02,supported,scotch_terrier,suggestions,suggestions,,Scotch terrier | Giant schnauzer | Standard schnauzer,Scotch terrier | Giant schnauzer | Irish terrier,1,1,d43d704601059dbc54c006d9f604aa5b5c034e0564fdbfc8f17a0e7c68671eea
+sully-01,supported,labrador_retriever,suggestions,suggestions,,Labrador retriever | Bluetick | Walker hound,Labrador retriever | Eskimo dog | Saint Bernard,1,1,44be46284525a0ec1d278df9de3d0599f36a43ed3aab355c1bd531e322f2c7c1
+sully-02,supported,labrador_retriever,suggestions,suggestions,,Labrador retriever | Pug | Golden retriever,Labrador retriever | Eskimo dog | Bull mastiff,1,1,5cf4910c30de720d154b44163744c325c83e7ed89830f29799b53eb782fe3af8
+champ-01,supported,german_shepherd,hidden,hidden,subject_low_resolution small_subject,,,,,8c6bcd1cdad3f341602b3f585f16e41f995c26e532633df5e6300535011b01b9
+champ-02,supported,german_shepherd,hidden,hidden,no_dog_detected,,,,,ed53c25569dd8366992a24fe7c3937109d0be7bcd7ad8c421f1621c185771ad3
+buddy-01,supported,labrador_retriever,suggestions,suggestions,,Weimaraner | Labrador retriever | Chesapeake bay retriever,Labrador retriever | Chesapeake Bay retriever | Kelpie,2,1,693792c3a5963ea847ef2b6fe627e001bb943577beb74abdd0adc230ce3ffb6e
+buddy-02,supported,labrador_retriever,suggestions,suggestions,,Redbone | Vizsla | Doberman,Vizsla | Kelpie | Malinois,miss,miss,859ebece331b131324a4653f4aa97d0611e6acf624516ae7bd44ccc29a8f82e5
+millie-01,supported,english_springer,hidden,hidden,subject_low_resolution small_subject,,,,,a5d4bf53734ba418162d5e8b04944565b02f009a9f91da112578fb1fad038c9e
+millie-02,supported,english_springer,hidden,hidden,subject_low_resolution,,,,,158d698e7c2b4dbc255f6bf6c45fe9c3e980d0b2f1fc233197844b00f746c4d5
+conan-01,supported,malinois,hidden,hidden,small_subject,,,,,31bb2102f4bf875bb6aa31d84b5c10c57d3a13e349ff4f902d1eb687915f2c23
+conan-02,supported,malinois,suggestions,suggestions,,Malinois | German shepherd | Norwegian elkhound,Malinois | German shepherd | Norwegian elkhound,1,1,9ac9e2c09c0870c2e1f8daf5a46ff6c2fc382a227f7e7051e6bfff7bd39af223
+bo-01,unsupported,,hidden,hidden,no_dog_detected,,,,,3c15bcc071d4c014891a103c2ec28ec3c162043e1b11cf866d5edf54a4bc5348
+bo-02,unsupported,,suggestions,suggestions,,Tibetan terrier | Miniature poodle | Irish water spaniel,Standard poodle | Toy poodle | Miniature poodle,,,78a4a93032cfaf087c12984ca076f167537200b2a0b1e8c2f4fe398e7c4d56f7
+multi-01,multiple,,hidden,hidden,no_dog_detected,,,,,8c36e61c74e80603e0b9b9ff0f39555769f83415db1acf87cbdec62ee8b73732
+multi-02,multiple,,hidden,hidden,multiple_dogs,,,,,896c66d8ca7af6cbc66b05cc7f987d85339a7596447e478a1805559ac2270bf3
+cat-01,cats,,hidden,hidden,no_dog_detected,,,,,9ff6882d5fece8ddced3d3d6d21b3fe6d7adc2fbfca32960576ee181940bcbc6
+statue-01,sculptures,,hidden,hidden,no_dog_detected,,,,,a1d51c58f3f88443c5014d405391ed5f3a50cbd6bc5aa771a74dfb03eeed42b4
+horse-01,horses,,hidden,hidden,no_dog_detected,,,,,df9cbfb7ebd2fe7631d9068398cb5e124213cd76d8b936320ba1ef42f34eb880
+mixed-01,unknown,,suggestions,suggestions,,Borzoi | Border collie | Papillon,West Highland white terrier | Border collie | Scotch terrier,,,aab27fa1f5aaa680d1fd5d87eb269ec10bcb72c099ec19a45573f57ae2caea7f
+socks-02,cats,,hidden,hidden,no_dog_detected,,,,,8e72218fff6390087c01c06e274c715aaf43d28f75c706decda844b7170648a3
+valegro-01,horses,,hidden,hidden,no_dog_detected,,,,,6ffe7bd9f6244cf0b95c56ff6bc218f67d1c2d8865bc5f45c7e5d874a58ec2c7
+valegro-02,horses,,hidden,hidden,no_dog_detected,,,,,685e58d757a9fb97038dc36ff8b1b0e670cd5387f942f83f41ec5d58cec5031a
+bobby-statue-01,sculptures,,hidden,hidden,no_dog_detected,,,,,ca39bdc2055c4531874fa63199739caafdb86e77fa81666f1b85d471e2cb0c57
+bobby-statue-02,sculptures,,confirm,hidden,non_dog_leader,,,,,75754d40692c9fb86997b5a0c2b70dca459417be49d77b2335ad23f5610840f1
+blanco-02,supported,collie,suggestions,suggestions,,Great pyrenees | Saluki | Borzoi,Golden retriever | Malamute | Samoyed,miss,miss,c7f553390f28f8c7ee393397dd3a8ee1cf7ba260fbec94731281b3d1583d0558
+blanco-01,supported,collie,hidden,hidden,subject_low_resolution small_subject,,,,,350ef44f74a90ffe55a8d08e82c51647954487d29af0d0fcaf05168f9a62af3c
+buffy-yume-02,multiple,,hidden,hidden,multiple_dogs,,,,,0ef9482777069265a6ef94fb31cb539baac41e06f1b448e17b788a74cd07525d
+buffy-yume-01,multiple,,hidden,hidden,multiple_dogs,,,,,de3f621fa2fc12621f35799f0055c894c796aaf450dd122f3aac20b1b6407aca
+collies-01,multiple,,hidden,hidden,small_subject,,,,,74968daa11e808ce5b4b19a259839bdc235075c8e2bfee6a240cd44ecf17ec0a
+collies-02,multiple,,hidden,hidden,multiple_dogs,,,,,f33c89104d192d685414b940738934e796a00721011be0e489674cffeed121be
+fala-live-02,supported,scotch_terrier,hidden,hidden,no_dog_detected,,,,,7bfd9e0ebdacee8907ece04308b1f31b5d31497c9b62b67f3a918713b214ab94
+fala-live-01,supported,scotch_terrier,hidden,hidden,no_dog_detected,,,,,1e42e87f9d60b115ac526a240725984c30fa5df84af44fb85943295d0e7a05b0
+frankel-02,horses,,hidden,hidden,no_dog_detected,,,,,626cba22e37ccebe6c792758c61001c25bd7fbf313cd47e41609442ba0b555af
+frankel-01,horses,,hidden,hidden,no_dog_detected,,,,,55aebce502a6d47028fad7a0e1a6186c320cf578926ca68c2be1aef1b96d9ff1
+hachiko-statue-05,sculptures,,hidden,hidden,no_dog_detected,,,,,96bbbf40b3628f24ffa366543f5cf9c3d21d9fc8cb5e480475627c60cbe746c7
+hachiko-statue-01,sculptures,,hidden,hidden,no_dog_detected,,,,,d1d4d2262f5e6b6a7297ce6101922420a63476fa61b4a793ec7320b006a39c09
+kabosu-02,unsupported,,hidden,hidden,no_dog_detected,,,,,fdd43e20668fd29891166202eaf57d9bee9a3d14eecb139b54fc31672860443f
+kabosu-01,unsupported,,hidden,hidden,no_dog_detected,,,,,636af3349718f36af93a711677aae9bfe8e978cf08c93a7f8a0b03f73e5ed03d
+koni-02,supported,labrador_retriever,suggestions,suggestions,,Giant schnauzer | Bouvier des flandres | Curly (label incomplete),Curly-coated retriever | Labrador retriever | Flat-coated retriever,miss,2,06befc00c1d779e8d8669e493807eee4ee6baee907fcad54ca20ba8da449dd6f
+koni-01,supported,labrador_retriever,hidden,hidden,subject_low_resolution small_subject,,,,,9920957e041bb5117777c779308786603677d5ed4f69fc06638dcd298c247fd4
+laddie-01,supported,airedale,confirm,confirm,borderline_detection,,,,,3726ace8269f0094b4247adf3179bd7ff7a46d58ed4f781f0ddc4a2e2966a739
+laddie-02,supported,airedale,suggestions,suggestions,,Scottish deerhound | Irish wolfhound | Chesapeake bay retriever,Scottish deerhound | Irish wolfhound | Airedale,miss,3,097d295c69764f280f1e3929797a19a76c3a5158c4646c6283eda5aa55744aa1
+larry-02,cats,,hidden,hidden,no_dog_detected,,,,,e70b4430c1a88c46cbc8ec3ba94df0648b697fe0b45553d776a3f36f09be9c28
+larry-01,cats,,hidden,hidden,no_dog_detected,,,,,01a04fbf2aa8b895c53279f5502271759f3bfa192690075b4708f2610464b8de
+liberty-02,supported,golden_retriever,hidden,hidden,small_subject,,,,,866f6b7f04bdd05d07d95b1653c8c667e5700fb9b91795a6fe1ec59922c5c47a
+liberty-01,supported,golden_retriever,hidden,hidden,subject_low_resolution,,,,,e9287805eb5fd44d77fcb3479371b4401c3a68eb3f75bfb916d175d229bbaef2
+robroy-02,supported,collie,hidden,hidden,no_dog_detected,,,,,88983116e742cd8674d7639c0e9b598945c4ee8b3a2a140c9e25c03ec1634fcc
+robroy-01,supported,collie,confirm,confirm,borderline_detection,,,,,cf770c081465ccf19d753e14dc8684fc5e90ba9df478b539ef88114e18974424
+yuki-02,unknown,,hidden,hidden,small_subject,,,,,501edfd2bea9801da167605da4d70b9c47eb96c397333813da42072592ea5ac6
+yuki-01,unknown,,hidden,hidden,no_dog_detected,,,,,4d090d700e34def03db97a843382304a109b49aaa0b64e4f9d226d6dd9982f3b

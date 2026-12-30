@@ -20,6 +20,6 @@ CASE_SECONDS = 240
 MAX_UPLOAD = 12 * 1024 * 1024
 LIMITATIONS = [
     "Likely visual breed matches only. Scores are uncalibrated model outputs, not genetic ancestry percentages.",
-    "Candidates are alternative classifications across 120 known classes. This model cannot reliably reject non-dogs or unfamiliar breeds.",
+    "Breed lists are limited. Even a clear dog may belong to a breed the models do not recognize.",
     "The text-only controller cannot see coat, ears, body shape, or other visual features. It uses numerical tool observations.",
 ]

@@ -1,0 +1,17 @@
+dataset,keep_if,right,miss,limited,unsupported,group,negative
+544,Group margin under 2 (current),177,0,0,0,0,0
+544,Group margin under 1,177,0,0,0,0,0
+544,Group margin under 0,177,0,0,0,0,0
+544,Group margin below the 834 score,133,0,0,0,0,0
+544,Dog detector at least two thirds,115,0,0,0,0,0
+544,ResNet at least 0.98,165,0,0,0,0,0
+544,No dark recovery,171,0,0,0,0,0
+544,Screen agrees with ResNet,159,0,0,0,0,0
+1332,Group margin under 2 (current),317,3,22,1,1,1
+1332,Group margin under 1,315,3,22,1,1,1
+1332,Group margin under 0,309,3,22,1,1,1
+1332,Group margin below the 834 score,265,3,18,1,0,1
+1332,Dog detector at least two thirds,194,2,12,0,0,1
+1332,ResNet at least 0.98,296,2,21,1,1,1
+1332,No dark recovery,308,3,20,1,1,1
+1332,Screen agrees with ResNet,284,3,18,0,1,1

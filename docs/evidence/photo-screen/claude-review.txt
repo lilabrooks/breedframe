@@ -1,0 +1,45 @@
+I was asked not to use tools, so this review is based only on the packet as pasted. I did not inspect the images, the model weights, or the code running live.
+
+## Verdict
+
+The change does what it claims on the decisions it reports, but it does not meet its stated preservation goal, and the evidence cannot support "ready" for an owner who wants to trust that the zero-guess objective holds. I would not present it as a success without the caveats below.
+
+## Important findings
+
+1. **Preservation failed on the larger set.** On 1,332 clear shared photos, 18 earlier correct lists were lost and 9 gained (net −9). The protocol says a net gain cannot erase losses, and this is a net loss. Losses concentrate in ImageNetV2 (11 of 93 lost) and in breeds outside the 19 fitted classes. The correction was meant to stop this and only partly did.
+
+2. **Exclusions still show lists.** The 1,332 set has 25 lists on 659 excluded photos. The protocol treats each as a failure. The summary's "from 48 to 25" is accurate as a reduction but does not meet zero. Unsupported breeds still show 1 list, and 22 limited shared views still show lists.
+
+3. **Arithmetic checks, with one thing to note.** I re-added the main 1,332 clear rows: 326 before, 317 now, 308 retained, 18 lost, 9 added. That reconciles (308+18=326, 308+9=317). The 544 set reconciles too (171+2=173; 171+6=177). The by-breed table sums match the summary for the clear-shared total.
+
+4. **Overlap and attribution.** The report says the screen decides, but the per-photo `screen` column is only populated on lists and some hidden rows. The ranking-withheld reasons overlap (e.g., `breed_uncertain` and `face_unverified` on the same photo), so the "removed by breed check" and "removed by visibility check" counts are descriptive only. The 1,332 "breed" removals (e.g., 30 of the first replay's losses) cannot be cleanly attributed.
+
+5. **Dark-face improvement is weak and sensitivity-only.** On the second reader's dark-face, both-clear rows: 79→84 hits, with 3 lost and 8 added. Net +5 is small, and it relies on AI-generated tags with possible shared error. The "other faces" group lost 11 and gained 1 (net −10), which the summary reports but does not weigh against the dark-face gain.
+
+6. **Calibration and leakage.** The lookalike projection is trained on Oxford trainval and validated on a hash split of the same breeds. Only 6 negative classes exist, and four of those are absent from the ResNet vocabulary entirely. Validation flagged 118/122 excluded dogs but also 7/382 supported ones, so the "veto" is trained on a different distribution of the same six breeds. Nothing validates on a breed unseen in training. Thresholds (0.30, 0.50, margin 2) were tuned while looking at both public draws, so the 544 and 1,332 numbers are regression checks, not held-out estimates. The protocol says this openly.
+
+7. **Newly exposed controls.** The `dark_detail` route and the screen can newly display names on photos that were previously hidden. In the 1,332 set, 2 hidden-to-list changes came from dark-face recovery (326 and 349 are limited views, which the second reader called clear). These were not in the earlier safe set. The report says so but treats the second reader as neutral.
+
+8. **Old failures remain.** The "all three previous clear-photo misses remained" line should be checked: `old_english_sheepdog` (n=507) still shows `miss` and `great_pyrenees` (n=880) still shows `miss`. Both appear in the saved decisions as displayed lists with the reference absent, so they are wrong lists, not hidden ones. Wrong-list count of 3 on 673 clear is consistent with this.
+
+9. **Reopening and redaction.** The rejected-name redaction is checked by the replay runner and by the summary's "no leakage" statement, but the packet does not include the check output for rejected names on the 1,332 run, only the saved-run summary. I could not verify that claim from the excerpt.
+
+10. **Browser checks.** The browser CSV shows every batch with `shown + rejected + uncertain` summing to the batch size, which is internally consistent. The browser check compares only the saved assessment, not a live conversation, and the report says so.
+
+11. **Timing and devices.** Timing is per worker and excludes lazy loading after the first call. Fallback to CPU is recorded as empty, so the "all on MPS" claim is supported by the device columns.
+
+## What I could not check
+
+- The images and their ratings (no inspection, as instructed).
+- Whether the code in the packet matches what ran (I read it but did not execute it).
+- The 544 and 1,332 `run-*.json` and `registration.json` hashes.
+- The test results beyond the transcript shown.
+- Whether "no leakage" of rejected names holds beyond the saved records.
+
+## Most important next improvement
+
+Stop tuning on the two public draws. Make the fitted negative and the zero-shot gate a single pre-registered rule, fit on a split that does not include those draws, and then run once on a third set. Separately, add an explicit rule that a native winner with a tie or lead from a known-absent breed is treated as unsupported, which would address the remaining 25 exclusion lists on the 1,332 set before further preservation work.
+
+## Practical recommendation
+
+Do not claim the change restores preservation or achieves the zero-guess goal. Report it as a development improvement that reduces unsupported lists on one set, costs 9 net clear hits on the other, and still shows lists on 25 exclusions. Ship only with that wording and the open failures listed.

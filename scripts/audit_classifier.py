@@ -127,13 +127,14 @@ def replay(manifest):
             for scenario, cases in scenarios.items():
                 groups, outcomes = {}, []
                 for f, c in cases:
-                    comparison = evidence.compare(c)
+                    comparison = evidence.compare(c, require_subject=False)
                     ids = comparison["report_eligible_ids"]
                     report = evidence.build_report(
                         c,
                         "visual_matches" if ids else "inconclusive",
                         ids[0] if ids else None,
                         "diagnostic_replay",
+                        require_subject=False,
                     )
                     # Verify JSON serialization of the actual report contract.
                     assert json.loads(json.dumps(report)) == report

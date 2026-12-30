@@ -1,0 +1,51 @@
+## Bottom line
+
+Keep guesses withheld. The evidence points to the breed-support gate and lighting checks as the main sources of withholding, but it does not show that more guesses would be safe. Stop adding exceptions based on the development set.
+
+## Appraisal of the 101 withheld photos
+
+- **The reasons are first-reason counts after retries.** They are not mutually exclusive and not a causal breakdown. "Face lighting 23" may partly be dark coats, not poor photos.
+- **The 35/36 result is weak evidence.** It comes from a different pipeline (ResNet-50, full image, no crop, no ViT, no gates) and is available for only 67 of 101 photos, nonrandomly. It shows the reference breed is usually in the top three. It does not show the current gate would accept it, because the gate needs a margin, not just presence. A correct but uncertain breed is a real tradeoff, not necessarily a bug.
+- **The breed gate does useful work.** It blocked 46 unsupported controls. The open question is the trade ratio for the 38 breed failures, which the data does not reveal.
+- **The totals hide churn.** Six new failures replaced six gains, so "38" is not a stable quantity.
+- **The development set is contaminated.** The recovery rules and the 142-list policy were chosen while looking at these photos. They cannot validate the diagnosis, and the 270/270 control withholding is not evidence of generalization.
+
+## Photo quality vs. open-set error
+
+Measure these separately:
+
+- **Quality (coverage):** the fraction of clear photos that reach a decision, by stratum, judged without breed labels.
+- **Open-set (shown-list rate):** how often lists are shown for unsupported and lookalike breeds.
+
+Agreement between two models is not evidence of identity, because their errors are correlated. The exact-pair and face-override rules are the riskiest, since both models can confidently share a wrong answer.
+
+## The 33 past hits and dark-coat confounding
+
+Current reasons are breed 19, lighting 10, face 2, and size 2. The face-brightness floors (median ≥40, and ≥80 for spans under 10%) plausibly penalize dark coats, which have low face median and low local contrast even when the identity signal is fine. Also note that the 125-to-142 change was not monotone (50 lost, 33 still hidden), so it is not a clean improvement.
+
+Test this directly: label coat darkness independently of the classifiers, then compare lighting rejections for dark and light coats at matched image quality. If dark-coated dogs are rejected far more often while identity is intact, the fix is a better measurement (for example, coat-aware face checks), not looser thresholds tuned on dev.
+
+## Safe next steps
+
+1. Freeze the rules. Add no new exceptions.
+2. Log every gate result per photo, not just the first reason. Keep rankings for rejected photos on a diagnostic-only path that feeds no decisions.
+3. Annotate coat darkness and photo quality on the development set for analysis only.
+4. Prepare the fixed holdout before changing any threshold.
+
+## What to avoid
+
+- Retuning thresholds on the development set.
+- Letting recovery exceptions stack.
+- Treating 173/274 or 270/270 as evidence of generalization.
+- Using two-model agreement as proof of identity for unsupported breeds.
+
+## Minimal falsifiable evaluation
+
+Pre-register on the fixed holdout, with strata: clear supported light coats, clear supported dark coats, unsupported lookalikes, and non-dogs and groups.
+
+- **Primary:** top-three precision among shown lists on clear supported photos. Pre-specify a target lower 95% bound (for example, ≥0.90). Report the observed value, not an assumed zero.
+- **Unsupported:** shown-list rate on lookalikes. Reject the design if its 95% upper bound exceeds a pre-set limit (for example, 5%).
+- **Coat confound:** coverage gap between dark and light coats. Falsify the confound hypothesis if the gap exceeds a pre-set size (for example, 10 points) with no precision difference.
+- **Sample size:** zero errors in n shown lists bounds the error rate near 3/n (rule of three at 95%). About 60 shown lists per stratum is needed to support a 5% bound.
+
+Any result that falls short of these pre-set criteria keeps guessing disabled.

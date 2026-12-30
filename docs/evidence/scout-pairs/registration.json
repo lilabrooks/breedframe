@@ -1,0 +1,29 @@
+{
+  "frozen": "2026-12-30T20:01:44.494135+00:00",
+  "sha256": {
+    "breedframe/__init__.py": "83a2148f12df414fbbbcf72f1e137a235ade1d5aae3851abbe71a8ec42ea0cd6",
+    "breedframe/agent.py": "96faaa40cf795ec88c6350f7120387c1fdeff9105408fa0db96baff7c2939b0a",
+    "breedframe/app.py": "3fd0cb42e9d31dd1b6968495222aa56bbd1de68d36af13c91a58f00ca94d2928",
+    "breedframe/classifier.py": "76e038ff2a4e193643fb20c120729a755e492b35287778c8f96870a4e031d9ca",
+    "breedframe/config.py": "b434ef0ab43a728f1414f61c3d98e8b86c4296f7e7e242c8ba4f153cd9b0f8ce",
+    "breedframe/contracts.py": "f47866f0f8c020dd69277d860bf35f95d91ca70e488a56eb89e65f46ce5b7e26",
+    "breedframe/controller.py": "6237c12741d9f6a3fbd59ea8b041dc8014ce45455de5eb9736bbb8b8955eb4b4",
+    "breedframe/dog_count.py": "5f00b82ff8d7a0af69828b54a3f6100922bbf6795658f0d202c402c5082889ed",
+    "breedframe/evidence.py": "539fcea7762c91ba00bdd75ab7871cae424c837d9bb430108016752d5d677c47",
+    "breedframe/footprint.py": "d366f13553a79b03a62542a11f21cccd90aaaa0321db32b55379dc18c10b880b",
+    "breedframe/images.py": "ae137a47592a9a1d9aef338ba3661c2ebcc8a1a8b03e80c4ce7dd2684b675f1a",
+    "breedframe/lookalikes.npy": "a0e6184f55a5da483354e9862a45da281fc2c40aedd65a66124244fa0038ac47",
+    "breedframe/metrics.py": "b51ce861a8b734a512da3218f7f31c7c8f8cd2062e7f4eb9db2d89f83c9a10f7",
+    "breedframe/model_identity.py": "0692bead1bb4c7a843b2542433e28ee38dd9ca197a15c79f3b6527c630ed7937",
+    "breedframe/policies.py": "0137809df6fbeefe577c2e5a9b17b057f64d3c5afa1481d32bf5578692a308ba",
+    "breedframe/presentation.py": "49a787261d1d4e7fad1d63979e84af478e1d3cba4194a9cce8850ee35a40f217",
+    "breedframe/screening.py": "1dcb40283d1bfd4117d9875c7f62eaddb823dbb65169966fccc1f3d752006a16",
+    "breedframe/store.py": "8d83b76d407b7a1b0fb4a13dddf048583cd7d081e22845514db59f9ec54f453f",
+    "breedframe/subjects.py": "585b340cbcbb9be9ee30e966086286fdb1c41294d2b68bfeb97055af6265be0e",
+    "breedframe/suggestions.py": "d4f085c6695b93f4fc478d0382ecebeaab77642b3b870beaa4103754ce2cc4b9",
+    "docs/evidence/scout-pairs/design.md": "5880611b92d5cccfaaf9e9343c1672e81834193e521fdc395239a6d9d56b89c8",
+    "docs/evidence/scout-pairs/protocol.md": "c065abe634b47ac2a1b280451bcce87668818d2615dd34a28504655492004e5a",
+    "scripts/verify_photo_screen.py": "c0586eb46d5bd446cefc58e6858f71d09a7e87c4c222239e386bdfd1b37f0441",
+    "scripts/verify_second_dogs.py": "a284b6e27800447603763de0897a3f8b24cdd30d085f6d4738d6b46ab4f0b135"
+  }
+}

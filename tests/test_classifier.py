@@ -139,5 +139,7 @@ def test_real_worker_with_generated_weights(tmp_path, label_count):
         assert all(0 <= score <= 1 for score in scores)
         assert scores == sorted(scores, reverse=True)
         assert result["margin"] == pytest.approx(scores[0] - scores[1], abs=2e-6)
+        classifier.close()
+        assert process.exitcode == 0
     finally:
         classifier.close()

@@ -15,11 +15,14 @@ from .agent import Agent
 from .classifier import Classifier
 from .config import CONTROLLER, LIMITATIONS, MAX_UPLOAD, MODEL_DIR, ROOT
 from .controller import Controller
-from .contracts import RegionSelection
+from .contracts import RegionSelection, SubjectReview
 from .evidence import compare
-from .presentation import describe_assessment
+from .presentation import allow_direct_comparison, describe_assessment, display_candidates
 from .store import Store
 from .model_identity import verify_controller
+from .dog_count import verify_counter
+from .screening import verify_screen
+from .suggestions import verify_resnet
 
 store = Store()
 classifier = Classifier()
@@ -116,7 +119,17 @@ def queue(case, baseline=False):
 
 def present_case(case):
     comparison = compare(case)
-    return {**case, "comparison": comparison, "assessment": describe_assessment(case, comparison)}
+    assessment = describe_assessment(case, comparison)
+    allowed = allow_direct_comparison(case, assessment)
+    baseline = case.get("baseline") or {}
+    direct = baseline.get("status") == "complete" and baseline.get("photo_id") == case["photos"][-1]["id"]
+    return {
+        **case,
+        "comparison": comparison,
+        "assessment": assessment,
+        "allow_direct_comparison": allowed,
+        "direct_guesses": display_candidates(baseline) if direct and allowed else [],
+    }
 
 
 @app.get("/api/health")
@@ -157,12 +170,39 @@ def health():
         except (OSError, ValueError, KeyError, TypeError):
             vit_ready = False
             classifier_detail = "The vision model configuration is incomplete or unreadable. Run setup again."
+    try:
+        verify_resnet()
+        resnet_ready = True
+    except (OSError, ValueError):
+        resnet_ready = False
+        missing_assets.append("ResNet-50")
+        classifier_detail = (
+            "ResNet-50 files are missing or differ from the reviewed version. Run setup again."
+        )
+    try:
+        verify_screen()
+        screen_ready = True
+    except (OSError, ValueError):
+        screen_ready = False
+        missing_assets.append("SigLIP 2")
+        classifier_detail = "The photo screening files are missing or changed. Run setup again."
+    try:
+        verify_counter()
+        counter_ready = True
+    except (OSError, ValueError):
+        counter_ready = False
+        missing_assets.append("RT-DETRv2")
+        classifier_detail = "The second-dog detector is missing or changed. Run setup again."
+    classifier_ready = vit_ready and resnet_ready and screen_ready and counter_ready
     return dict(
-        ready=controller_ready and vit_ready,
+        ready=controller_ready and classifier_ready,
         controller=CONTROLLER,
         controller_ready=controller_ready,
         controller_status=controller_status,
-        classifier_ready=vit_ready,
+        classifier_ready=classifier_ready,
+        resnet_ready=resnet_ready,
+        screen_ready=screen_ready,
+        counter_ready=counter_ready,
         classifier_detail=classifier_detail,
         missing_classifier_files=missing_assets,
         detail=detail,
@@ -233,11 +273,19 @@ def add_region(case_id: str, selection: RegionSelection):
     try:
         require_models()
         case = store.add_region(store.load(case_id), selection.model_dump())
-        case.pop("baseline", None)
         return queue(case)
     except Exception:
         busy.release()
         raise
+
+
+@app.post("/api/cases/{case_id}/subject")
+def review_subject(case_id: str, review: SubjectReview):
+    acquire()
+    try:
+        return present_case(store.review_subject(store.load(case_id), review))
+    finally:
+        busy.release()
 
 
 @app.get("/api/cases/{case_id}/photos/{photo_id}/regions/{region_id}")
@@ -265,7 +313,7 @@ def delete_case(case_id: str):
 
 
 @app.get("/api/cases/{case_id}/report")
-def export_report(case_id: str):
+def export_report(case_id: str, include_guesses: bool = False):
     case = store.load(case_id)
     comparison = compare(case)
     assessment = describe_assessment(case, comparison)
@@ -275,6 +323,11 @@ def export_report(case_id: str):
         "",
         f"## {assessment['title']}",
         "",
+    ]
+    if assessment["possible_matches"]:
+        text.extend(f"- {label}" for label in assessment["possible_matches"])
+        text.append("")
+    text += [
         assessment["detail"],
         assessment["context"],
         f"Source: {assessment['source']}" if assessment["source"] else "",
@@ -287,6 +340,13 @@ def export_report(case_id: str):
             f"- {c['display_label']}: {c['score_text']} model score" for c in assessment["candidates"]
         )
         text.append("")
+    if include_guesses:
+        text += [
+            "## Optional model guesses",
+            "",
+            "Raw rankings can be misleading, including on non-dogs.",
+            "",
+        ]
     text += ["## Evidence by photo", ""]
     for view in comparison["views"]:
         text += [
@@ -294,8 +354,24 @@ def export_report(case_id: str):
             f"Quality flags: {', '.join(view['quality_flags']) or 'none recorded'}",
         ]
         for rank in view["rankings"]:
-            text.append(f"Event {rank['event_id']} / {rank['region_id'] or 'whole photo'}:")
-            text.extend(f"- {c['label']}: raw score {c['score']:.6f}" for c in rank["candidates"])
+            text.append(f"Event {rank['event_id']} / {rank['region_id'] or 'whole photo'}")
+            if rank["quality_flags"]:
+                text.append("Ranking excluded from comparison (" + ", ".join(rank["quality_flags"]) + ").")
+            if rank["needs_confirmation"]:
+                text.append("Dog presence is uncertain for this ranking.")
+            if rank["subject_confirmed"]:
+                text.append("The user confirmed one clear dog in this view.")
+            if include_guesses and rank["candidates"]:
+                if suggestions := rank.get("suggestions"):
+                    text.append("ResNet-50 · dog breeds in original ImageNet order")
+                    text.extend(
+                        f"- {c['label']} (rank {c['native_rank']}): raw score {c['score']:.6f}"
+                        for c in suggestions["candidates"]
+                    )
+                text.append("ViT · breed evidence")
+                text.extend(f"- {c['label']}: raw score {c['score']:.6f}" for c in rank["candidates"])
+            elif assessment["candidates"] and rank["event_id"] == report["selected_result_id"]:
+                text.extend(f"- {c['label']}: raw score {c['score']:.6f}" for c in assessment["candidates"])
         text.append("")
     text += [
         "## Notes and assessment details",
@@ -308,10 +384,11 @@ def export_report(case_id: str):
         comparison["aggregation"],
         *LIMITATIONS,
     ]
+    suffix = "-with-guesses" if include_guesses else ""
     return Response(
         "\n".join(text) + "\n",
         media_type="text/markdown",
-        headers={"Content-Disposition": f'attachment; filename="breedframe-{case_id[:8]}.md"'},
+        headers={"Content-Disposition": f'attachment; filename="breedframe-{case_id[:8]}{suffix}.md"'},
     )
 
 
@@ -335,7 +412,6 @@ async def resume_case(case_id: str, photo: UploadFile = File(...)):
     try:
         await run_in_threadpool(require_models)
         case = store.add_photo(store.load(case_id), await photo.read(MAX_UPLOAD + 1))
-        case.pop("baseline", None)
         return queue(case)
     except Exception:
         busy.release()
@@ -352,6 +428,8 @@ def baseline(case_id: str):
         case = store.load(case_id)
         if case["status"] in {"ready", "running"}:
             raise ValueError("Wait for the agent to pause or finish.")
+        if not allow_direct_comparison(case, describe_assessment(case)):
+            raise ValueError("Direct comparison requires a whole photo with visible matches.")
         case["baseline"] = {"status": "running"}
         store.save(case)
         return queue(case, baseline=True)
@@ -386,7 +464,6 @@ def demo_resume(case_id: str):
         if not case.get("demo"):
             raise ValueError("Upload your own follow-up photo for this case.")
         store.add_photo(case, (ROOT / "data/demo/beagle.jpg").read_bytes())
-        case.pop("baseline", None)
         return queue(case)
     except Exception:
         busy.release()

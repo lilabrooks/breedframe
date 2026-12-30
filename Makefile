@@ -14,6 +14,7 @@ check:
 	node --check breedframe/static/agent-flow.js
 	node --test tests/test_agent_flow.cjs
 demo:
+	sh scripts/build_detector.sh
 	PYTHONPATH=. .venv/bin/python scripts/demo.py
 evaluate:
 	PYTHONPATH=. .venv/bin/python scripts/evaluate.py

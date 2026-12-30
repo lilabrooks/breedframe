@@ -2,7 +2,7 @@
 
 20 downloaded photographs form 13 cases, including 7 pairs of distinct photographs of the same named dog. Selection used source identity, reuse terms and visible conditions. Neither BreedFrame model ran on these images during curation.
 
-Open the [local gallery](../data/photo-set-v2/index.html) or [contact sheet](../data/photo-set-v2/contact-sheet.jpg). The [manifest](evidence/photo-set-v2/manifest.json) records presentation order, source URLs, checksums, labels and split groups. [Attribution](evidence/photo-set-v2/attribution.md) records each photograph's terms separately from the software license.
+The [manifest](evidence/photo-set-v2/manifest.json) records presentation order, source URLs, checksums, labels and split groups. [Attribution](evidence/photo-set-v2/attribution.md) records each photograph's terms separately from the software license. If you have prepared the local dataset, open `data/photo-set-v2/index.html` or `data/photo-set-v2/contact-sheet.jpg`. These generated files stay outside Git.
 
 ## Cases
 

@@ -1,7 +1,34 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { agentFlow, actionOrigin, runtimeReadiness } = require('../breedframe/static/agent-flow.js');
+const { agentFlow, actionOrigin, runtimeReadiness, suggestedRegion } = require('../breedframe/static/agent-flow.js');
 const caseState = (status, extra = {}) => ({ status, events: [], ...extra });
+
+test('a rejected photo shows the specific retake instruction while paused', () => {
+  const assessment = { photo_rejected: true, title: 'Photo not suitable', context: 'Move closer.' };
+  const state = agentFlow(caseState('awaiting_photo', { assessment }));
+  assert.equal(state.title, assessment.title);
+  assert.equal(state.detail, assessment.context);
+  assert.equal(state.tone, 'paused');
+});
+
+test('crop hints pad a single box, stay in the image, and never choose a dog in a group', () => {
+  const box = [0.01, 0.2, 0.5, 0.99];
+  const result = suggestedRegion({status: 'checked', boxes: [box]});
+  assert.equal(result.left, 0);
+  assert.equal(result.bottom, 1);
+  assert.ok(result.right > 0.5 && result.top < 0.2);
+  assert.deepEqual(box, [0.01, 0.2, 0.5, 0.99]);
+  for (const boxes of [[], [box, box], [[0, 0, 1, 1]]]) {
+    assert.equal(suggestedRegion({status: 'checked', boxes}), null);
+  }
+  assert.equal(suggestedRegion({status: 'unavailable'}), null);
+  assert.equal(suggestedRegion(null), null);
+});
+
+test('finished status uses the guarded summary, even with saved high-scoring guesses', () => {
+  const assessment = {title: 'No reliable breed match', guesses: [{label: 'beagle', score: 0.99}]};
+  assert.equal(agentFlow(caseState('complete', {assessment})).detail, assessment.title);
+});
 
 test('idle and queued cases do not invent an active decision', () => {
   assert.equal(agentFlow(null).phase, null);

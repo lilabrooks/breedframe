@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+sh scripts/build_detector.sh
 runtime_pid=''
 app_pid=''
 cleanup() {
@@ -11,7 +12,7 @@ trap cleanup EXIT INT TERM
 if ! curl -fsS http://127.0.0.1:11434/api/version >/dev/null 2>&1; then
   /usr/bin/sandbox-exec -f scripts/offline.sb sh scripts/serve_ollama.sh > .runtime/ollama.log 2>&1 &
   runtime_pid=$!
-  for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS http://127.0.0.1:11434/api/version >/dev/null 2>&1; then break; fi
     sleep 1
   done

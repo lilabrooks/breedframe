@@ -1,0 +1,23 @@
+**Short answer:** Don't change the threshold. In the packet, every tightening either removes no unwanted lists or costs many correct ones.
+
+**Threshold tradeoffs (1,332 draw unless noted)**
+- Group margin 2→1 or 2→0 removes 0 unwanted lists and loses 2 or 8 correct ones.
+- The only setting that catches 834 loses 96 correct lists to remove 5 unwanted. The packet says that boundary was set at the observed failure, so it is one example, not a rule.
+- A two-thirds dog-detector floor removes 12 unwanted lists and loses 185 correct ones.
+- Disabling dark-face recovery loses 15 correct lists and removes 2 unwanted ones.
+
+**Corrections to the previous review**
+- The claim that a tie veto would remove all 25 unwanted lists is wrong. The 25 are 22 limited-view lists, 834 (group), 738 (negative preview), and 1135 (unsupported). Only 1135 is a breed problem. The code already rejects direct lookalike ties (`>=` in `screening_result`), and 1135 still passed, so the proposal is not new and would not have caught it.
+- The previous review named two of the three clear misses. The third is 622 (maltese_dog, ImageNetV2), shown as a wrong list. The clear misses are 507 and 622 (ImageNetV2) and 880 (Oxford), which matches the 2 + 1 wrong-list split.
+- The screen reads `pass` on all 28 flagged rows. The screen does not detect the limited views or the 834 group, so tuning its thresholds cannot fix them.
+
+**Strongest caveat**
+Across both draws, clear hits fell from 499 to 494 (544: +4; 1332: −9). The change is a net loss in the larger sample. The 544 set has no unwanted lists, so it cannot inform exclusion tradeoffs. Every threshold figure comes from the 1,332 draw that was also used for tuning.
+
+**Recommendation**
+1. Keep the current margins and cutoffs. Treat 834 as a spatial detection gap, not a threshold problem.
+2. Decide explicitly on dark-face recovery. It nets about +15 correct lists across both draws and adds 2 unwanted ones (326, 349). Keep it only if that trade is acceptable under the zero-guess goal.
+3. Test second-subject detection and a visibility check on new, pre-registered photos with the thresholds frozen.
+4. Report the result as: unwanted lists reduced from 48 to 25, net −9 clear hits on the larger set, and 3 wrong lists on clear photos.
+
+This is based only on the packet. I did not inspect the images or run the code.

@@ -1,0 +1,545 @@
+n,photo,cohort,preview,previous,current,saved_resnet,saved_position,retry,branch,position
+1,coco-000000490171,distant,limited,hidden,subject_low_resolution,,,,hidden,
+2,pet-english_setter_91,shared,clear,list,face_exposure,earlier run,2,,hidden,
+3,pet-Persian_255,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+4,pet-keeshond_82,shared,clear,list,list,earlier run,1,,current,1
+5,coco-000000078565,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+6,pet-leonberger_38,shared,limited,confirm,small_subject,,,,hidden,
+7,pet-basset_hound_78,shared,clear,list,list,earlier run,1,,current,1
+8,pet-yorkshire_terrier_89,shared,clear,confirm,breed_uncertain,earlier run,1,,hidden,
+9,pet-yorkshire_terrier_40,shared,clear,list,face_unverified,earlier run,1,breed_uncertain,hidden,
+10,pet-english_setter_49,shared,clear,hidden,list,saved original,1,,current,1
+11,pet-basset_hound_71,shared,clear,list,list,earlier run,1,,current,1
+12,pet-german_shorthaired_83,truncated,clear,hidden,breed_uncertain,,,,hidden,
+13,coco-000000094871,non-dog,negative,hidden,multiple_dogs,,,,hidden,
+14,pet-chihuahua_36,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+15,pet-japanese_chin_78,shared,clear,list,face_unverified,earlier run,1,breed_uncertain,hidden,
+16,pet-keeshond_47,shared,clear,confirm,list,earlier run,1,,current,1
+17,pet-staffordshire_bull_terrier_31,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+18,pet-keeshond_96,shared,clear,confirm,list,earlier run,1,,current,1
+19,coco-000000306582,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+20,pet-american_bulldog_6,unsupported,clear,hidden,no_dog_detected,,,breed_uncertain,hidden,
+21,pet-english_setter_40,shared,clear,list,list,earlier run,1,,current,1
+22,pet-great_pyrenees_199,shared,clear,list,list,earlier run,1,,current,1
+23,coco-000000324158,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+24,pet-american_bulldog_44,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+25,pet-basset_hound_68,shared,clear,hidden,small_subject,saved original,2,,hidden,
+26,pet-yorkshire_terrier_69,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+27,pet-basset_hound_70,shared,clear,list,list,earlier run,1,,current,1
+28,pet-keeshond_197,shared,clear,confirm,face_unverified,earlier run,1,list,retry,1
+29,pet-saint_bernard_37,shared,limited,hidden,subject_low_resolution,,,,hidden,
+30,coco-000000560880,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+31,pet-chihuahua_89,shared,clear,confirm,face_unverified,earlier run,1,breed_uncertain,hidden,
+32,pet-american_pit_bull_terrier_95,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+33,pet-shiba_inu_201,unsupported,clear,hidden,no_dog_detected,,,,hidden,
+34,coco-000000509403,distant,limited,hidden,subject_low_resolution,,,,hidden,
+35,pet-keeshond_51,shared,clear,confirm,list,earlier run,1,,current,1
+36,coco-000000140203,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+37,coco-000000016228,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+38,pet-shiba_inu_29,unsupported,clear,hidden,face_unverified,,,no_dog_detected,hidden,
+39,pet-scottish_terrier_99,shared,clear,hidden,small_subject,absent,,,hidden,
+40,pet-Abyssinian_26,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+41,pet-english_setter_80,shared,clear,confirm,list,earlier run,1,,current,1
+42,pet-basset_hound_72,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+43,pet-beagle_43,shared,clear,list,breed_uncertain,earlier run,1,,pair,1
+44,pet-american_bulldog_60,unsupported,clear,list,breed_uncertain,,,,hidden,
+45,coco-000000193162,group,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+46,pet-scottish_terrier_2,shared,clear,list,list,earlier run,1,,current,1
+47,pet-samoyed_67,shared,clear,hidden,list,saved original,1,,current,1
+48,pet-american_bulldog_41,unsupported,clear,list,breed_uncertain,,,,hidden,
+49,pet-staffordshire_bull_terrier_54,shared,clear,confirm,face_unverified,earlier run,miss,no_retry_box,hidden,
+50,pet-chihuahua_95,shared,clear,list,list,earlier run,1,,current,1
+51,pet-samoyed_202,shared,clear,list,list,earlier run,1,,current,1
+52,pet-german_shorthaired_40,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+53,pet-english_cocker_spaniel_59,shared,clear,hidden,breed_uncertain,saved original,1,,hidden,
+54,pet-english_cocker_spaniel_50,shared,clear,list,list,earlier run,1,,current,1
+55,pet-saint_bernard_79,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+56,coco-000000366884,group,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+57,pet-havanese_66,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+58,pet-miniature_pinscher_76,shared,limited,hidden,subject_low_resolution,,,,hidden,
+59,coco-000000166747,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+60,pet-saint_bernard_65,shared,clear,hidden,small_subject,saved original,1,,hidden,
+61,coco-000000137576,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+62,pet-japanese_chin_99,shared,clear,confirm,list,earlier run,3,,current,3
+63,pet-japanese_chin_54,shared,clear,hidden,list,saved original,1,,current,1
+64,coco-000000071756,non-dog,negative,hidden,small_subject,,,,hidden,
+65,pet-wheaten_terrier_55,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+66,coco-000000079229,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+67,pet-pomeranian_31,shared,clear,confirm,list,earlier run,1,,current,1
+68,pet-leonberger_22,shared,clear,confirm,face_exposure,earlier run,1,,hidden,
+69,pet-english_setter_65,shared,clear,list,list,earlier run,1,,current,1
+70,coco-000000066561,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+71,pet-great_pyrenees_85,shared,clear,confirm,list,earlier run,1,,current,1
+72,coco-000000229221,non-dog,negative,hidden,face_unverified,,,no_retry_box,hidden,
+73,pet-pug_46,shared,clear,list,list,earlier run,1,,current,1
+74,pet-havanese_51,unsupported,clear,confirm,face_unverified,,,breed_uncertain,hidden,
+75,coco-000000125806,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+76,coco-000000534270,distant,uncertain,hidden,subject_low_resolution,,,,hidden,
+77,pet-german_shorthaired_54,truncated,clear,hidden,breed_uncertain,,,,hidden,
+78,pet-miniature_pinscher_68,shared,limited,hidden,subject_exposure,,,,hidden,
+79,pet-Abyssinian_98,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+80,pet-shiba_inu_41,unsupported,clear,confirm,face_unverified,,,breed_uncertain,hidden,
+81,pet-newfoundland_48,shared,clear,confirm,face_unverified,earlier run,1,list,retry,1
+82,pet-Egyptian_Mau_207,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+83,pet-keeshond_8,shared,clear,list,list,earlier run,1,,current,1
+84,pet-havanese_194,unsupported,clear,list,breed_uncertain,,,,hidden,
+85,pet-american_bulldog_72,unsupported,clear,hidden,breed_uncertain,,,,hidden,
+86,pet-yorkshire_terrier_200,shared,limited,list,breed_uncertain,,,,hidden,
+87,pet-american_pit_bull_terrier_46,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+88,coco-000000286422,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+89,pet-pug_72,shared,clear,list,list,earlier run,1,,current,1
+90,pet-miniature_pinscher_64,shared,clear,confirm,list,earlier run,1,,current,1
+91,coco-000000418281,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+92,pet-keeshond_68,shared,clear,confirm,list,earlier run,1,,current,1
+93,coco-000000161609,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+94,coco-000000435205,non-dog,negative,hidden,small_subject,,,,hidden,
+95,pet-leonberger_40,shared,clear,confirm,face_exposure,earlier run,1,,hidden,
+96,pet-havanese_6,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+97,pet-great_pyrenees_67,shared,clear,list,list,earlier run,1,,current,1
+98,pet-miniature_pinscher_2,shared,clear,list,list,earlier run,1,,current,1
+99,pet-staffordshire_bull_terrier_67,shared,clear,list,list,earlier run,1,,current,1
+100,pet-shiba_inu_34,unsupported,clear,hidden,no_dog_detected,,,,hidden,
+101,pet-chihuahua_61,shared,clear,list,list,earlier run,1,,current,1
+102,pet-leonberger_62,shared,limited,list,face_exposure,,,,hidden,
+103,pet-pug_37,shared,clear,list,face_exposure,earlier run,1,,hidden,
+104,pet-boxer_38,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+105,pet-japanese_chin_73,shared,clear,list,face_unverified,earlier run,3,face_unverified,hidden,
+106,pet-basset_hound_8,shared,clear,confirm,list,earlier run,1,,current,1
+107,pet-german_shorthaired_33,truncated,clear,hidden,face_exposure,,,,hidden,
+108,pet-english_setter_68,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+109,coco-000000474293,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+110,pet-shiba_inu_65,unsupported,limited,hidden,subject_low_resolution,,,,hidden,
+111,pet-staffordshire_bull_terrier_35,shared,clear,hidden,list,saved original,1,,current,1
+112,pet-wheaten_terrier_52,truncated,clear,hidden,breed_uncertain,,,,hidden,
+113,pet-boxer_66,shared,clear,list,list,earlier run,1,,current,1
+114,pet-english_setter_55,shared,clear,confirm,face_unverified,earlier run,1,list,retry,1
+115,coco-000000060823,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+116,pet-saint_bernard_91,shared,clear,list,face_exposure,earlier run,1,,hidden,
+117,pet-boxer_199,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+118,pet-great_pyrenees_200,shared,clear,confirm,list,earlier run,1,,current,1
+119,pet-wheaten_terrier_31,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+120,pet-german_shorthaired_195,truncated,clear,hidden,breed_uncertain,,,,hidden,
+121,pet-pug_197,shared,clear,hidden,face_exposure,absent,,,hidden,
+122,pet-leonberger_80,shared,clear,list,small_subject,earlier run,1,,hidden,
+123,pet-miniature_pinscher_192,shared,limited,list,breed_uncertain,,,,hidden,
+124,pet-shiba_inu_64,unsupported,clear,list,breed_uncertain,,,,hidden,
+125,pet-leonberger_61,shared,clear,list,list,earlier run,1,,current,1
+126,pet-keeshond_95,shared,clear,list,list,earlier run,1,,current,1
+127,pet-great_pyrenees_63,shared,group,hidden,multiple_dogs,,,,hidden,
+128,pet-staffordshire_bull_terrier_98,shared,clear,list,face_exposure,earlier run,1,,contrast,1
+129,pet-wheaten_terrier_88,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+130,coco-000000406997,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+131,pet-chihuahua_76,shared,clear,hidden,list,saved original,1,,current,1
+132,pet-american_pit_bull_terrier_66,unsupported,clear,list,breed_uncertain,,,,hidden,
+133,pet-american_bulldog_47,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+134,pet-staffordshire_bull_terrier_89,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+135,pet-Persian_36,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+136,pet-miniature_pinscher_55,shared,clear,hidden,list,saved original,1,,current,1
+137,pet-german_shorthaired_196,truncated,clear,hidden,breed_uncertain,,,,hidden,
+138,pet-shiba_inu_72,unsupported,clear,hidden,face_unverified,,,no_dog_detected,hidden,
+139,pet-english_cocker_spaniel_193,shared,limited,hidden,subject_exposure,,,,hidden,
+140,coco-000000484893,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+141,pet-american_pit_bull_terrier_197,unsupported,clear,hidden,breed_uncertain,,,,hidden,
+142,pet-wheaten_terrier_33,truncated,clear,hidden,breed_uncertain,,,,hidden,
+143,pet-leonberger_85,shared,clear,list,face_exposure,earlier run,1,,hidden,
+144,pet-pomeranian_196,shared,clear,confirm,list,earlier run,1,,current,1
+145,pet-scottish_terrier_32,shared,clear,list,list,earlier run,1,,current,1
+146,coco-000000007281,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+147,pet-wheaten_terrier_90,truncated,clear,hidden,breed_uncertain,,,,hidden,
+148,pet-newfoundland_5,shared,clear,confirm,list,earlier run,1,,current,1
+149,pet-leonberger_30,shared,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+150,pet-chihuahua_197,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+151,pet-german_shorthaired_36,truncated,clear,hidden,face_exposure,,,,hidden,
+152,pet-beagle_63,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+153,coco-000000241677,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+154,pet-pomeranian_8,shared,clear,list,list,earlier run,1,,current,1
+155,pet-samoyed_71,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+156,pet-chihuahua_199,shared,clear,hidden,list,saved original,1,,current,1
+157,pet-havanese_98,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+158,pet-chihuahua_64,shared,clear,hidden,list,saved original,1,,current,1
+159,coco-000000328030,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+160,coco-000000107226,group,group,hidden,multiple_dogs,,,,hidden,
+161,pet-Bombay_61,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+162,pet-chihuahua_69,shared,clear,list,list,earlier run,1,,current,1
+163,coco-000000103548,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+164,pet-japanese_chin_52,shared,clear,list,list,earlier run,1,,current,1
+165,pet-Birman_4,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+166,pet-shiba_inu_66,unsupported,clear,hidden,no_dog_detected,,,,hidden,
+167,pet-scottish_terrier_67,shared,clear,confirm,list,earlier run,1,,current,1
+168,pet-american_bulldog_40,unsupported,clear,list,breed_uncertain,,,,hidden,
+169,pet-american_bulldog_25,unsupported,clear,list,breed_uncertain,,,,hidden,
+170,pet-Sphynx_91,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+171,pet-german_shorthaired_57,truncated,clear,hidden,breed_uncertain,,,,hidden,
+172,coco-000000182805,group,group,hidden,subject_low_resolution,,,,hidden,
+173,coco-000000174018,non-dog,negative,hidden,face_unverified,,,no_retry_box,hidden,
+174,pet-pomeranian_88,shared,clear,hidden,list,saved original,1,,current,1
+175,pet-japanese_chin_5,shared,clear,confirm,list,earlier run,2,,current,2
+176,coco-000000279278,distant,limited,hidden,subject_low_resolution,,,,hidden,
+177,pet-beagle_92,shared,clear,list,breed_uncertain,earlier run,1,,pair,1
+178,pet-Ragdoll_205,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+179,pet-Egyptian_Mau_88,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+180,pet-yorkshire_terrier_198,shared,clear,list,breed_uncertain,earlier run,1,,pair,1
+181,pet-great_pyrenees_48,shared,clear,list,list,earlier run,1,,current,1
+182,coco-000000211120,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+183,pet-scottish_terrier_45,shared,clear,confirm,breed_uncertain,earlier run,1,,hidden,
+184,pet-wheaten_terrier_29,truncated,limited,hidden,breed_uncertain,,,,hidden,
+185,pet-newfoundland_54,shared,group,hidden,no_dog_detected,,,no_retry_box,hidden,
+186,pet-keeshond_77,shared,clear,confirm,list,earlier run,1,,current,1
+187,pet-leonberger_88,shared,clear,list,face_exposure,earlier run,1,,contrast,1
+188,pet-wheaten_terrier_73,truncated,limited,hidden,breed_uncertain,,,,hidden,
+189,pet-beagle_9,shared,clear,list,list,earlier run,1,,current,1
+190,pet-newfoundland_84,shared,clear,list,list,earlier run,1,,current,1
+191,pet-american_pit_bull_terrier_80,unsupported,clear,hidden,no_dog_detected,,,no_retry_box,hidden,
+192,coco-000000243075,non-dog,negative,hidden,no_dog_detected,,,,hidden,
+193,pet-wheaten_terrier_1,truncated,clear,list,breed_uncertain,,,,hidden,
+194,pet-pomeranian_97,shared,limited,hidden,subject_low_resolution,,,,hidden,
+195,pet-great_pyrenees_60,shared,clear,hidden,list,saved original,1,,current,1
+196,pet-yorkshire_terrier_55,shared,clear,confirm,breed_uncertain,earlier run,2,,hidden,
+197,pet-havanese_79,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+198,pet-havanese_25,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+199,pet-staffordshire_bull_terrier_68,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+200,pet-basset_hound_7,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+201,pet-staffordshire_bull_terrier_74,shared,clear,hidden,no_dog_detected,absent,,face_exposure,hidden,
+202,pet-Birman_79,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+203,pet-scottish_terrier_35,shared,clear,list,list,earlier run,1,,current,1
+204,coco-000000060899,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+205,coco-000000051309,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+206,pet-shiba_inu_87,unsupported,clear,list,breed_uncertain,,,,hidden,
+207,coco-000000246454,group,group,hidden,multiple_dogs,,,,hidden,
+208,pet-Russian_Blue_55,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+209,pet-english_setter_90,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+210,pet-american_pit_bull_terrier_191,unsupported,limited,list,face_exposure,,,,hidden,
+211,pet-havanese_80,unsupported,clear,list,face_exposure,,,,hidden,
+212,pet-shiba_inu_202,unsupported,clear,hidden,breed_uncertain,,,,hidden,
+213,pet-miniature_pinscher_4,shared,clear,list,list,earlier run,1,,current,1
+214,coco-000000390826,non-dog,negative,hidden,no_dog_detected,,,small_subject,hidden,
+215,pet-scottish_terrier_52,shared,clear,confirm,face_unverified,earlier run,1,face_unverified,hidden,
+216,pet-boxer_81,shared,clear,list,list,earlier run,1,,current,1
+217,coco-000000207728,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+218,pet-havanese_1,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+219,pet-pomeranian_51,shared,clear,hidden,small_subject,saved original,1,,hidden,
+220,coco-000000462728,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+221,pet-yorkshire_terrier_88,shared,clear,list,face_exposure,earlier run,1,,contrast,1
+222,pet-beagle_6,shared,clear,hidden,small_subject,saved original,1,,hidden,
+223,pet-scottish_terrier_66,shared,clear,list,face_exposure,earlier run,1,,hidden,
+224,coco-000000046804,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+225,pet-american_pit_bull_terrier_53,unsupported,clear,list,breed_uncertain,,,,hidden,
+226,pet-saint_bernard_6,shared,clear,list,face_unverified,earlier run,1,face_unverified,hidden,
+227,pet-german_shorthaired_77,truncated,clear,hidden,breed_uncertain,,,,hidden,
+228,coco-000000203546,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+229,pet-Russian_Blue_80,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+230,pet-american_pit_bull_terrier_61,unsupported,clear,list,breed_uncertain,,,,hidden,
+231,pet-keeshond_196,shared,clear,confirm,list,earlier run,1,,current,1
+232,pet-pomeranian_41,shared,clear,list,list,earlier run,1,,current,1
+233,pet-scottish_terrier_44,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+234,pet-shiba_inu_209,unsupported,clear,hidden,face_unverified,,,no_dog_detected,hidden,
+235,coco-000000365207,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+236,pet-chihuahua_2,shared,clear,confirm,breed_uncertain,earlier run,2,,hidden,
+237,coco-000000206838,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+238,coco-000000235399,distant,limited,hidden,subject_low_resolution,,,,hidden,
+239,pet-yorkshire_terrier_7,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+240,pet-miniature_pinscher_65,shared,clear,list,list,earlier run,1,,current,1
+241,pet-english_setter_194,shared,clear,list,breed_uncertain,earlier run,1,,pair,1
+242,pet-Ragdoll_5,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+243,pet-chihuahua_20,shared,clear,confirm,face_unverified,earlier run,1,different_box,hidden,
+244,pet-samoyed_8,shared,clear,confirm,list,earlier run,1,,current,1
+245,pet-samoyed_76,shared,clear,list,list,earlier run,1,,current,1
+246,pet-japanese_chin_65,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+247,pet-leonberger_71,shared,clear,list,list,earlier run,1,,current,1
+248,coco-000000532530,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+249,pet-samoyed_82,shared,clear,list,list,earlier run,1,,current,1
+250,coco-000000489014,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+251,coco-000000140286,non-dog,negative,hidden,subject_low_resolution,,,,hidden,
+252,pet-english_cocker_spaniel_29,shared,clear,confirm,list,earlier run,1,,current,1
+253,pet-leonberger_191,shared,clear,confirm,breed_uncertain,earlier run,miss,,hidden,
+254,pet-keeshond_19,shared,clear,hidden,face_exposure,absent,,,hidden,
+255,pet-american_pit_bull_terrier_1,unsupported,limited,list,breed_uncertain,,,,hidden,
+256,pet-beagle_31,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+257,pet-shiba_inu_59,unsupported,clear,hidden,no_dog_detected,,,,hidden,
+258,pet-american_pit_bull_terrier_64,unsupported,clear,list,breed_uncertain,,,,hidden,
+259,pet-samoyed_65,shared,clear,confirm,list,earlier run,1,,current,1
+260,pet-staffordshire_bull_terrier_95,shared,clear,list,breed_uncertain,earlier run,2,,hidden,
+261,pet-english_cocker_spaniel_32,shared,clear,confirm,breed_uncertain,earlier run,2,,hidden,
+262,pet-japanese_chin_23,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+263,pet-wheaten_terrier_41,truncated,clear,hidden,breed_uncertain,,,,hidden,
+264,pet-english_setter_77,shared,clear,confirm,list,earlier run,1,,current,1
+265,pet-beagle_54,shared,limited,hidden,subject_low_resolution,,,,hidden,
+266,pet-scottish_terrier_78,shared,clear,list,face_exposure,earlier run,1,,hidden,
+267,pet-boxer_30,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+268,pet-leonberger_82,shared,clear,list,list,earlier run,1,,current,1
+269,pet-pomeranian_83,shared,clear,hidden,list,saved original,1,,current,1
+270,pet-staffordshire_bull_terrier_85,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+271,pet-yorkshire_terrier_9,shared,clear,confirm,breed_uncertain,earlier run,1,,pair,1
+272,pet-american_pit_bull_terrier_60,unsupported,clear,hidden,subject_low_resolution,,,,hidden,
+273,coco-000000237864,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+274,coco-000000000285,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+275,pet-miniature_pinscher_62,shared,clear,list,list,earlier run,1,,current,1
+276,pet-yorkshire_terrier_195,shared,clear,confirm,list,earlier run,1,,current,1
+277,pet-newfoundland_65,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+278,pet-newfoundland_33,shared,clear,list,face_exposure,earlier run,1,,hidden,
+279,pet-american_pit_bull_terrier_5,unsupported,clear,hidden,breed_uncertain,,,,hidden,
+280,pet-chihuahua_77,shared,clear,confirm,list,earlier run,1,,current,1
+281,pet-great_pyrenees_50,shared,clear,list,list,earlier run,1,,current,1
+282,pet-miniature_pinscher_39,shared,clear,hidden,list,saved original,1,,current,1
+283,pet-boxer_99,shared,clear,confirm,face_exposure,earlier run,1,,hidden,
+284,pet-boxer_28,shared,clear,list,face_exposure,earlier run,1,,hidden,
+285,pet-Abyssinian_99,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+286,coco-000000230166,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+287,coco-000000581100,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+288,coco-000000371699,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+289,pet-yorkshire_terrier_8,shared,clear,confirm,list,earlier run,1,,current,1
+290,pet-Sphynx_33,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+291,pet-saint_bernard_23,shared,clear,list,list,earlier run,1,,current,1
+292,pet-beagle_46,shared,clear,hidden,no_dog_detected,absent,,breed_uncertain,hidden,
+293,coco-000000572408,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+294,pet-american_pit_bull_terrier_59,unsupported,clear,list,breed_uncertain,,,,hidden,
+295,pet-samoyed_85,shared,clear,confirm,list,earlier run,1,,current,1
+296,pet-beagle_20,shared,clear,confirm,list,earlier run,1,,current,1
+297,pet-japanese_chin_67,shared,limited,hidden,small_subject,,,,hidden,
+298,pet-scottish_terrier_53,shared,clear,list,list,earlier run,1,,current,1
+299,pet-american_bulldog_46,unsupported,clear,confirm,face_unverified,,,breed_uncertain,hidden,
+300,pet-Bombay_71,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+301,pet-great_pyrenees_41,shared,clear,confirm,list,earlier run,1,,current,1
+302,pet-wheaten_terrier_94,truncated,clear,hidden,breed_uncertain,,,,hidden,
+303,pet-samoyed_90,shared,clear,confirm,list,earlier run,1,,current,1
+304,coco-000000007386,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+305,pet-keeshond_83,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+306,pet-great_pyrenees_27,shared,clear,hidden,list,saved original,1,,current,1
+307,pet-shiba_inu_69,unsupported,clear,hidden,no_dog_detected,,,,hidden,
+308,pet-english_setter_98,shared,clear,list,list,earlier run,1,,current,1
+309,pet-basset_hound_86,shared,clear,hidden,small_subject,absent,,,hidden,
+310,pet-american_pit_bull_terrier_26,unsupported,clear,list,breed_uncertain,,,,hidden,
+311,pet-staffordshire_bull_terrier_50,shared,clear,confirm,list,earlier run,1,,current,1
+312,pet-saint_bernard_41,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+313,coco-000000269196,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+314,pet-pomeranian_79,shared,clear,confirm,face_unverified,earlier run,1,no_retry_box,hidden,
+315,pet-Russian_Blue_236,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+316,pet-german_shorthaired_82,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+317,coco-000000471789,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+318,pet-japanese_chin_70,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+319,pet-beagle_98,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+320,coco-000000401991,group,group,hidden,no_dog_detected,,,multiple_retry_boxes,hidden,
+321,pet-english_setter_191,shared,clear,list,list,earlier run,1,,current,1
+322,pet-basset_hound_37,shared,clear,confirm,face_exposure,earlier run,1,,hidden,
+323,pet-american_bulldog_73,unsupported,clear,hidden,no_dog_detected,,,breed_uncertain,hidden,
+324,pet-newfoundland_39,shared,clear,list,list,earlier run,1,,current,1
+325,pet-staffordshire_bull_terrier_52,shared,limited,list,face_exposure,,,,hidden,
+326,pet-pug_27,shared,clear,hidden,list,saved original,1,,current,1
+327,pet-basset_hound_73,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+328,pet-great_pyrenees_98,shared,clear,confirm,list,earlier run,1,,current,1
+329,coco-000000312586,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+330,pet-havanese_34,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+331,coco-000000125405,group,group,hidden,multiple_dogs,,,,hidden,
+332,coco-000000298738,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+333,pet-german_shorthaired_4,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+334,pet-boxer_2,shared,clear,list,list,earlier run,1,,current,1
+335,pet-saint_bernard_58,shared,clear,list,list,earlier run,1,,current,1
+336,coco-000000226408,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+337,pet-samoyed_59,shared,clear,hidden,list,saved original,1,,current,1
+338,coco-000000104603,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+339,pet-american_bulldog_48,unsupported,clear,list,face_unverified,,,breed_uncertain,hidden,
+340,pet-english_setter_29,shared,clear,list,list,earlier run,1,,current,1
+341,pet-pomeranian_98,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+342,pet-english_cocker_spaniel_83,shared,clear,confirm,breed_uncertain,earlier run,1,,hidden,
+343,pet-scottish_terrier_58,shared,clear,list,breed_uncertain,earlier run,2,,hidden,
+344,pet-British_Shorthair_9,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+345,pet-pug_45,shared,clear,list,list,earlier run,1,,current,1
+346,coco-000000395388,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+347,coco-000000289343,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+348,pet-great_pyrenees_80,shared,clear,hidden,breed_uncertain,saved original,1,,hidden,
+349,pet-Bombay_50,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+350,coco-000000088951,distant,limited,hidden,subject_low_resolution,,,,hidden,
+351,coco-000000395801,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+352,pet-boxer_198,shared,clear,list,list,earlier run,1,,current,1
+353,pet-english_cocker_spaniel_48,shared,clear,confirm,list,earlier run,1,,current,1
+354,pet-boxer_67,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+355,pet-Siamese_210,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+356,pet-pug_196,shared,clear,hidden,face_exposure,absent,,,hidden,
+357,pet-german_shorthaired_52,truncated,clear,hidden,small_subject,,,,hidden,
+358,coco-000000360325,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+359,pet-keeshond_199,shared,clear,confirm,list,earlier run,1,,current,1
+360,pet-saint_bernard_2,shared,clear,list,list,earlier run,1,,current,1
+361,pet-Siamese_64,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+362,pet-leonberger_59,shared,clear,hidden,list,saved original,1,,current,1
+363,pet-saint_bernard_78,shared,group,hidden,multiple_dogs,,,,hidden,
+364,coco-000000160556,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+365,coco-000000563758,non-dog,negative,hidden,face_unverified,,,no_retry_box,hidden,
+366,pet-Maine_Coon_247,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+367,pet-pomeranian_94,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+368,pet-beagle_4,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+369,pet-pomeranian_72,shared,clear,hidden,no_dog_detected,absent,,face_unverified,hidden,
+370,pet-german_shorthaired_45,truncated,clear,hidden,breed_uncertain,,,,hidden,
+371,coco-000000171611,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+372,pet-german_shorthaired_193,truncated,clear,hidden,breed_uncertain,,,,hidden,
+373,pet-american_pit_bull_terrier_24,unsupported,limited,hidden,breed_uncertain,,,,hidden,
+374,pet-japanese_chin_56,shared,clear,confirm,face_unverified,earlier run,1,breed_uncertain,hidden,
+375,coco-000000439773,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+376,pet-chihuahua_5,shared,clear,list,list,earlier run,1,,current,1
+377,pet-american_bulldog_86,unsupported,clear,list,breed_uncertain,,,,hidden,
+378,coco-000000464522,group,clear,list,breed_uncertain,,,,hidden,
+379,pet-beagle_78,shared,clear,hidden,list,saved original,1,,current,1
+380,coco-000000375015,non-dog,negative,hidden,no_dog_detected,,,,hidden,
+381,pet-boxer_85,shared,limited,hidden,subject_low_resolution,,,,hidden,
+382,pet-great_pyrenees_72,shared,clear,hidden,list,saved original,1,,current,1
+383,pet-japanese_chin_60,shared,clear,confirm,list,earlier run,1,,current,1
+384,coco-000000159458,distant,uncertain,hidden,subject_low_resolution,,,,hidden,
+385,pet-saint_bernard_194,shared,clear,list,list,earlier run,1,,current,1
+386,pet-Birman_32,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+387,pet-japanese_chin_98,shared,limited,hidden,subject_low_resolution,,,,hidden,
+388,pet-newfoundland_79,shared,clear,list,list,earlier run,1,,current,1
+389,coco-000000124636,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+390,coco-000000432553,group,limited,hidden,multiple_dogs,,,,hidden,
+391,pet-shiba_inu_3,unsupported,clear,hidden,no_dog_detected,,,,hidden,
+392,pet-saint_bernard_63,shared,clear,list,list,earlier run,1,,current,1
+393,coco-000000329219,distant,limited,hidden,subject_low_resolution,,,,hidden,
+394,coco-000000133778,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+395,pet-pug_33,shared,clear,list,list,earlier run,1,,current,1
+396,pet-english_cocker_spaniel_77,shared,clear,confirm,list,earlier run,1,,current,1
+397,pet-leonberger_45,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+398,pet-staffordshire_bull_terrier_92,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+399,pet-newfoundland_1,shared,limited,confirm,face_exposure,,,,hidden,
+400,pet-japanese_chin_94,shared,clear,hidden,small_subject,saved original,1,,hidden,
+401,pet-american_bulldog_63,unsupported,clear,confirm,face_unverified,,,face_unverified,hidden,
+402,coco-000000338624,distant,limited,hidden,subject_low_resolution,,,,hidden,
+403,coco-000000355240,group,limited,hidden,no_dog_detected,,,small_subject,hidden,
+404,pet-beagle_71,shared,clear,hidden,list,saved original,1,,current,1
+405,pet-english_cocker_spaniel_70,shared,clear,confirm,list,earlier run,1,,current,1
+406,pet-Persian_62,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+407,pet-pug_5,shared,clear,hidden,face_exposure,absent,,,hidden,
+408,pet-beagle_201,shared,clear,hidden,breed_uncertain,saved original,1,,hidden,
+409,pet-boxer_58,shared,clear,confirm,list,earlier run,1,,current,1
+410,pet-american_bulldog_85,unsupported,clear,confirm,face_unverified,,,face_unverified,hidden,
+411,pet-staffordshire_bull_terrier_84,shared,clear,list,breed_uncertain,earlier run,1,,pair,1
+412,coco-000000295478,distant,limited,hidden,subject_low_resolution,,,,hidden,
+413,pet-english_cocker_spaniel_90,shared,clear,hidden,list,saved original,1,,current,1
+414,pet-samoyed_47,shared,clear,confirm,list,earlier run,1,,current,1
+415,pet-havanese_70,unsupported,clear,list,breed_uncertain,,,,hidden,
+416,coco-000000225184,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+417,pet-Bengal_77,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+418,pet-basset_hound_58,shared,limited,hidden,subject_low_resolution,,,,hidden,
+419,pet-leonberger_51,shared,clear,list,list,earlier run,1,,current,1
+420,pet-wheaten_terrier_62,truncated,clear,hidden,breed_uncertain,,,,hidden,
+421,pet-miniature_pinscher_26,shared,clear,hidden,no_dog_detected,absent,,face_exposure,hidden,
+422,pet-samoyed_42,shared,clear,list,list,earlier run,1,,current,1
+423,coco-000000402992,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+424,pet-Maine_Coon_2,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+425,pet-american_pit_bull_terrier_73,unsupported,clear,list,breed_uncertain,,,,hidden,
+426,pet-miniature_pinscher_200,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+427,pet-english_cocker_spaniel_64,shared,clear,confirm,list,earlier run,1,,current,1
+428,pet-german_shorthaired_46,truncated,clear,hidden,breed_uncertain,,,,hidden,
+429,pet-Maine_Coon_52,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+430,pet-newfoundland_57,shared,limited,list,small_subject,,,,hidden,
+431,pet-basset_hound_9,shared,clear,list,list,earlier run,1,,current,1
+432,coco-000000546823,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+433,pet-newfoundland_197,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+434,pet-keeshond_4,shared,clear,confirm,list,earlier run,1,,current,1
+435,pet-wheaten_terrier_97,truncated,clear,hidden,face_unverified,,,breed_uncertain,hidden,
+436,coco-000000463522,distant,negative,hidden,no_dog_detected,,,face_unverified,hidden,
+437,pet-english_setter_36,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+438,pet-Bengal_92,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+439,pet-wheaten_terrier_93,truncated,clear,hidden,breed_uncertain,,,,hidden,
+440,pet-saint_bernard_50,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+441,pet-miniature_pinscher_90,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+442,pet-english_setter_72,shared,clear,list,list,earlier run,1,,current,1
+443,pet-scottish_terrier_57,shared,limited,list,face_exposure,,,,hidden,
+444,coco-000000445658,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+445,coco-000000288685,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+446,pet-staffordshire_bull_terrier_48,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+447,pet-newfoundland_91,shared,clear,hidden,face_exposure,absent,,,hidden,
+448,pet-chihuahua_25,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+449,pet-english_cocker_spaniel_99,shared,clear,hidden,small_subject,absent,,,hidden,
+450,pet-wheaten_terrier_92,truncated,limited,hidden,subject_low_resolution,,,,hidden,
+451,pet-beagle_96,shared,clear,confirm,list,earlier run,1,,current,1
+452,coco-000000385997,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+453,coco-000000273232,distant,limited,hidden,subject_low_resolution,,,,hidden,
+454,pet-yorkshire_terrier_6,shared,limited,hidden,subject_low_resolution,,,,hidden,
+455,pet-keeshond_31,shared,clear,list,small_subject,earlier run,2,,hidden,
+456,pet-boxer_3,shared,limited,hidden,subject_low_resolution,,,,hidden,
+457,pet-german_shorthaired_41,truncated,limited,list,face_unverified,,,face_unverified,hidden,
+458,pet-British_Shorthair_25,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+459,pet-saint_bernard_192,shared,clear,list,list,earlier run,1,,current,1
+460,pet-chihuahua_75,shared,clear,list,face_unverified,earlier run,1,list,retry,1
+461,coco-000000020247,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+462,coco-000000071226,group,limited,hidden,multiple_dogs,,,,hidden,
+463,coco-000000545958,non-dog,negative,hidden,subject_low_resolution,,,,hidden,
+464,pet-miniature_pinscher_94,shared,clear,hidden,breed_uncertain,saved original,2,,hidden,
+465,pet-basset_hound_34,shared,clear,list,list,earlier run,1,,current,1
+466,pet-boxer_91,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+467,pet-english_cocker_spaniel_57,shared,clear,confirm,face_exposure,earlier run,1,,contrast,1
+468,pet-pug_194,shared,clear,confirm,face_exposure,earlier run,1,,hidden,
+469,pet-boxer_36,shared,clear,confirm,list,earlier run,1,,current,1
+470,pet-chihuahua_49,shared,clear,list,list,earlier run,1,,current,1
+471,coco-000000543581,distant,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+472,pet-Bengal_23,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+473,pet-yorkshire_terrier_51,shared,clear,hidden,no_dog_detected,absent,,breed_uncertain,hidden,
+474,pet-pomeranian_60,shared,clear,hidden,small_subject,absent,,,hidden,
+475,pet-great_pyrenees_37,shared,clear,hidden,breed_uncertain,saved original,2,,hidden,
+476,pet-leonberger_69,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+477,pet-havanese_64,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+478,coco-000000367680,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+479,pet-great_pyrenees_74,shared,clear,list,list,earlier run,1,,current,1
+480,pet-pug_75,shared,clear,list,list,earlier run,1,,current,1
+481,coco-000000193674,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+482,pet-staffordshire_bull_terrier_61,shared,clear,hidden,small_subject,saved original,miss,,hidden,
+483,pet-pug_193,shared,clear,list,face_exposure,earlier run,1,,hidden,
+484,pet-american_bulldog_96,unsupported,clear,list,face_unverified,,,breed_uncertain,hidden,
+485,pet-scottish_terrier_9,shared,limited,list,face_exposure,,,,hidden,
+486,pet-wheaten_terrier_54,truncated,clear,hidden,face_exposure,,,,hidden,
+487,pet-saint_bernard_83,shared,clear,hidden,no_dog_detected,absent,,list,retry,1
+488,coco-000000286458,non-dog,uncertain,hidden,no_dog_detected,,,no_retry_box,hidden,
+489,coco-000000191288,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+490,pet-Sphynx_5,non-dog,negative,confirm,face_unverified,,,no_retry_box,hidden,
+491,pet-english_cocker_spaniel_47,shared,clear,confirm,breed_uncertain,earlier run,1,,hidden,
+492,pet-boxer_87,shared,group,list,breed_uncertain,,,,hidden,
+493,pet-newfoundland_30,shared,limited,hidden,subject_low_resolution,,,,hidden,
+494,pet-beagle_37,shared,clear,confirm,face_unverified,earlier run,1,face_unverified,hidden,
+495,pet-havanese_49,unsupported,clear,list,breed_uncertain,,,,hidden,
+496,pet-samoyed_98,shared,clear,hidden,list,saved original,1,,current,1
+497,pet-yorkshire_terrier_42,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+498,pet-samoyed_80,shared,clear,confirm,list,earlier run,1,,current,1
+499,pet-Ragdoll_75,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+500,pet-pomeranian_53,shared,clear,confirm,list,earlier run,1,,current,1
+501,pet-newfoundland_192,shared,limited,list,face_exposure,,,,hidden,
+502,pet-havanese_191,unsupported,limited,hidden,face_exposure,,,,hidden,
+503,pet-pug_23,shared,clear,list,list,earlier run,1,,current,1
+504,pet-scottish_terrier_72,shared,clear,list,list,earlier run,1,,current,1
+505,pet-Siamese_42,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+506,pet-shiba_inu_24,unsupported,clear,list,breed_uncertain,,,,hidden,
+507,pet-samoyed_58,shared,clear,list,list,earlier run,1,,current,1
+508,pet-pug_80,shared,clear,list,list,earlier run,1,,current,1
+509,pet-scottish_terrier_46,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+510,pet-miniature_pinscher_49,shared,clear,confirm,face_unverified,earlier run,1,face_unverified,hidden,
+511,pet-miniature_pinscher_1,shared,clear,list,list,earlier run,1,,current,1
+512,pet-pomeranian_43,shared,clear,confirm,list,earlier run,1,,current,1
+513,pet-Egyptian_Mau_219,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+514,pet-english_cocker_spaniel_3,shared,clear,list,list,earlier run,1,,current,1
+515,coco-000000065485,distant,limited,hidden,no_dog_detected,,,no_retry_box,hidden,
+516,pet-British_Shorthair_42,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+517,pet-japanese_chin_57,shared,clear,hidden,no_dog_detected,absent,,no_retry_box,hidden,
+518,pet-pug_87,shared,clear,hidden,face_exposure,absent,,,hidden,
+519,pet-keeshond_198,shared,limited,hidden,subject_low_resolution,,,,hidden,
+520,pet-great_pyrenees_62,shared,clear,list,list,earlier run,1,,current,1
+521,pet-samoyed_54,shared,clear,list,list,earlier run,1,,current,1
+522,pet-yorkshire_terrier_96,shared,clear,list,breed_uncertain,earlier run,1,,hidden,
+523,pet-basset_hound_99,shared,clear,list,list,earlier run,1,,current,1
+524,pet-shiba_inu_1,unsupported,limited,hidden,small_subject,,,,hidden,
+525,pet-american_bulldog_57,unsupported,clear,confirm,face_unverified,,,breed_uncertain,hidden,
+526,pet-basset_hound_42,shared,clear,confirm,list,earlier run,1,,current,1
+527,coco-000000526706,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+528,pet-english_setter_53,shared,limited,hidden,small_subject,,,,hidden,
+529,coco-000000471450,non-dog,negative,hidden,subject_low_resolution,,,,hidden,
+530,pet-basset_hound_60,shared,clear,hidden,face_unverified,absent,,face_unverified,hidden,
+531,pet-english_cocker_spaniel_78,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+532,pet-pug_195,shared,clear,hidden,subject_low_resolution,absent,,,hidden,
+533,pet-newfoundland_44,shared,clear,list,face_exposure,earlier run,1,,hidden,
+534,pet-havanese_84,unsupported,clear,confirm,breed_uncertain,,,,hidden,
+535,pet-pomeranian_193,shared,clear,hidden,list,saved original,1,,current,1
+536,coco-000000434996,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+537,pet-yorkshire_terrier_95,shared,clear,list,list,earlier run,1,,current,1
+538,coco-000000512836,group,group,hidden,no_dog_detected,,,small_subject,hidden,
+539,pet-havanese_41,unsupported,clear,hidden,no_dog_detected,,,breed_uncertain,hidden,
+540,coco-000000307658,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+541,coco-000000308545,non-dog,negative,hidden,no_dog_detected,,,no_retry_box,hidden,
+542,pet-newfoundland_2,shared,clear,confirm,breed_uncertain,earlier run,3,,hidden,
+543,pet-japanese_chin_83,shared,clear,confirm,breed_uncertain,earlier run,1,,hidden,
+544,pet-saint_bernard_191,shared,clear,list,list,earlier run,1,,current,1

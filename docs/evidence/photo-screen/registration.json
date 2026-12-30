@@ -1,0 +1,30 @@
+{
+  "frozen_utc": "2026-12-30T19:36:30.381164+00:00",
+  "sha256": {
+    "breedframe/__init__.py": "83a2148f12df414fbbbcf72f1e137a235ade1d5aae3851abbe71a8ec42ea0cd6",
+    "breedframe/agent.py": "f7390ce42f2882ca017a41cc1cac35d57049e4788b9269e1b453aad0cf5104d9",
+    "breedframe/app.py": "bc2c9e889e8f85147d27ad8bb5453d0870aa1da4d17fdfe93c7c7df232b0e128",
+    "breedframe/classifier.py": "2b17281e304e85b8ffc0a16e716f76567816cbf32d29321fab38a137042d0c99",
+    "breedframe/config.py": "b434ef0ab43a728f1414f61c3d98e8b86c4296f7e7e242c8ba4f153cd9b0f8ce",
+    "breedframe/contracts.py": "f47866f0f8c020dd69277d860bf35f95d91ca70e488a56eb89e65f46ce5b7e26",
+    "breedframe/controller.py": "6237c12741d9f6a3fbd59ea8b041dc8014ce45455de5eb9736bbb8b8955eb4b4",
+    "breedframe/evidence.py": "a308b6e939ab18f5253dd0e178986ff3813c7804caf2637216b624022311deef",
+    "breedframe/footprint.py": "d366f13553a79b03a62542a11f21cccd90aaaa0321db32b55379dc18c10b880b",
+    "breedframe/images.py": "ae137a47592a9a1d9aef338ba3661c2ebcc8a1a8b03e80c4ce7dd2684b675f1a",
+    "breedframe/lookalikes.npy": "a0e6184f55a5da483354e9862a45da281fc2c40aedd65a66124244fa0038ac47",
+    "breedframe/metrics.py": "b51ce861a8b734a512da3218f7f31c7c8f8cd2062e7f4eb9db2d89f83c9a10f7",
+    "breedframe/model_identity.py": "0692bead1bb4c7a843b2542433e28ee38dd9ca197a15c79f3b6527c630ed7937",
+    "breedframe/policies.py": "0137809df6fbeefe577c2e5a9b17b057f64d3c5afa1481d32bf5578692a308ba",
+    "breedframe/presentation.py": "8b8fc6f93f436c1f822dff922d3f12e58cd8494f5071544c8c939c99f3288049",
+    "breedframe/screening.py": "2a13fdd348605d0b209702093eef87e6e24fd588002089839f7bf75f0479ea9c",
+    "breedframe/store.py": "8d83b76d407b7a1b0fb4a13dddf048583cd7d081e22845514db59f9ec54f453f",
+    "breedframe/subjects.py": "3654bd880975a0370ae40a73f848d2445a1fca227818b891219a8ce78427660d",
+    "breedframe/suggestions.py": "d4f085c6695b93f4fc478d0382ecebeaab77642b3b870beaa4103754ce2cc4b9",
+    "docs/evidence/photo-screen/correction.md": "58e5eb4025e1dcfbca4784962e256674bb909e21f6e57baf51c2093742c35dab",
+    "docs/evidence/photo-screen/protocol.md": "c1ed1c8dafd9f4cdcb6cc18957ed8d090cbfff71b69497ece2f94f42f8bfee49",
+    "docs/evidence/photo-screen/split.csv": "b3b4a9e1c9f8c69fcc0fd065f6899741f1b0596a0e52c8565f37ac2af5c17727",
+    "docs/evidence/scout-second-review/blind-ratings.csv": "966c4758c5286639765cca9bcd51cec408e88e154f274e53bab610c8a1c91916",
+    "scripts/fit_photo_screen.py": "4e81ab3932ec272dee4cc0639c63424813d5e181d9a848e0547703cad097c9dc",
+    "scripts/verify_photo_screen.py": "c0586eb46d5bd446cefc58e6858f71d09a7e87c4c222239e386bdfd1b37f0441"
+  }
+}

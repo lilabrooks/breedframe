@@ -1,6 +1,6 @@
 # Evidence comparison, version 2
 
-**Closeout, 2026-09-12:** model work is closed for this prototype. Any next-step proposals below are historical and are superseded by the [final findings and stopping decision](findings.md). They are not an active work queue.
+**Historical results from September 2026.** The [original findings](findings.md) explain why this investigation closed. See the [current Scout comparison](remote-comparison.md) for the later changes to subject checks, breed suggestions and visibility.
 
 The report-count comparison cannot isolate controller value: direct exposes an ungated ranking, while the 0.5 score gate blocks every recorded v2 ViT output for rules and Qwen3. The largest score is 0.222815. Qwen3 also skipped each supplied second photograph, an observed evidence-use failure under this configuration. The deterministic policy used the follow-ups and abstained. No threshold or prompt was changed between the development and reserved paired runs.
 

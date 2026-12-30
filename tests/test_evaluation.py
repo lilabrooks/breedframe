@@ -1,4 +1,21 @@
+import pytest
+
+from scripts.evaluate_crops import first_ranking
 from scripts.evaluate_pairs import summarize
+
+
+@pytest.mark.parametrize("tool", ["classify_breed", "classify_region"])
+def test_crop_pilot_counts_withheld_results_as_missing(tool):
+    case = {"events": []}
+    assert first_ranking(case, tool) is None
+    rejected = dict(
+        kind="tool", tool=tool, status="ok", output={"candidates": [], "withheld_reason": "multiple_dogs"}
+    )
+    case["events"].append(rejected)
+    assert first_ranking(case, tool) is None
+    ranked = dict(kind="tool", tool=tool, status="ok", output={"candidates": [{"label": "beagle"}]})
+    case["events"].append(ranked)
+    assert first_ranking(case, tool) == ranked
 
 
 def test_abstentions_failures_and_improvements_keep_fixed_denominators():

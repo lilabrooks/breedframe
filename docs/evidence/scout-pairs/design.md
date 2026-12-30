@@ -1,0 +1,7 @@
+# Spatial check frozen before the full replays
+
+An initial local pass over the 522 lists in the old results found 11 two-box candidates, including the original example. Some old clear ratings appear to miss parts of a second dog. Keep all published primary ratings unchanged. A mirrored check lost the small muzzle on the 544 set’s photo 50 and still counted printed dogs on the larger set’s photo 1020. The mirror is not used.
+
+Use the highest scoring dog as the anchor. The frozen detector requires dog to win outright with sigmoid score above 0.50. Suppress duplicates with intersection over union at least 0.50 or centers less than a quarter of the larger width and height apart on both axes. Ignore a proposal whose center falls inside both the anchor and the original Apple Vision dog box. On up to three remaining distinct regions, use the existing SigLIP 2 image model to compare three descriptions of a real or partial dog to five descriptions of print, artwork or toys. This extra check only vetoes guesses. It never reranks them. Only the actual submitted photo or selected region goes to breed classification.
+
+Report losses against the original ratings even when a full-size image suggests another dog. For fresh photos compare raw detector output, separately from its effect on the lists. Include both partial-dog strata, annotated multi-dog and edge-cropped single controls, and the unchanged Oxford ratings. Record absence of useful exposure if the previous app already withheld all suggestions on a group. No extra photos or rule changes after the fresh draw.

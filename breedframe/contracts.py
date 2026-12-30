@@ -14,6 +14,11 @@ class RegionArgs(PhotoArgs):
     region_id: str = Field(min_length=1, max_length=40)
 
 
+class SubjectReview(PhotoArgs):
+    result_id: int = Field(gt=0)
+    clear: bool
+
+
 class RegionSelection(StrictModel):
     photo_id: str
     left: float = Field(ge=0, lt=1)
@@ -27,6 +32,15 @@ class RequestArgs(StrictModel):
         "low_resolution",
         "exposure",
         "low_detail",
+        "subject_low_resolution",
+        "subject_exposure",
+        "subject_low_detail",
+        "face_unverified",
+        "face_exposure",
+        "breed_uncertain",
+        "small_subject",
+        "no_dog_detected",
+        "multiple_dogs",
         "ambiguous_scores",
         "insufficient_evidence",
         "conflicting_views",
@@ -47,9 +61,9 @@ ARGUMENTS = {
     "finish_assessment": FinishArgs,
 }
 DESCRIPTIONS = {
-    "inspect_image": "Measure image dimensions, brightness and pixel detail. Cannot detect a dog or describe anatomy.",
-    "classify_breed": "Run the local 120-class ViT on the current photo. Returns top-five raw scores, not confidence.",
-    "classify_region": "Classify an existing user-selected region; coordinates come from the user. It is not an independent photograph.",
+    "inspect_image": "Check pixels and, when available, locate possible dogs with Apple Vision. A box cannot verify a real dog or its breed.",
+    "classify_breed": "Compare the checked photo with ViT and ResNet-50. Withhold rankings if breed support is insufficient.",
+    "classify_region": "Inspect a user-selected region and rank breeds only if suitable. A crop shares its parent photo’s vote.",
     "request_another_photo": "Pause this case for a useful new view. Cite actual observation event IDs and a supported reason.",
     "finish_assessment": "Finish using the comparison of all recorded views. A visual report needs a report_eligible_id; otherwise conclude inconclusive with null.",
 }

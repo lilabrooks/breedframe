@@ -1,0 +1,9 @@
+dataset,n,photo,cohort,preview,reference,previous_position,reason
+544,47,pet-samoyed_67,shared,clear,samoyed,1,multiple_dogs
+544,50,pet-chihuahua_95,shared,clear,chihuahua,1,multiple_dogs
+544,121,pet-pug_197,shared,clear,pug,1,multiple_dogs
+1332,798,pet-leonberger_99,shared,clear,leonberger,1,multiple_dogs
+1332,834,pet-basset_hound_48,shared,group,basset_hound,,multiple_dogs
+1332,1073,pet-english_cocker_spaniel_88,shared,clear,english_cocker_spaniel,1,multiple_dogs
+fresh,492,oi-61ff6023b35295fb,partial,group,dog,,multiple_dogs
+fresh,700,oi-ebb5f0efe636efc0,other_partial,group,dog,,multiple_dogs

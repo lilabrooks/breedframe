@@ -1,0 +1,21 @@
+Please revisit the following review for a user who wants more correct automatic top-three dog breed suggestions on clearly visible single dogs, with none on unclear pictures, unsupported breeds, groups or non-dogs. This is a self-contained follow-up. Use only the aggregate observations below. No tools or external resources.
+
+New detail from the 101-photo review on a known 544-photo development set
+
+Of 274 thumbnail-rated clear, supported photos, 173 displayed a correct list and 101 were withheld. All 270 controls were hidden. Of 50 earlier correct lists lost under stricter checks, 33 remain hidden, 19 for breed support, 10 for lighting, 2 for face verification and 2 for size. First stopping reasons after retry are mutually exclusive as recorded, but a photo can have more than one underlying problem.
+
+For 63 of 101, breed classification was skipped on this run. Of these 63, 23 stopped at face lighting (21 under the median brightness floor, seven of eight withheld pugs stopped at lighting), 12 at dog or face size including seven small faces failing a separate brightness check, 10 at unverified landmarks, nine at no dog box, nine at box dimensions under 112 pixels. For 31 of 63 with saved historical full-image rankings, seven would still fail the breed evidence check in the saved-score replay. In 32 others it is unknown.
+
+The other 38 failed breed evidence. For 23 the native ResNet winner was below 0.90, five had different leading breeds, five the same leader but weak other support, three an incomplete ViT runner-up, one a matching pair with weak facial landmarks, one high score with insufficient historical records. Of these 38 there are 36 stored rankings with 35 reference hits in the top three, not 35 of 101. Across all 101, 64 of 67 historical rankings had hits, 34 unavailable. Same pinned full-image ResNet, not evidence of a different classifier, and the earlier policies had different admission criteria. This is selected evidence. There were 71 controls blocked at breed support, including 46 unsupported. The models can agree confidently on a wrong lookalike.
+
+After-the-fact inspection at source size by one assistant recorded distinct eyes and muzzle on 59 of 101 (including seven of nine with no dog box and seven of ten without confirmed landmarks), visual cautions on 39 and major difficulty on three. These are fallible judgments, no relabelling.
+
+Replays of saved evidence, each in isolation, not additive, no new inference
+- Dropping the 0.90 ResNet minimum on original detections recovers six known hits but exposes six unsupported photos.
+- Accepting the same leader with complete labels at or above 0.90 recovers six hits but exposes three unsupported, one limited and one group. Requiring a stable crop winner leaves all five exposures.
+- Removing the 40 brightness floor but requiring contrast on all landmark patches adds three known hits, one limited picture and one unknown outcome. Removing the small-face brightness floor adds five hits and two limited pictures.
+- Removing only the 7% relative span requirement with other checks preserved yields one potential hit, only one excluded control in scope. Skipping failed landmark verification leaves six known hits, two unknown clear outcomes, no limited Oxford controls for that path and one unscored distant control.
+
+A fixed, blinded public-photo test of the unchanged policy is underway separately. There are no results here. A second reader has tagged apparent dark facial fur on clear supported photos before seeing predictions. We cannot infer causality from a coat gap alone and we will not store hidden breed rankings in the product.
+
+Please critically assess this completed diagnosis with the corrections above. Prioritize one investigation that could increase correct suggestions while keeping guesses hidden on risky photos, and give its strongest counterargument and a minimal falsifiable check. Distinguish evidence from conjecture. What does this imply for those 33 previous successes? Do not design new thresholds, assume results on the fresh set, or propose workarounds that expose breed names on blocked views. Respond under 400 words.

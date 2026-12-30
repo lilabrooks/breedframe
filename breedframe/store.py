@@ -12,6 +12,7 @@ from .config import DATA, MAX_PHOTOS, ACTION_BUDGET
 from .contracts import RegionSelection
 from .evidence import build_report
 from .images import normalize_image
+from .presentation import describe_assessment
 
 
 class Store:
@@ -66,6 +67,7 @@ class Store:
         target.write_bytes(normalized)
         target.chmod(0o600)
         case["photos"].append(dict(id=photo_id, **metadata))
+        case.pop("baseline", None)
         case["attempts"][photo_id] = 0
         case["status"] = "ready"
         case["request"] = None
@@ -78,6 +80,29 @@ class Store:
         if case.get("report"):
             case.setdefault("report_history", []).append(case["report"])
         case["report"] = None
+
+    def review_subject(self, case, review):
+        """Confirm or undo a borderline subject check without running either model."""
+        self.require_stopped(case)
+        assessment = describe_assessment(case)
+        if (
+            case["photos"][-1]["id"] != review.photo_id
+            or assessment["review_result_id"] != review.result_id
+            or assessment["subject_confirmed"] == review.clear
+        ):
+            raise ValueError("This subject check is no longer available for that result.")
+        case["events"].append(
+            dict(
+                id=len(case["events"]) + 1,
+                kind="user_action",
+                photo_id=review.photo_id,
+                status="ok",
+                input=review.model_dump(),
+                output=dict(action="review_subject", result_id=review.result_id, clear=review.clear),
+            )
+        )
+        self.save(case)
+        return case
 
     def finish_partial(self, case):
         if case["status"] not in {"awaiting_photo", "incomplete", "complete"}:
@@ -153,6 +178,7 @@ class Store:
             normalized_bounds=[args.left, args.top, args.right, args.bottom],
         )
         photo["regions"] = [region]
+        case.pop("baseline", None)
         self.archive_report(case)
         case["events"].append(
             dict(

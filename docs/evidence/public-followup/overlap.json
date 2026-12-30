@@ -1,0 +1,15 @@
+{
+  "source": "https://vision.stanford.edu/aditya86/ImageNetDogs/images.tar",
+  "bytes": 793579520,
+  "sha256": "a443fc2f9a851aa1a7b8e4fa4af94b8459fce2c9f5a2f4dd4669cf9673a4ec58",
+  "checked": 20580,
+  "failures": [],
+  "similar": [
+    {
+      "stanford": "Images/n02112350-keeshond/n02112350_10023.jpg",
+      "photo": "pet-keeshond_95",
+      "pixel_match": false,
+      "distance": 1
+    }
+  ]
+}

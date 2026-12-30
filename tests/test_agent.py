@@ -6,6 +6,9 @@ from breedframe.store import Store
 from breedframe.images import normalize_image
 
 
+pytestmark = pytest.mark.usefixtures("single_dog")
+
+
 def photo(color="gray", size=(320, 240)):
     out = io.BytesIO()
     Image.new("RGB", size, color).save(out, "PNG")
@@ -16,7 +19,7 @@ def textured_photo(seed=0):
     image = Image.new("RGB", (320, 240), "gray")
     draw = ImageDraw.Draw(image)
     for x in range(0, 320, 12):
-        draw.line((x, 0, (x + 80 + seed) % 320, 240), fill=(20 + seed, 35, 45), width=4)
+        draw.line((x, 0, (x + 80 + seed) % 320, 240), fill=(55 + seed, 65, 75), width=4)
     out = io.BytesIO()
     image.save(out, "PNG")
     return out.getvalue()
@@ -25,8 +28,39 @@ def textured_photo(seed=0):
 class FakeClassifier:
     timeout = 60
 
-    def classify(self, path):
-        return {"candidates": [{"class_id": 30, "label": "beagle", "score": 0.8}], "margin": 0.6}
+    def classify(self, path, *, with_suggestions=False, subject=None):
+        from breedframe.suggestions import breed_suggestions
+
+        result = {
+            "candidates": [
+                {"class_id": 30, "label": "beagle", "score": 0.8},
+                {"class_id": 23, "label": "english_foxhound", "score": 0.2},
+            ],
+            "margin": 0.6,
+        }
+        if with_suggestions:
+            from breedframe.dog_count import COUNTER_REVISION
+            from breedframe.screening import SCREEN_REVISION, WEIGHTS_SHA256
+
+            result["screen"] = dict(
+                revision=SCREEN_REVISION,
+                weights=WEIGHTS_SHA256,
+                in_scope=True,
+                agrees=True,
+                visibility="pass",
+            )
+            result["dog_count"] = dict(revision=COUNTER_REVISION, multiple=False)
+            scores = [0.0] * 1000
+            labels = {
+                161: "basset",
+                162: "beagle",
+                163: "bloodhound",
+                164: "bluetick",
+                165: "black-and-tan coonhound",
+            }
+            scores[161:166] = [0.002, 0.98, 0.012, 0.005, 0.001]
+            result["suggestions"] = breed_suggestions(scores, labels)
+        return result
 
 
 class ScriptedController:

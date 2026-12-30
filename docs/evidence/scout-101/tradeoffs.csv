@@ -1,0 +1,12 @@
+change,scope,clear_considered,other_considered,correct_clear,wrong_clear,former_hits,other_lists,unsupported,truncated,limited,group,distant,non-dog,unscored_clear,unscored_other,added_photo_ids,unknown_ids
+Remove ResNet 0.90 minimum,First pass with score below 0.90,20,31,6,0,4,6,6,0,0,0,0,0,0,0,57 84 96 152 168 183 294 318 398 437 477 491,
+Ignore incomplete second ViT label,First pass at 0.90 or above,12,29,2,0,2,3,3,0,0,0,0,0,0,0,198 246 277 495 534,
+Require just the same leader with complete labels,First pass at 0.90 or above,12,29,6,0,3,5,3,0,1,1,0,0,0,0,32 86 200 256 258 260 348 408 425 492 542,
+Require same leader and a stable ResNet crop winner,First pass at 0.90 or above,12,29,5,0,3,5,3,0,1,1,0,0,0,0,32 86 200 256 258 260 348 408 425 492,
+Accept ordered pair with weaker facial landmarks,First pass at 0.90 or above,12,29,1,0,1,1,0,0,0,1,0,0,0,0,260 492,
+Accept same pair in either order,First pass at 0.90 or above and face score at least 0.80,10,26,1,0,1,1,1,0,0,0,0,0,0,0,199 225,
+Remove 40 brightness floor and require contrast on all patches,"First pass below 40, span at least 10%, all contrasts at least 20",6,3,3,0,2,1,0,0,1,0,0,0,1,0,95 223 284 501,407
+Extend strict majority contrast check below 40,"First pass below 40, span at least 10%, majority of contrasts at least 20",9,6,4,0,3,2,0,0,2,0,0,0,3,0,95 223 266 284 485 501,121 407 518
+Remove 80 brightness floor on small faces,First pass span 7% to under 10% failing final size check,7,3,5,0,1,2,0,0,2,0,0,0,0,0,6 25 60 122 219 297 400,
+Remove 7% relative minimum only,Span below 7% but at least 24 pixels. Keep median at least 80,2,1,1,0,0,0,0,0,0,0,0,0,0,0,222,
+Skip failed landmark verification,Still unverified after retry. No strong-face credit,10,7,6,0,2,0,0,0,0,0,0,0,2,1,105 215 226 243 314 510,369 436 530

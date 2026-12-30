@@ -1,0 +1,51 @@
+n,photo,reference,previous_rank,stage,blocker,measurement,retry,recovery,review
+2,pet-english_setter_91,English setter,2,Lighting,Face brightness below 40,Median 39.0 / 255 · Lowest contrast 28.69,,hidden,Dark head against a much brighter white body. The eyes and muzzle are visible.
+9,pet-yorkshire_terrier_40,Yorkshire terrier,1,Face check,No animal pose,No pose returned,breed_uncertain,hidden,Frontal close-up. The ears reach the top edge. Both eyes and the muzzle are clear.
+14,pet-chihuahua_36,Chihuahua,1,Face check,No animal pose,No pose returned,list,retry,Close puppy portrait against a dark background. The top of the ears is cropped.
+15,pet-japanese_chin_78,Japanese chin,1,Face check,Weak or missing facial landmarks,Nose score 0.540 · Minimum 0.60,breed_uncertain,hidden,Side view with motion softness and the tongue partly across the muzzle.
+17,pet-staffordshire_bull_terrier_31,Staffordshire bull terrier,1,Breed evidence,ResNet score below 0.90,ResNet 0.7934 · Different first breeds,,hidden,"Full body in sunlight, looking up."
+42,pet-basset_hound_72,Basset hound,1,Face check,Weak or missing facial landmarks,Nose score 0.592 · Minimum 0.60,list,retry,Side view with the head turned back. The tongue touches the nose.
+43,pet-beagle_43,Beagle,1,Breed evidence,Agreed pair below 0.98,ResNet 0.9131 · Same first two breeds,,pair,Frontal view with distinct eyes and a visible muzzle.
+55,pet-saint_bernard_79,Saint Bernard,1,Face check,No animal pose,No pose returned,list,retry,Large frontal face. Part of the body is outside the frame.
+103,pet-pug_37,Pug,1,Lighting,Face brightness below 40,Median 16.0 / 255 · Lowest contrast 5.19,,hidden,Dark muzzle and eye sockets against bright snow. Face detail is hard to see.
+105,pet-japanese_chin_73,Japanese chin,3,Face check,No animal pose,No pose returned,face_unverified,hidden,Profile with one eye prominent and the tongue out.
+116,pet-saint_bernard_91,Saint Bernard,1,Lighting,Face brightness below 40,Median 37.5 / 255 · Lowest contrast 3.99,,hidden,Dark eye patches and a white stripe down the face. The dog is resting in shadow.
+122,pet-leonberger_80,Leonberger,1,Size and light,Small face in dim light,Face span 8.3% · Brightness 56 / 255,,hidden,Whole dog on snow at night. Flash reflections in the eyes and black bands around the photo.
+128,pet-staffordshire_bull_terrier_98,Staffordshire bull terrier,1,Lighting,Low contrast near a landmark,Median 43.0 / 255 · Lowest contrast 19.78,,contrast,Black coat in daylight with both eyes distinct and a red collar.
+134,pet-staffordshire_bull_terrier_89,Staffordshire bull terrier,1,Face check,No animal pose,No pose returned,list,retry,Frontal view of a dog in a planter. The lower body is hidden.
+143,pet-leonberger_85,Leonberger,1,Lighting,Face brightness below 40,Median 39.0 / 255 · Lowest contrast 10.08,,hidden,Face in shadow against a bright snow scene.
+152,pet-beagle_63,Beagle,1,Breed evidence,ResNet score below 0.90,ResNet 0.8102 · Same first breed,,hidden,Close side view with the face turned toward the camera.
+177,pet-beagle_92,Beagle,1,Breed evidence,Agreed pair below 0.98,ResNet 0.9511 · Same first two breeds,,pair,Sitting on a patterned sofa. Both eyes and nose are visible.
+180,pet-yorkshire_terrier_198,Yorkshire terrier,1,Breed evidence,Agreed pair below 0.98,ResNet 0.9635 · Same first two breeds,,pair,Bright sunlight on long facial hair. Both eyes are visible.
+187,pet-leonberger_88,Leonberger,1,Lighting,Low contrast near a landmark,Median 42.0 / 255 · Lowest contrast 14.58,,contrast,Mixed sun and shadow on a dark muzzle. Both eyes are visible.
+199,pet-staffordshire_bull_terrier_68,Staffordshire bull terrier,1,Breed evidence,Different leading breeds,ResNet 0.9372 · Different first breeds,,hidden,Brindle dog looking forward. Part of the body is cropped.
+200,pet-basset_hound_7,Basset hound,1,Breed evidence,Leader agreement too weak,ResNet 0.9766 · Same first breed,,hidden,"Flash-lit side view in a dark room, with head turned toward the camera."
+209,pet-english_setter_90,English setter,1,Face check,No animal pose,No pose returned,list,retry,"Face fills the foreground, body fades out of focus."
+221,pet-yorkshire_terrier_88,Yorkshire terrier,1,Lighting,Low contrast near a landmark,Median 49.0 / 255 · Lowest contrast 18.89,,contrast,Flash-lit portrait with a bow. Hair covers part of the face.
+223,pet-scottish_terrier_66,Scottish terrier,1,Lighting,Face brightness below 40,Median 35.0 / 255 · Lowest contrast 34.61,,hidden,Well-defined eyes and beard on a dark coat against a bright background.
+226,pet-saint_bernard_6,Saint Bernard,1,Face check,No animal pose,No pose returned,face_unverified,hidden,Close puppy portrait with head resting on a surface. Dark eye patches.
+241,pet-english_setter_194,English setter,1,Breed evidence,Agreed pair below 0.98,ResNet 0.9795 · Same first two breeds,,pair,Clear head near the edge of the frame with a bright window behind it.
+246,pet-japanese_chin_65,Japanese chin,1,Breed evidence,Incomplete second ViT label,ResNet 1.0000 · Incomplete runner-up,,hidden,Frontal view with head tilted up. The muzzle and both eyes are visible.
+256,pet-beagle_31,Beagle,1,Breed evidence,Leader agreement too weak,ResNet 0.9230 · Same first breed,,hidden,Outdoor portrait with a baseball in the foreground. The face is unobstructed.
+260,pet-staffordshire_bull_terrier_95,Staffordshire bull terrier,2,Breed evidence,Leader agreement too weak,ResNet 0.9797 · Same first two breeds,,hidden,Frontal view with eyes narrowed and mouth open.
+266,pet-scottish_terrier_78,Scottish terrier,1,Lighting,Face brightness below 40,Median 38.0 / 255 · Lowest contrast 18.28,,hidden,Dark coat against light furniture. Eyes are small but visible.
+267,pet-boxer_30,Boxer,1,Breed evidence,ResNet score below 0.90,ResNet 0.7153 · Same first breed,,hidden,A tennis ball partly covers the mouth. Flash reflects in the eyes.
+270,pet-staffordshire_bull_terrier_85,Staffordshire bull terrier,1,Breed evidence,Different leading breeds,ResNet 0.9227 · Different first breeds,,hidden,Sharp side view with the head turned. The full muzzle is visible.
+277,pet-newfoundland_65,Newfoundland,1,Breed evidence,Incomplete second ViT label,ResNet 0.9840 · Incomplete runner-up,,hidden,"Dark, detailed puppy portrait on bright grass."
+278,pet-newfoundland_33,Newfoundland,1,Lighting,Face brightness below 40,Median 31.0 / 255 · Lowest contrast 24.99,,hidden,Black coat and flash reflections in both eyes.
+284,pet-boxer_28,Boxer,1,Lighting,Face brightness below 40,Median 18.0 / 255 · Lowest contrast 22.63,,hidden,Dark muzzle with visible wrinkles and clear eyes in a close portrait.
+318,pet-japanese_chin_70,Japanese chin,1,Breed evidence,ResNet score below 0.90,ResNet 0.8120 · Same first two breeds,,hidden,Head turned upward with one eye closed.
+327,pet-basset_hound_73,Basset hound,1,Breed evidence,ResNet score below 0.90,ResNet 0.5955 · Same first breed,,hidden,Sharp profile with one eye visible.
+343,pet-scottish_terrier_58,Scottish terrier,2,Breed evidence,ResNet score below 0.90,ResNet 0.3501 · Different first breeds,,hidden,Side view with facial hair covering much of the eyes.
+354,pet-boxer_67,Boxer,1,Face check,No animal pose,No pose returned,list,retry,Dog lying down with head resting on the sofa. Strong flash reflections.
+398,pet-staffordshire_bull_terrier_92,Staffordshire bull terrier,1,Breed evidence,ResNet score below 0.90,ResNet 0.8274 · Same first two breeds,,hidden,Whole dog facing the camera against a white background.
+411,pet-staffordshire_bull_terrier_84,Staffordshire bull terrier,1,Breed evidence,Agreed pair below 0.98,ResNet 0.9662 · Same first two breeds,,pair,"Dog standing on grass in a harness, looking toward the camera."
+433,pet-newfoundland_197,Newfoundland,1,Breed evidence,ResNet score below 0.90,ResNet 0.4713 · Same first breed,,hidden,Strong flash washes out much of the face. A correct label alone is weak evidence of suitability.
+437,pet-english_setter_36,English setter,1,Breed evidence,ResNet score below 0.90,ResNet 0.6785 · Same first breed,,hidden,"Dark and white facial markings, visible eyes and muzzle."
+440,pet-saint_bernard_50,Saint Bernard,1,Face check,No animal pose,No pose returned,list,retry,"Large clear head and shoulders, cropped below the chest."
+441,pet-miniature_pinscher_90,Miniature pinscher,1,Face check,No animal pose,No pose returned,list,retry,"Close portrait with upright ears, both eyes and nose distinct."
+455,pet-keeshond_31,Keeshond,2,Size and light,Small face in dim light,Face span 9.4% · Brightness 69 / 255,,hidden,Dog fills the frame. Its face is relatively small compared with the coat and body.
+460,pet-chihuahua_75,Chihuahua,1,Face check,No animal pose,No pose returned,list,retry,Backlit close-up with the near side of the face in shadow.
+483,pet-pug_193,Pug,1,Lighting,Face brightness below 40,Median 24.0 / 255 · Lowest contrast 13.26,,hidden,Dim indoor shot of a black dog. Small highlights outline the face.
+522,pet-yorkshire_terrier_96,Yorkshire terrier,1,Breed evidence,ResNet score below 0.90,ResNet 0.4328 · Different first breeds,,hidden,Close portrait facing the camera with slight softness.
+533,pet-newfoundland_44,Newfoundland,1,Lighting,Face brightness below 40,Median 29.0 / 255 · Lowest contrast 13.45,,hidden,Dark puppy backlit against pale water. The eyes are in shadow.
