@@ -1,35 +1,45 @@
-# Architecture diagrams
+# Scout architecture diagrams
 
-[Open the editable draw.io file](breedframe-architecture.drawio). It contains two pages with native shapes, grouped labels and icons, and attached flow connectors. The SVG previews also contain the editable diagram data. Open the `.drawio` file in draw.io / diagrams.net to edit it, then export each page as SVG to refresh the README previews.
+[Editable two-page draw.io source](breedframe-architecture.drawio) · [Runtime architecture](breedframe-architecture.svg) · [Photo to assessment](breedframe-inference.svg)
 
-| Page | Preview | What it explains |
-|---|---|---|
-| Runtime architecture | [breedframe-architecture.svg](breedframe-architecture.svg) | Browser requests, FastAPI/Uvicorn, Scout, the Ollama service, the classifier subprocess, shared Python tools, and local storage. The dashed path is optional direct classification, which bypasses Scout. |
-| AI and ML inference | [breedframe-inference.svg](breedframe-inference.svg) | Qwen3's numerical context and structured response; photo normalization, ViT preprocessing and inference; raw scores, eligibility, and assessment presentation. |
+## Local runtime
 
-Blue identifies the browser/API path, purple identifies Scout and text inference, teal identifies image inference and evidence handling, and amber identifies storage. Labels name the libraries and services, so color isn't needed to follow the diagram. The icons are simple editable vector drawings, not third-party brand artwork.
+The browser sends photos and user selections to FastAPI on `127.0.0.1:8765`. Scout asks Qwen3 4B on the local Ollama service at `127.0.0.1:11434` to choose an allowed action. The controller receives text describing the case and evidence. Photos stay on the Mac. The app checks each decision, executes the tool and records the result. It requires a classification attempt for each usable view, including follow-ups.
 
-## Scope and process boundaries
+A short-lived Swift process runs Apple Vision during inspection. A separate persistent Python worker loads ViT, ResNet-50, SigLIP 2 and RT-DETRv2 as needed. For suggestions, the app sends a file path, request flag and dog box over a multiprocessing pipe. The worker returns scores and screening results. The optional direct comparison runs only ViT on the whole photo, after matches are visible and without a selected region.
 
-The diagrams describe the current default local application as inspected on 2026-09-12. FastAPI/Uvicorn and Ollama are loopback services. Scout, HTTPX, Pydantic, Pillow, NumPy, the evidence rules, and presentation code are application components or libraries. The ViT has its own persistent Python subprocess and communicates with the parent through a multiprocessing Pipe, carrying a file path in and classifier results out.
+Setup downloads the runtime and weights. The [macOS launcher](../../scripts/start.sh) applies its [network policy](../../scripts/offline.sb) to processes it starts. An already running Ollama service retains its own policy. See [development](../development.md) for alternative controllers and evaluation tools.
 
-Setup downloads the runtime and model assets. The normal macOS launcher applies the outbound-network policy to processes it starts; an already running Ollama server retains its own process policy. The diagrams show local inference paths, not a guarantee about every independently launched process.
+## From photo to assessment
 
-Qwen3.5, ResNet, and other comparison policies are omitted because they aren't the default runtime. CLI and experiment runners also aren't shown as separate entry points. The [development guide](../development.md) covers those workflows and controller selection. The diagram's budgets are defaults, and its reporting thresholds are uncalibrated heuristics.
+Read the second page from top to bottom for the checks on a new single photo or selected region. Side arrows show reasons to stop. The page groups checks by decision. In the worker, a native ResNet-50 dog winner at 0.90 or above triggers both screens before the application evaluates the combined evidence.
+
+- A missing dog box or certain missing landmarks can trigger one padded detection retry. Scout checks the resulting location against the original pixels. A selected region gets its own inspection.
+- RT-DETRv2 proposes other dogs. SigLIP 2 checks distinct proposals for real dogs, prints or toys. These additional regions never supply breed rankings. Scout strips rejected breed names before saving a new classification.
+- A paused or inconclusive assessment can show three possible matches in ResNet-50 order. A single leading match also requires a completed, eligible selection, agreement on the leading breed, a complete label and consistent views. Detection retries and recovered lighting qualify only for tentative suggestions. The score cutoffs are uncalibrated.
+
+See [usage](../usage.md) for follow-up photos and disagreements. The [paired evaluation](../remote-comparison.md) measures both correct matches and withheld guesses.
 
 ## Source references
 
-| Diagram claim | Repository source |
+| Component | Files |
 |---|---|
-| Browser uploads, polling, Scout activity and assessment | [app.js](../../breedframe/static/app.js), [agent-flow.js](../../breedframe/static/agent-flow.js), [index.html](../../breedframe/static/index.html) |
-| API routes, single background job, direct classifier path and shared summaries | [app.py](../../breedframe/app.py) |
-| Agent execution, validation, limits and evidence context | [agent.py](../../breedframe/agent.py), [policies.py](../../breedframe/policies.py), [contracts.py](../../breedframe/contracts.py) |
-| HTTPX/Ollama request, structured JSON, text-only input and model verification | [controller.py](../../breedframe/controller.py), [model_identity.py](../../breedframe/model_identity.py), [config.py](../../breedframe/config.py) |
-| Image normalization and numerical quality checks | [images.py](../../breedframe/images.py) |
-| Persistent worker, Pipe, Transformers/PyTorch, MPS fallback and top-five scoring | [classifier.py](../../breedframe/classifier.py) |
-| Reviewed processor settings | [processor fixture](../../tests/fixtures/vit/preprocessor_config.json), [model verification record](../evidence/model-verification.json) |
-| Reporting eligibility and current-photo summary | [evidence.py](../../breedframe/evidence.py), [presentation.py](../../breedframe/presentation.py) |
-| Atomic local case storage | [store.py](../../breedframe/store.py) |
-| Runtime services, local assets and network policy | [start.sh](../../scripts/start.sh), [setup.sh](../../scripts/setup.sh), [offline.sb](../../scripts/offline.sb) |
+| Browser, loopback API and case storage | [app.js](../../breedframe/static/app.js), [agent-flow.js](../../breedframe/static/agent-flow.js), [app.py](../../breedframe/app.py), [store.py](../../breedframe/store.py) |
+| Agent, action constraints and limits | [agent.py](../../breedframe/agent.py), [policies.py](../../breedframe/policies.py), [contracts.py](../../breedframe/contracts.py), [config.py](../../breedframe/config.py) |
+| Local text controller and model identity | [controller.py](../../breedframe/controller.py), [model_identity.py](../../breedframe/model_identity.py) |
+| Normalization, dog detection and face checks | [images.py](../../breedframe/images.py), [subjects.py](../../breedframe/subjects.py), [detect_dogs.swift](../../scripts/detect_dogs.swift) |
+| Inference worker and breed rankings | [classifier.py](../../breedframe/classifier.py), [suggestions.py](../../breedframe/suggestions.py) |
+| Photo screening and additional dogs | [screening.py](../../breedframe/screening.py), [dog_count.py](../../breedframe/dog_count.py) |
+| Report eligibility and display | [evidence.py](../../breedframe/evidence.py), [presentation.py](../../breedframe/presentation.py) |
+| Model installation and checks | [setup.sh](../../scripts/setup.sh), [download_classifier.py](../../scripts/download_classifier.py), [check_models.py](../../scripts/check_models.py) |
 
-These diagrams describe implementation, not measured model accuracy. The [findings](../findings.md) retain the experiment results and limits.
+## Refresh the previews
+
+Edit the grouped shapes and attached connectors in the two-page source. Each SVG also embeds its own editable page. Run these commands from the repository root with draw.io Desktop 33.0.9. This version numbers pages from one.
+
+```sh
+drawio --disable-update -x -e --embed-svg-fonts false --theme light --timeout 30 -p 1 -o docs/diagrams/breedframe-architecture.svg docs/diagrams/breedframe-architecture.drawio
+drawio --disable-update -x -e --embed-svg-fonts false --theme light --timeout 30 -p 2 -o docs/diagrams/breedframe-inference.svg docs/diagrams/breedframe-architecture.drawio
+```
+
+Check both previews at README width for text clipping and connector alignment.

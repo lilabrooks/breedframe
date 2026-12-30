@@ -1,0 +1,13 @@
+{
+  "frozen": "2026-12-30T20:02:21.654617+00:00",
+  "sha256": {
+    "inputs.csv": "643ac786831b5c625eb47db7cf4e33f8cf6e276d602955c77318285a9f3e3f24",
+    "exclusions.json": "0161215c97a5a7c6f7c5d836434b844dee83f3572c6ab570486a6d5e4e8b4247",
+    "registration.json": "5df8b51f144f25744701b0c42c28f2a4fd9e899435890ed99a8344b989b4c5d2",
+    "test-annotations-bbox.csv": "fe22e579b9453875601576859d14ef3304058165de139c66b725e599202bd7b1",
+    "test-images-with-rotation.csv": "de55c6b8cbda32a79f4a20f28572d54e9c49d527a4006725675764074a51a36d",
+    "oidv7-class-descriptions-boxable.csv": "1839e0e7e84130ae281f7f67413768601b031581c0c42e7fc17527b8e2a99aa9",
+    "annotations.tar.gz": "52425fb6de5c424942b7626b428656fcbd798db970a937df61750c0f1d358e91",
+    "images.tar.gz": "67195c5e1c01f1ab5f9b6a5d22b8c27a580d896ece458917e61d459337fa318d"
+  }
+}

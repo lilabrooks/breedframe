@@ -1,0 +1,36 @@
+path,first_breed_rule,primary_outcome,lists
+contrast,ResNet at least 0.995 and within ViT pair,limited,1
+contrast,"same leader, ViT at least 0.20",hit,4
+contrast,"same leader, ViT at least 0.20",limited,1
+contrast,"same leader, ViT at least twice runner-up",limited,1
+face_unverified,ResNet at least 0.995 and within ViT pair,unsupported,1
+face_unverified,"same leader, ViT at least 0.20",hit,12
+face_unverified,"same leader, ViT at least 0.20",limited,1
+face_unverified,"same leader, ViT at least twice runner-up",hit,11
+face_unverified,"same leader, ViT at least twice runner-up",unsupported,3
+no_dog_detected,ResNet at least 0.995 and within ViT pair,hit,5
+no_dog_detected,ResNet at least 0.995 and within ViT pair,limited,1
+no_dog_detected,"same leader, ViT at least 0.20",hit,15
+no_dog_detected,"same leader, ViT at least 0.20",limited,4
+no_dog_detected,"same leader, ViT at least 0.20",unsupported,1
+no_dog_detected,"same leader, ViT at least twice runner-up",hit,4
+no_dog_detected,"same leader, ViT at least twice runner-up",limited,3
+no_dog_detected,"same leader, ViT at least twice runner-up",miss,1
+no_dog_detected,"same leader, ViT at least twice runner-up",unsupported,1
+pair,same ordered pair,hit,7
+pair,same ordered pair,limited,1
+pair,same ordered pair,unsupported,3
+previous,ResNet at least 0.995 and within ViT pair,hit,17
+previous,ResNet at least 0.995 and within ViT pair,unsupported,1
+previous,"same leader, ViT at least 0.20",group,1
+previous,"same leader, ViT at least 0.20",hit,203
+previous,"same leader, ViT at least 0.20",limited,10
+previous,"same leader, ViT at least 0.20",miss,2
+previous,"same leader, ViT at least 0.20",unsupported,2
+previous,"same leader, ViT at least twice runner-up",hit,42
+previous,"same leader, ViT at least twice runner-up",limited,7
+previous,"same leader, ViT at least twice runner-up",negative,1
+previous,"same leader, ViT at least twice runner-up",unsupported,2
+previous,same ordered pair,hit,6
+previous,same ordered pair,limited,1
+previous,same ordered pair,unsupported,1

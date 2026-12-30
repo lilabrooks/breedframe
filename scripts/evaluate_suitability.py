@@ -410,7 +410,7 @@ def pair_report(pair, images, vit):
         )
     case = dict(photos=[dict(id=f"photo-{i + 1}") for i in range(len(pair["photo_ids"]))], events=events)
     with patch.object(evidence, "MIN_SCORE", 0), patch.object(evidence, "MIN_MARGIN", 0):
-        comparison = evidence.compare(case)
+        comparison = evidence.compare(case, require_subject=False)
         enough = len({e["photo_id"] for e in events if e["tool"] == "classify_breed"}) >= 2
         eligible_ids = comparison["report_eligible_ids"] if enough else []
         report = evidence.build_report(
@@ -418,6 +418,7 @@ def pair_report(pair, images, vit):
             "visual_matches" if eligible_ids else "inconclusive",
             eligible_ids[0] if eligible_ids else None,
             "registered_pair_replay",
+            require_subject=False,
         )
     emitted = bool(report["candidates"])
     return dict(

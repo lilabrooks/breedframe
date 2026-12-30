@@ -1,6 +1,6 @@
 # Security policy
 
-BreedFrame is a single-user localhost prototype. It is not intended to be exposed as a network service. Model experiments are closed; security and maintenance changes can still be reviewed.
+BreedFrame is a single-user exploration that runs on localhost. Keep the app and its model service on loopback. The [local storage guide](docs/development.md#local-state) explains where Scout saves photos and case records.
 
 ## Reporting a vulnerability
 

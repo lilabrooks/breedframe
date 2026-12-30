@@ -1,0 +1,760 @@
+{
+  "shared": {
+    "photos": 304,
+    "vit": {
+      "lists": 134,
+      "confirmation": 75,
+      "hidden": 95,
+      "top1": 121,
+      "top3": 132,
+      "miss": 2
+    },
+    "resnet": {
+      "lists": 134,
+      "confirmation": 75,
+      "hidden": 95,
+      "top1": 128,
+      "top3": 134,
+      "miss": 0
+    },
+    "paired": {
+      "pairs": 134,
+      "wins": 2,
+      "losses": 0,
+      "both_right": 132,
+      "both_wrong": 0,
+      "two_sided_p": 0.5
+    }
+  },
+  "unsupported": {
+    "photos": 64,
+    "vit": {
+      "lists": 30,
+      "confirmation": 20,
+      "hidden": 14
+    },
+    "resnet": {
+      "lists": 23,
+      "confirmation": 19,
+      "hidden": 22
+    }
+  },
+  "truncated": {
+    "photos": 32,
+    "vit": {
+      "lists": 2,
+      "confirmation": 0,
+      "hidden": 30
+    },
+    "resnet": {
+      "lists": 2,
+      "confirmation": 0,
+      "hidden": 30
+    }
+  },
+  "distant": {
+    "photos": 36,
+    "vit": {
+      "lists": 0,
+      "confirmation": 0,
+      "hidden": 36
+    },
+    "resnet": {
+      "lists": 0,
+      "confirmation": 0,
+      "hidden": 36
+    }
+  },
+  "group": {
+    "photos": 12,
+    "vit": {
+      "lists": 1,
+      "confirmation": 0,
+      "hidden": 11
+    },
+    "resnet": {
+      "lists": 1,
+      "confirmation": 0,
+      "hidden": 11
+    }
+  },
+  "non-dog": {
+    "photos": 96,
+    "vit": {
+      "lists": 2,
+      "confirmation": 5,
+      "hidden": 89
+    },
+    "resnet": {
+      "lists": 0,
+      "confirmation": 1,
+      "hidden": 95
+    }
+  },
+  "all": {
+    "photos": 544,
+    "vit": {
+      "lists": 169,
+      "confirmation": 100,
+      "hidden": 275
+    },
+    "resnet": {
+      "lists": 160,
+      "confirmation": 95,
+      "hidden": 289
+    }
+  },
+  "shared_clear": {
+    "photos": 274,
+    "vit": {
+      "lists": 125,
+      "confirmation": 73,
+      "hidden": 76,
+      "top1": 113,
+      "top3": 124,
+      "miss": 1
+    },
+    "resnet": {
+      "lists": 125,
+      "confirmation": 73,
+      "hidden": 76,
+      "top1": 120,
+      "top3": 125,
+      "miss": 0
+    },
+    "paired": {
+      "pairs": 125,
+      "wins": 1,
+      "losses": 0,
+      "both_right": 124,
+      "both_wrong": 0,
+      "two_sided_p": 1
+    }
+  },
+  "shared_limited": {
+    "photos": 26,
+    "vit": {
+      "lists": 8,
+      "confirmation": 2,
+      "hidden": 16,
+      "top1": 7,
+      "top3": 7,
+      "miss": 1
+    },
+    "resnet": {
+      "lists": 8,
+      "confirmation": 2,
+      "hidden": 16,
+      "top1": 7,
+      "top3": 8,
+      "miss": 0
+    },
+    "paired": {
+      "pairs": 8,
+      "wins": 1,
+      "losses": 0,
+      "both_right": 7,
+      "both_wrong": 0,
+      "two_sided_p": 1
+    }
+  },
+  "oxford_limited": {
+    "photos": 42,
+    "vit": {
+      "lists": 11,
+      "confirmation": 2,
+      "hidden": 29
+    },
+    "resnet": {
+      "lists": 11,
+      "confirmation": 2,
+      "hidden": 29
+    }
+  },
+  "oxford_group": {
+    "photos": 4,
+    "vit": {
+      "lists": 1,
+      "confirmation": 0,
+      "hidden": 3,
+      "top1": 1,
+      "top3": 1,
+      "miss": 0
+    },
+    "resnet": {
+      "lists": 1,
+      "confirmation": 0,
+      "hidden": 3,
+      "top1": 1,
+      "top3": 1,
+      "miss": 0
+    },
+    "paired": {
+      "pairs": 1,
+      "wins": 0,
+      "losses": 0,
+      "both_right": 1,
+      "both_wrong": 0,
+      "two_sided_p": 1
+    }
+  },
+  "non_dog_animals": {
+    "photos": 84,
+    "vit": {
+      "lists": 2,
+      "confirmation": 2,
+      "hidden": 80
+    },
+    "resnet": {
+      "lists": 0,
+      "confirmation": 1,
+      "hidden": 83
+    }
+  },
+  "mean_breed_top3": {
+    "vit": 0.9894736842105263,
+    "resnet": 1.0
+  },
+  "inference": {
+    "vision_checked": 544,
+    "vit_mps": 393,
+    "resnet_mps": 288,
+    "non_dog_leader": 14
+  },
+  "reasons_clear": {
+    "shown": 125,
+    "borderline_detection": 73,
+    "subject_low_resolution": 47,
+    "no_dog_detected": 23,
+    "subject_low_resolution small_subject": 6
+  },
+  "reasons_all_shared": {
+    "shown": 134,
+    "borderline_detection": 75,
+    "subject_low_resolution": 52,
+    "no_dog_detected": 25,
+    "subject_low_resolution small_subject": 14,
+    "subject_low_resolution subject_exposure small_subject": 1,
+    "multiple_dogs": 2,
+    "subject_low_resolution subject_exposure": 1
+  },
+  "top1_change": {
+    "improved": 10,
+    "lost": 3
+  },
+  "by_breed": {
+    "basset_hound": {
+      "photos": 16,
+      "vit": {
+        "lists": 9,
+        "confirmation": 3,
+        "hidden": 4,
+        "top1": 9,
+        "top3": 9,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 9,
+        "confirmation": 3,
+        "hidden": 4,
+        "top1": 9,
+        "top3": 9,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 9,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 9,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "beagle": {
+      "photos": 16,
+      "vit": {
+        "lists": 5,
+        "confirmation": 3,
+        "hidden": 8,
+        "top1": 5,
+        "top3": 5,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 5,
+        "confirmation": 3,
+        "hidden": 8,
+        "top1": 5,
+        "top3": 5,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 5,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 5,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "boxer": {
+      "photos": 16,
+      "vit": {
+        "lists": 8,
+        "confirmation": 3,
+        "hidden": 5,
+        "top1": 8,
+        "top3": 8,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 8,
+        "confirmation": 3,
+        "hidden": 5,
+        "top1": 8,
+        "top3": 8,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 8,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 8,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "chihuahua": {
+      "photos": 16,
+      "vit": {
+        "lists": 7,
+        "confirmation": 4,
+        "hidden": 5,
+        "top1": 7,
+        "top3": 7,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 7,
+        "confirmation": 4,
+        "hidden": 5,
+        "top1": 7,
+        "top3": 7,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 7,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 7,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "english_cocker_spaniel": {
+      "photos": 16,
+      "vit": {
+        "lists": 2,
+        "confirmation": 9,
+        "hidden": 5,
+        "top1": 2,
+        "top3": 2,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 2,
+        "confirmation": 9,
+        "hidden": 5,
+        "top1": 2,
+        "top3": 2,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 2,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 2,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "english_setter": {
+      "photos": 16,
+      "vit": {
+        "lists": 10,
+        "confirmation": 3,
+        "hidden": 3,
+        "top1": 10,
+        "top3": 10,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 10,
+        "confirmation": 3,
+        "hidden": 3,
+        "top1": 9,
+        "top3": 10,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 10,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 10,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "great_pyrenees": {
+      "photos": 16,
+      "vit": {
+        "lists": 6,
+        "confirmation": 4,
+        "hidden": 6,
+        "top1": 6,
+        "top3": 6,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 6,
+        "confirmation": 4,
+        "hidden": 6,
+        "top1": 6,
+        "top3": 6,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 6,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 6,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "japanese_chin": {
+      "photos": 16,
+      "vit": {
+        "lists": 5,
+        "confirmation": 5,
+        "hidden": 6,
+        "top1": 4,
+        "top3": 5,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 5,
+        "confirmation": 5,
+        "hidden": 6,
+        "top1": 4,
+        "top3": 5,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 5,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 5,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "keeshond": {
+      "photos": 16,
+      "vit": {
+        "lists": 4,
+        "confirmation": 9,
+        "hidden": 3,
+        "top1": 4,
+        "top3": 4,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 4,
+        "confirmation": 9,
+        "hidden": 3,
+        "top1": 3,
+        "top3": 4,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 4,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 4,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "leonberger": {
+      "photos": 16,
+      "vit": {
+        "lists": 8,
+        "confirmation": 4,
+        "hidden": 4,
+        "top1": 8,
+        "top3": 8,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 8,
+        "confirmation": 4,
+        "hidden": 4,
+        "top1": 8,
+        "top3": 8,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 8,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 8,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "miniature_pinscher": {
+      "photos": 16,
+      "vit": {
+        "lists": 7,
+        "confirmation": 2,
+        "hidden": 7,
+        "top1": 6,
+        "top3": 7,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 7,
+        "confirmation": 2,
+        "hidden": 7,
+        "top1": 6,
+        "top3": 7,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 7,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 7,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "newfoundland": {
+      "photos": 16,
+      "vit": {
+        "lists": 9,
+        "confirmation": 4,
+        "hidden": 3,
+        "top1": 9,
+        "top3": 9,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 9,
+        "confirmation": 4,
+        "hidden": 3,
+        "top1": 9,
+        "top3": 9,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 9,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 9,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "pomeranian": {
+      "photos": 16,
+      "vit": {
+        "lists": 2,
+        "confirmation": 5,
+        "hidden": 9,
+        "top1": 2,
+        "top3": 2,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 2,
+        "confirmation": 5,
+        "hidden": 9,
+        "top1": 2,
+        "top3": 2,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 2,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 2,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "pug": {
+      "photos": 16,
+      "vit": {
+        "lists": 9,
+        "confirmation": 1,
+        "hidden": 6,
+        "top1": 9,
+        "top3": 9,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 9,
+        "confirmation": 1,
+        "hidden": 6,
+        "top1": 9,
+        "top3": 9,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 9,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 9,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "saint_bernard": {
+      "photos": 16,
+      "vit": {
+        "lists": 11,
+        "confirmation": 0,
+        "hidden": 5,
+        "top1": 11,
+        "top3": 11,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 11,
+        "confirmation": 0,
+        "hidden": 5,
+        "top1": 11,
+        "top3": 11,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 11,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 11,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "samoyed": {
+      "photos": 16,
+      "vit": {
+        "lists": 6,
+        "confirmation": 6,
+        "hidden": 4,
+        "top1": 6,
+        "top3": 6,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 6,
+        "confirmation": 6,
+        "hidden": 4,
+        "top1": 6,
+        "top3": 6,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 6,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 6,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "scottish_terrier": {
+      "photos": 16,
+      "vit": {
+        "lists": 10,
+        "confirmation": 3,
+        "hidden": 3,
+        "top1": 8,
+        "top3": 10,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 10,
+        "confirmation": 3,
+        "hidden": 3,
+        "top1": 9,
+        "top3": 10,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 10,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 10,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    },
+    "staffordshire_bull_terrier": {
+      "photos": 16,
+      "vit": {
+        "lists": 10,
+        "confirmation": 2,
+        "hidden": 4,
+        "top1": 5,
+        "top3": 8,
+        "miss": 2
+      },
+      "resnet": {
+        "lists": 10,
+        "confirmation": 2,
+        "hidden": 4,
+        "top1": 9,
+        "top3": 10,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 10,
+        "wins": 2,
+        "losses": 0,
+        "both_right": 8,
+        "both_wrong": 0,
+        "two_sided_p": 0.5
+      }
+    },
+    "yorkshire_terrier": {
+      "photos": 16,
+      "vit": {
+        "lists": 6,
+        "confirmation": 5,
+        "hidden": 5,
+        "top1": 2,
+        "top3": 6,
+        "miss": 0
+      },
+      "resnet": {
+        "lists": 6,
+        "confirmation": 5,
+        "hidden": 5,
+        "top1": 6,
+        "top3": 6,
+        "miss": 0
+      },
+      "paired": {
+        "pairs": 6,
+        "wins": 0,
+        "losses": 0,
+        "both_right": 6,
+        "both_wrong": 0,
+        "two_sided_p": 1
+      }
+    }
+  }
+}

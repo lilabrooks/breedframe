@@ -1,6 +1,6 @@
 # 001: Local controller and isolated classifier
 
-Status: Implemented for the prototype; model work closed on 2026-09-12. This records the implementation and closeout without claiming a separate formal owner acceptance.
+**Historical decision.** The original exploration closed on September 12, 2026. [ADR 002](002-guarded-breed-suggestions.md) records the later decision to screen photos and offer tentative breed suggestions.
 
 ## Maintenance note
 
@@ -54,3 +54,7 @@ The existing local architecture and reporting gate remain as the measured protot
 Threshold changes, two-photo agreement adoption, ResNet adoption, Qwen3.5 vision screening, report-scope implementation, automatic subject selection, the proposed crop study and further data collection are closed for this prototype. Human region selection remains implemented with no demonstrated accuracy benefit. The score floor itself remains in the app; closing threshold work does not remove it or validate its calibration.
 
 The final documentation distinguishes the historical request/resume success from current controller behavior and keeps experimental reporting policies separate from deployed behavior. The UI wording was updated after the recorded runs; inference code and experimental records remain unchanged. The [findings page](../findings.md) owns the definition of done and the single reopening condition. Unanswered questions create no automatic follow-on work.
+
+## Later work
+
+The owner subsequently requested a narrower exploration of visible suggestions for one clear dog. [ADR 002](002-guarded-breed-suggestions.md) explains what changed in the worker, comparison and browser. The [paired comparison](../remote-comparison.md) measures this later version against the earlier interface.

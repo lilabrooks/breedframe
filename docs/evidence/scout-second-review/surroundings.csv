@@ -1,0 +1,37 @@
+group,outside_box,n,face_exposure,median_below_40,other_stop,displayed
+all / dark,not measured,29,0,0,29,0
+all / dark,measured,176,42,36,47,87
+all / dark,below 85,25,8,8,4,13
+all / dark,85 to under 170,96,21,18,26,49
+all / dark,170 or more,55,13,10,17,25
+all / dark,box fills frame,0,0,0,0,0
+all / other,not measured,101,0,0,101,0
+all / other,measured,386,2,1,141,243
+all / other,below 85,119,1,1,43,75
+all / other,85 to under 170,210,1,0,77,132
+all / other,170 or more,57,0,0,21,36
+all / other,box fills frame,0,0,0,0,0
+Oxford-IIIT-test / dark,not measured,14,0,0,14,0
+Oxford-IIIT-test / dark,measured,116,30,25,21,65
+Oxford-IIIT-test / dark,below 85,16,6,6,1,9
+Oxford-IIIT-test / dark,85 to under 170,66,15,13,13,38
+Oxford-IIIT-test / dark,170 or more,34,9,6,7,18
+Oxford-IIIT-test / dark,box fills frame,0,0,0,0,0
+Oxford-IIIT-test / other,not measured,42,0,0,42,0
+Oxford-IIIT-test / other,measured,246,1,1,75,170
+Oxford-IIIT-test / other,below 85,75,1,1,23,51
+Oxford-IIIT-test / other,85 to under 170,138,0,0,43,95
+Oxford-IIIT-test / other,170 or more,33,0,0,9,24
+Oxford-IIIT-test / other,box fills frame,0,0,0,0,0
+ImageNetV2-matched / dark,not measured,15,0,0,15,0
+ImageNetV2-matched / dark,measured,60,12,11,26,22
+ImageNetV2-matched / dark,below 85,9,2,2,3,4
+ImageNetV2-matched / dark,85 to under 170,30,6,5,13,11
+ImageNetV2-matched / dark,170 or more,21,4,4,10,7
+ImageNetV2-matched / dark,box fills frame,0,0,0,0,0
+ImageNetV2-matched / other,not measured,59,0,0,59,0
+ImageNetV2-matched / other,measured,140,1,0,66,73
+ImageNetV2-matched / other,below 85,44,0,0,20,24
+ImageNetV2-matched / other,85 to under 170,72,1,0,34,37
+ImageNetV2-matched / other,170 or more,24,0,0,12,12
+ImageNetV2-matched / other,box fills frame,0,0,0,0,0

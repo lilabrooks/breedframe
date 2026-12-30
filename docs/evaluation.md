@@ -1,6 +1,8 @@
 # Historical prototype evaluation
 
-These measurements describe the original prompt and reporting policy. See the [current comparison](evidence-comparison.md) for the expanded corpus and stricter reporting behavior.
+For the current Scout exploration, see the [2,650-photo comparison](remote-comparison.md), [second-dog evaluation](second-dogs.md) and [reproduction notes](development.md#reproduce-the-scout-comparison). Their primary outcome is whether a useful list is visible after one photo.
+
+The measurements below describe the original prompt and formal reporting policy. The [historical v2 comparison](evidence-comparison.md) used a larger corpus and stricter reporting rules.
 
 The benefit hypothesis was that an agent could recognize when another photo would help and avoid premature breed reports. The fixed sample supports the interaction behavior, but does not show higher classification accuracy.
 

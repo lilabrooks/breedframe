@@ -9,7 +9,9 @@ from .model_identity import verify_controller
 
 SYSTEM = """Choose one action for a dog-photo case. Return only the JSON decision. /no_think
 You are text-only. Numerical observations cannot confirm dog presence or anatomy.
-Inspect each photo before other work. Classify when a ranking could be useful.
+Inspect each photo first. Follow allowed_tools. Attempt each required classification before stopping.
+Animal detection may miss dogs or mistake objects for dogs. Never infer a breed from the detector.
+If a subject is unclear, request a more useful view when possible.
 The comparison contains all observed views. Its candidates combine distinct-photo votes,
 not probabilities. Crops are correlated with their source photo; disagreement stays unresolved.
 If a user-selected region is available, classification of that region can investigate framing.

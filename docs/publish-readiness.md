@@ -1,4 +1,6 @@
-# Publication readiness after cleanup
+# Initial publication readiness after cleanup
+
+This page records the September 2026 publication audit. For the later Scout implementation, see [ADR 002](adr/002-guarded-breed-suggestions.md), the [paired comparison](remote-comparison.md) and the [current verification steps](development.md#checks).
 
 **Ready to publish as a prototype and experimentation record.** Cleanup completed on 2026-09-12 following the assessment of `2164e430544c4e3628d300100328362372da9434`. No model settings, reporting policies or saved predictions changed. No new model experiment ran.
 
@@ -33,4 +35,4 @@ Initial publication used `public-main` as the source for remote `main`. Future m
 
 The public snapshot includes the prototype, source-photo attributions, screenshot licensing, archived measured sources and experiment records. It excludes weights, local user cases and full external page captures. This assessment is about publishing the implementation and its measured limits; it does not establish breed-report usefulness, production readiness or legal clearance for every third-party item.
 
-Model work remains closed under the [findings and stopping decision](findings.md). Publication cleanup requires no further photo collection or inference.
+The [original investigation](findings.md) was closed at initial publication. The later single-dog exploration preserves the original evidence separately.

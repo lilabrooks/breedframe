@@ -36,14 +36,18 @@ def normalize_image(raw: bytes) -> tuple[bytes, dict]:
 
 def inspect_image(path: Path) -> dict:
     with Image.open(path) as im:
-        width, height = im.size
-        im.thumbnail((512, 512))
-        a = np.asarray(im.convert("L"), dtype=np.float32)
+        return measure_pixels(im)
+
+
+def measure_pixels(im: Image.Image, *, min_pixels=160) -> dict:
+    width, height = im.size
+    im.thumbnail((512, 512))
+    a = np.asarray(im.convert("L"), dtype=np.float32)
     laplacian = a[:-2, 1:-1] + a[2:, 1:-1] + a[1:-1, :-2] + a[1:-1, 2:] - 4 * a[1:-1, 1:-1]
     detail = float(laplacian.var()) if laplacian.size else 0.0
     mean = float(a.mean())
     flags = []
-    if min(width, height) < 160:
+    if min(width, height) < min_pixels:
         flags.append("low_resolution")
     if mean < 35 or mean > 225:
         flags.append("exposure")

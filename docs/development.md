@@ -1,5 +1,7 @@
 # Development and reproducibility
 
+See [ADR 002](adr/002-guarded-breed-suggestions.md) for the current design and its trade-offs. The [architecture diagrams](diagrams/README.md) trace the agent loop and the decision to show or withhold a list.
+
 ## Layout
 
 | Path | Responsibility |
@@ -9,8 +11,12 @@
 | `breedframe/presentation.py` | Current-photo visual-match summary shared by the API and readable export |
 | `breedframe/policies.py` | Shared legal actions and deterministic evaluation controller |
 | `breedframe/agent.py` | Budget, validation, execution, terminal states, evidence-grounded report |
-| `breedframe/classifier.py` | Persistent, killable PyTorch worker; MPS and CPU paths |
+| `breedframe/classifier.py` | Persistent PyTorch worker with a shared deadline and separate vision processors |
+| `breedframe/dog_count.py` | RT-DETRv2, duplicate boxes and [second dog check](second-dogs.md) |
+| `breedframe/screening.py` | SigLIP 2, visual coverage and visibility vetoes |
+| `breedframe/suggestions.py` | Pinned ResNet-50 assets, dog labels and native ranks |
 | `breedframe/images.py` | Safe decoding, metadata removal and pixel diagnostics |
+| `breedframe/subjects.py`, `scripts/detect_dogs.swift` | Local dog and pose checks required for new suggestions, including one possible retry |
 | `breedframe/store.py` | Generated IDs, private files, atomic JSON writes and restart recovery |
 | `breedframe/app.py` | Loopback FastAPI, one active operation, upload and case endpoints |
 | `breedframe/static/` | Scout workspace, live step display, recorded timeline, assessments and saved-case controls |
@@ -38,6 +44,19 @@ After downloading the pinned classifier, setup runs `.venv/bin/python scripts/ch
 
 Generated weights verify software compatibility. They provide no evidence about breed accuracy or compatibility with the trained checkpoint. After classifier or dependency changes, also run the installed classifier on the demo photograph with the synchronized environment; `make demo` covers the wider local integration when Ollama and the reviewed model assets are available. Keep those smoke checks separate from the closed model experiments and their saved measurements.
 
+## Reproduce the Scout comparison
+
+To recompute the published counts from the redacted records, run these commands from the repository root with Python 3.11. They rewrite the derived CSV tables in place. Neither command needs the model files, personal photos or a network connection.
+
+```sh
+python3 docs/evidence/scout-pairs/audit.py
+python3 docs/evidence/remote-comparison/summarize.py
+```
+
+The first command checks the frozen registrations and compares the [second dog results](second-dogs.md) with the preceding version. The second rebuilds the [comparison with commit 691a265](remote-comparison.md) from the saved rows. It uses 1,124 clear supported photos, 1,379 photos where guesses should stay hidden and 96 cropped single controls. The original 51 have their own rubric.
+
+A full model replay is a separate operation. [The replay script](evidence/remote-comparison/replay.py) expects the earlier source tree, original public photo archives and pinned models. [The pairing script](evidence/remote-comparison/compare.py) needs the isolated local case journals for both versions. These directories are outside Git. Preserve the manifest order and normalized pixel hashes. The normal setup only downloads the demo and original evaluation photos.
+
 ## Dependency updates
 
 [The project manifest](../pyproject.toml) pins **torch 2.16.0 and torchvision 0.29.2**. The installed torchvision 0.29.2 package declares `torch>=2.14.0`. BreedFrame tests the exact pair in [the lockfile](../uv.lock). Check the installed package requirements again when upgrading either library.
@@ -50,7 +69,7 @@ For a dependency PR, resolve the candidate lock, run `make check` in its synchro
 
 ## Model readiness
 
-[Local setup and troubleshooting](setup.md) documents the two required models and startup commands. `/api/health` checks the pinned Ollama identity, nonempty required classifier assets, and basic JSON configuration. It does not warm the model or validate the entire weights file. The browser fails closed while checking or disconnected, rechecks every 10 seconds and on focus, and checks before submitting inference. The API independently rejects new inference with HTTP 503 before mutating case state when readiness fails. Reads, exports, cancellation, partial completion, and deletion do not require models.
+[Local setup and troubleshooting](setup.md) documents the five required models and startup commands. `/api/health` checks the pinned Ollama identity, nonempty ViT files, basic ViT JSON configuration and hashes for ResNet-50, SigLIP 2, RT-DETRv2 and the lookalike coefficients. Hashes are cached while file metadata is unchanged. This check leaves inference cold and does not verify all ViT weight bytes. The browser fails closed while checking or disconnected, rechecks every 10 seconds and on focus, and checks before submitting inference. The API independently rejects new inference with HTTP 503 before mutating case state when readiness fails. Reads, exports, cancellation, partial completion, and deletion do not require models.
 
 API tests cover unavailable controllers, missing or incomplete classifier files, recovery, and rejected inference leaving the store unchanged. Node tests cover readiness messaging and its distinction from actual investigation activity. Rendered recovery, disabled controls, and accessibility scenarios are tracked in the [UI hardening milestone](https://github.com/lilabrooks/breedframe/milestone/2).
 
@@ -66,11 +85,15 @@ The server rejects cross-origin mutations and untrusted Host headers, limits upl
 
 ## Scout and assessment presentation
 
-[Using Scout](usage.md) describes the current browser controls. Scout is the agent's display name; the configured controller remains `qwen3:4b` by default. The language model chooses tools from numerical observations, the ViT reads pixels, and deterministic code assembles the assessment. The UI's **How this works** section explains these roles and shows the configured controller identity.
+[Using Scout](usage.md) describes the current browser controls. Scout is the agent's display name; the configured controller remains `qwen3:4b` by default. The language model chooses tools from numerical observations, both image classifiers read pixels, and deterministic code assembles the assessment. The UI's **How this works** section explains these roles and shows the configured controller identity.
 
 `agent-flow.js` derives the visible step from case state and recorded events. The UI distinguishes choosing, running a tool, returned evidence, cancellation, direct classification, connection loss, and terminal states. It shows attempts and actual activity rather than a fabricated completion percentage. Earlier-photo events don't stand in for work on an unclassified follow-up.
 
-`presentation.py` derives the top visual match from the latest classification of the current photo, including region and event provenance. The browser and readable export share that summary. It formats raw scores as percentages with an explicit calibration caveat; it doesn't change `evidence.py` or the stored report outcome. Tentative matches can therefore appear while the underlying outcome remains `inconclusive`. Earlier photo and region rankings remain available for comparison, and report history stays in the saved case.
+The browser and Markdown export both use `presentation.py`. A finished or paused assessment can show three names in `assessment.possible_matches`. Only an eligible completed assessment can name one leading match. A new unsuitable photo or region skips both classifiers. If the models run but fail the breed checks, the agent removes the rankings and records a reason before persisting the event. The direct classifier endpoint requires visible matches on the whole photo. Previous reports remain in `report_history`.
+
+The worker runs the 120-class ViT for evidence and also runs ResNet-50 when exactly one subject passes the quality checks. Both passes use the same normalized pixels or explicitly selected region within one bounded request. ResNet-50 uses its own PIL processor and a softmax across all 1,000 classes. It must rank a domestic dog first with no non-dog tie. The five highest dog classes retain their native ranks and scores. The nested `suggestions` result stays out of the text controller prompt and the ViT vote count. A change of leader within either model across usable views blocks display. Old case events without a suggestion record retain their original ViT results. A new inference error cannot substitute a ViT suggestion list.
+
+New tentative lists require one usable face check and [cross-model support](recovered-matches.md#decision-rules). [SigLIP 2 screening](photo-screen.md) runs on the original submitted pixels for a native dog winner scoring at least 0.90. RT-DETRv2 checks that same view. Evidence for a second dog suppresses the list and offers a selection or retake. A withheld list contributes no breed votes. An older stored view without the new screening requirement keeps its original assessment. Only first-pass views meeting the original lighting, two-thirds dog score and 160-pixel subject requirements can support single-match reports. Saved cases predating the pose check keep their earlier confirmation rule. `POST /api/cases/{id}/subject` accepts a current `photo_id`, event `result_id` and Boolean `clear` only when that review is available. It cannot override a rejected view.
 
 The [UI hardening milestone](https://github.com/lilabrooks/breedframe/milestone/2) tracks rendered-browser coverage for the core flow, deletion safeguards, and responsive/accessibility checks. Those browser checks are planned work; the current Node state tests don't establish rendered behavior. New documentation screenshots belong alongside the [current capture notes](screenshots/README.md), with historical screenshots preserved separately in the index.
 
@@ -78,7 +101,13 @@ The [UI hardening milestone](https://github.com/lilabrooks/breedframe/milestone/
 
 Six attempts per photo, three photos per case, 240 seconds per photo, 45 seconds per controller request and 60 seconds per classifier request. Invalid controller responses consume attempts, and two controller failures stop the run. Tool failures become real error observations. Duplicate tool work is blocked. Timeouts preserve completed observations and produce an incomplete state.
 
-The current controller schema removes already completed photo tools and disallows another photo past the case limit. Finish and request require a current-photo inspection. A visual report must reference an eligible actual current-photo classifier event and satisfy the multi-photo comparison boundary. Region selection requires a real region-classification attempt before the controller may request or finish. Inconclusive reports select no classifier event. Every final report attaches actual observed evidence IDs. The user may close a stopped case with an explicitly user-completed, inconclusive partial report.
+The controller schema and runtime require inspection and a classification attempt for each usable view. The region action inspects the selected pixels before inference. A rejection records the reason. Unavailable detection prevents ranking. Only an eligible current result can supply a visual match. Inconclusive reports select no event. The user can close a stopped case with a partial assessment.
+
+The helper receives upright PNG bytes on stdin. It uses Vision animal recognition revision 2, requiring Dog as the unique top label. For one dog it uses animal pose revision 1 on the same image. A missing box or unverified landmarks can trigger one more detection with a gray border of 20% per side. Both calls share an eight-second budget within the photo deadline. The inspection maps coordinates back to the original pixels and records the box, visibility measurements and any retry reason. The padded input and landmark coordinates stay in memory only.
+
+The browser adds 15% padding per side for the editable suggestion. The classifiers use the original whole image or the user’s selected crop. The vision models never receive the detector border. See [photo checks and replay instructions](recovered-matches.md).
+
+The fixed classifier audit and paired-suitability replay explicitly use their original comparison without subject checks. They cannot validate the live policy. Orchestration tests inject detector responses. To check the native app in a temporary store, try the low-resolution demo and then add the full-resolution view. Verify that the first photo has no breed names and the second has its own inspection. Check that the assessment and default download agree, whether Scout shows a list or withholds it.
 
 A requested case accepts a new photo and gets a fresh six-attempt budget while retaining all previous observations. An identical decoded image is rejected without consuming the photo allowance. An incomplete case can accept a new photo too. A completed case can accept another photo: its earlier report is archived in `report_history`, and the new assessment uses all available observations. User-selected regions and retries share their parent photo's existing action and cumulative time budgets.
 
@@ -110,7 +139,7 @@ Do not use these five inputs to tune thresholds and then claim held-out accuracy
 
 - Unsupported request reasons are removed from the current schema and still rejected at execution. No rejected calls occurred in the v2 fixed evaluation.
 - Low leading scores are common. The stricter policy withheld all breed reports in the v2 sample. Thresholds are uncalibrated; zero coverage is a limitation.
-- The controller cannot detect a dog or propose a grounded crop. The optional region editor records user-provided coordinates. Breed-reference retrieval is omitted because it would not validate the depicted dog.
+- The text controller never sees pixels. Apple Vision can miss a dog or suggest a box around an object. The optional region editor records confirmed coordinates. Breed-reference retrieval remains omitted.
 - The required CPU classifier tests use real libraries and generated weights. `make demo` and browser testing cover integration with the trained local models and Ollama. CI does not verify MPS or the macOS launcher and network policy.
 - Browser state updates arrive by polling, roughly once per second. Cancellation waits for the current bounded call to return, then retains completed observations. Retry preserves consumed attempts and cumulative per-photo inference time.
 

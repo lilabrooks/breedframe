@@ -1,0 +1,16 @@
+breakdown,category,clear,clear_old_hit,should_hide,unsupported,limited,groups,unscored
+reason,breed_uncertain,264,230,290,143,45,32,47
+reason,exposure,2,2,2,0,2,0,1
+reason,face_exposure,41,41,53,2,44,4,4
+reason,face_unverified,66,64,105,7,35,53,6
+reason,low_detail,1,1,0,0,0,0,3
+reason,low_resolution,1,1,1,0,1,0,0
+reason,multiple_dogs,11,11,294,1,2,289,0
+reason,no_dog_detected,49,42,392,27,46,22,11
+reason,small_subject,37,33,41,5,21,7,1
+reason,subject_exposure,1,1,4,0,2,1,0
+reason,subject_low_detail,0,0,5,0,2,3,0
+reason,subject_low_resolution,45,39,146,5,78,15,0
+breed_check,additional screen or count concern,26,23,127,46,7,10,7
+breed_check,below 0.90,153,133,146,96,24,20,33
+breed_check,passed photo and dog count checks,85,74,17,1,14,2,7

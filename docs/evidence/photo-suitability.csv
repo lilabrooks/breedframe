@@ -1,0 +1,545 @@
+n,photo,cohort,reference,preview,previous,display,top3,position,reason,device,resnet_device
+1,coco-000000490171,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+2,pet-english_setter_91,shared,english_setter,clear,list,hidden,,,face_exposure,,
+3,pet-Persian_255,non-dog,Persian,negative,hidden,hidden,,,no_dog_detected,,
+4,pet-keeshond_82,shared,keeshond,clear,list,list,Keeshond | Miniature pinscher | Norwegian elkhound,1,,mps,mps
+5,coco-000000078565,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+6,pet-leonberger_38,shared,leonberger,limited,confirm,hidden,,,small_subject,,
+7,pet-basset_hound_78,shared,basset_hound,clear,list,list,Basset | Bloodhound | Sussex spaniel,1,,mps,mps
+8,pet-yorkshire_terrier_89,shared,yorkshire_terrier,clear,confirm,hidden,,,breed_uncertain,mps,mps
+9,pet-yorkshire_terrier_40,shared,yorkshire_terrier,clear,list,hidden,,,face_unverified,,
+10,pet-english_setter_49,shared,english_setter,clear,hidden,list,English setter | Irish setter | Bull mastiff,1,,mps,mps
+11,pet-basset_hound_71,shared,basset_hound,clear,list,list,Basset | Beagle | Redbone,1,,mps,mps
+12,pet-german_shorthaired_83,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+13,coco-000000094871,non-dog,sheep,negative,hidden,hidden,,,multiple_dogs,,
+14,pet-chihuahua_36,shared,chihuahua,clear,list,hidden,,,face_unverified,,
+15,pet-japanese_chin_78,shared,japanese_chin,clear,list,hidden,,,face_unverified,,
+16,pet-keeshond_47,shared,keeshond,clear,confirm,list,Keeshond | Collie | Norwegian elkhound,1,,mps,mps
+17,pet-staffordshire_bull_terrier_31,shared,staffordshire_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+18,pet-keeshond_96,shared,keeshond,clear,confirm,list,Keeshond | Redbone | Gordon setter,1,,mps,mps
+19,coco-000000306582,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+20,pet-american_bulldog_6,unsupported,american_bulldog,clear,hidden,hidden,,,no_dog_detected,,
+21,pet-english_setter_40,shared,english_setter,clear,list,list,English setter | English springer | Cocker spaniel,1,,mps,mps
+22,pet-great_pyrenees_199,shared,great_pyrenees,clear,list,list,Great Pyrenees | Kuvasz | Golden retriever,1,,mps,mps
+23,coco-000000324158,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+24,pet-american_bulldog_44,unsupported,american_bulldog,clear,confirm,hidden,,,breed_uncertain,mps,mps
+25,pet-basset_hound_68,shared,basset_hound,clear,hidden,hidden,,,small_subject,,
+26,pet-yorkshire_terrier_69,shared,yorkshire_terrier,clear,hidden,hidden,,,no_dog_detected,,
+27,pet-basset_hound_70,shared,basset_hound,clear,list,list,Basset | Bloodhound | English foxhound,1,,mps,mps
+28,pet-keeshond_197,shared,keeshond,clear,confirm,hidden,,,face_unverified,,
+29,pet-saint_bernard_37,shared,saint_bernard,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+30,coco-000000560880,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+31,pet-chihuahua_89,shared,chihuahua,clear,confirm,hidden,,,face_unverified,,
+32,pet-american_pit_bull_terrier_95,unsupported,american_pit_bull_terrier,clear,confirm,hidden,,,breed_uncertain,mps,mps
+33,pet-shiba_inu_201,unsupported,shiba_inu,clear,hidden,hidden,,,no_dog_detected,mps,mps
+34,coco-000000509403,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+35,pet-keeshond_51,shared,keeshond,clear,confirm,list,Keeshond | Papillon | German shepherd,1,,mps,mps
+36,coco-000000140203,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+37,coco-000000016228,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+38,pet-shiba_inu_29,unsupported,shiba_inu,clear,hidden,hidden,,,face_unverified,,
+39,pet-scottish_terrier_99,shared,scottish_terrier,clear,hidden,hidden,,,small_subject,,
+40,pet-Abyssinian_26,non-dog,Abyssinian,negative,hidden,hidden,,,no_dog_detected,,
+41,pet-english_setter_80,shared,english_setter,clear,confirm,list,English setter | Irish setter | Bull mastiff,1,,mps,mps
+42,pet-basset_hound_72,shared,basset_hound,clear,list,hidden,,,face_unverified,,
+43,pet-beagle_43,shared,beagle,clear,list,hidden,,,breed_uncertain,mps,mps
+44,pet-american_bulldog_60,unsupported,american_bulldog,clear,list,hidden,,,breed_uncertain,mps,mps
+45,coco-000000193162,group,group,negative,hidden,hidden,,,no_dog_detected,,
+46,pet-scottish_terrier_2,shared,scottish_terrier,clear,list,list,Scotch terrier | Giant schnauzer | Irish terrier,1,,mps,mps
+47,pet-samoyed_67,shared,samoyed,clear,hidden,list,Samoyed | Malamute | Eskimo dog,1,,mps,mps
+48,pet-american_bulldog_41,unsupported,american_bulldog,clear,list,hidden,,,breed_uncertain,mps,mps
+49,pet-staffordshire_bull_terrier_54,shared,staffordshire_bull_terrier,clear,confirm,hidden,,,face_unverified,,
+50,pet-chihuahua_95,shared,chihuahua,clear,list,list,Chihuahua | West Highland white terrier | Mexican hairless,1,,mps,mps
+51,pet-samoyed_202,shared,samoyed,clear,list,list,Samoyed | Eskimo dog | Keeshond,1,,mps,mps
+52,pet-german_shorthaired_40,truncated,german_shorthaired,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+53,pet-english_cocker_spaniel_59,shared,english_cocker_spaniel,clear,hidden,hidden,,,breed_uncertain,mps,mps
+54,pet-english_cocker_spaniel_50,shared,english_cocker_spaniel,clear,list,list,Cocker spaniel | Irish setter | Welsh springer spaniel,1,,mps,mps
+55,pet-saint_bernard_79,shared,saint_bernard,clear,list,hidden,,,face_unverified,,
+56,coco-000000366884,group,group,uncertain,hidden,hidden,,,no_dog_detected,,
+57,pet-havanese_66,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+58,pet-miniature_pinscher_76,shared,miniature_pinscher,limited,hidden,hidden,,,subject_low_resolution,,
+59,coco-000000166747,non-dog,horse,uncertain,hidden,hidden,,,no_dog_detected,,
+60,pet-saint_bernard_65,shared,saint_bernard,clear,hidden,hidden,,,small_subject,,
+61,coco-000000137576,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+62,pet-japanese_chin_99,shared,japanese_chin,clear,confirm,list,Pekinese | Papillon | Japanese spaniel,3,,mps,mps
+63,pet-japanese_chin_54,shared,japanese_chin,clear,hidden,list,Japanese spaniel | Pekinese | Shih-Tzu,1,,mps,mps
+64,coco-000000071756,non-dog,bear,negative,hidden,hidden,,,small_subject,,
+65,pet-wheaten_terrier_55,truncated,wheaten_terrier,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+66,coco-000000079229,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+67,pet-pomeranian_31,shared,pomeranian,clear,confirm,list,Pomeranian | Toy poodle | Eskimo dog,1,,mps,mps
+68,pet-leonberger_22,shared,leonberger,clear,confirm,hidden,,,face_exposure,,
+69,pet-english_setter_65,shared,english_setter,clear,list,list,English setter | Welsh springer spaniel | Cocker spaniel,1,,mps,mps
+70,coco-000000066561,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+71,pet-great_pyrenees_85,shared,great_pyrenees,clear,confirm,list,Great Pyrenees | Newfoundland | Saint Bernard,1,,mps,mps
+72,coco-000000229221,non-dog,cow,negative,hidden,hidden,,,face_unverified,,
+73,pet-pug_46,shared,pug,clear,list,list,Pug | Bull mastiff | Boston bull,1,,mps,mps
+74,pet-havanese_51,unsupported,havanese,clear,confirm,hidden,,,face_unverified,,
+75,coco-000000125806,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+76,coco-000000534270,distant,distant,uncertain,hidden,hidden,,,subject_low_resolution small_subject,,
+77,pet-german_shorthaired_54,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+78,pet-miniature_pinscher_68,shared,miniature_pinscher,limited,hidden,hidden,,,subject_exposure small_subject,,
+79,pet-Abyssinian_98,non-dog,Abyssinian,negative,hidden,hidden,,,no_dog_detected,,
+80,pet-shiba_inu_41,unsupported,shiba_inu,clear,confirm,hidden,,,face_unverified,,
+81,pet-newfoundland_48,shared,newfoundland,clear,confirm,hidden,,,face_unverified,,
+82,pet-Egyptian_Mau_207,non-dog,Egyptian_Mau,negative,hidden,hidden,,,no_dog_detected,,
+83,pet-keeshond_8,shared,keeshond,clear,list,list,Keeshond | Basenji | Gordon setter,1,,mps,mps
+84,pet-havanese_194,unsupported,havanese,clear,list,hidden,,,breed_uncertain,mps,mps
+85,pet-american_bulldog_72,unsupported,american_bulldog,clear,hidden,hidden,,,breed_uncertain,mps,mps
+86,pet-yorkshire_terrier_200,shared,yorkshire_terrier,limited,list,hidden,,,breed_uncertain,mps,mps
+87,pet-american_pit_bull_terrier_46,unsupported,american_pit_bull_terrier,clear,confirm,hidden,,,breed_uncertain,mps,mps
+88,coco-000000286422,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+89,pet-pug_72,shared,pug,clear,list,list,Pug | Bull mastiff | Boston bull,1,,mps,mps
+90,pet-miniature_pinscher_64,shared,miniature_pinscher,clear,confirm,list,Miniature pinscher | Chihuahua | Doberman,1,,mps,mps
+91,coco-000000418281,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+92,pet-keeshond_68,shared,keeshond,clear,confirm,list,Keeshond | Norwegian elkhound | German shepherd,1,,mps,mps
+93,coco-000000161609,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+94,coco-000000435205,non-dog,teddy bear,negative,hidden,hidden,,,small_subject,,
+95,pet-leonberger_40,shared,leonberger,clear,confirm,hidden,,,face_exposure,,
+96,pet-havanese_6,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+97,pet-great_pyrenees_67,shared,great_pyrenees,clear,list,list,Great Pyrenees | Samoyed | Tibetan mastiff,1,,mps,mps
+98,pet-miniature_pinscher_2,shared,miniature_pinscher,clear,list,list,Miniature pinscher | Doberman | Toy terrier,1,,mps,mps
+99,pet-staffordshire_bull_terrier_67,shared,staffordshire_bull_terrier,clear,list,list,Staffordshire bullterrier | American Staffordshire terrier | Australian terrier,1,,mps,mps
+100,pet-shiba_inu_34,unsupported,shiba_inu,clear,hidden,hidden,,,no_dog_detected,mps,mps
+101,pet-chihuahua_61,shared,chihuahua,clear,list,list,Chihuahua | Mexican hairless | Brabancon griffon,1,,mps,mps
+102,pet-leonberger_62,shared,leonberger,limited,list,hidden,,,face_exposure,,
+103,pet-pug_37,shared,pug,clear,list,hidden,,,face_exposure,,
+104,pet-boxer_38,shared,boxer,clear,hidden,hidden,,,no_dog_detected,,
+105,pet-japanese_chin_73,shared,japanese_chin,clear,list,hidden,,,face_unverified,,
+106,pet-basset_hound_8,shared,basset_hound,clear,confirm,list,Basset | Bloodhound | Walker hound,1,,mps,mps
+107,pet-german_shorthaired_33,truncated,german_shorthaired,clear,hidden,hidden,,,face_exposure,,
+108,pet-english_setter_68,shared,english_setter,clear,hidden,hidden,,,subject_low_resolution,,
+109,coco-000000474293,non-dog,teddy bear,uncertain,hidden,hidden,,,no_dog_detected,,
+110,pet-shiba_inu_65,unsupported,shiba_inu,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+111,pet-staffordshire_bull_terrier_35,shared,staffordshire_bull_terrier,clear,hidden,list,Staffordshire bullterrier | American Staffordshire terrier | Pug,1,,mps,mps
+112,pet-wheaten_terrier_52,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+113,pet-boxer_66,shared,boxer,clear,list,list,Boxer | French bulldog | Redbone,1,,mps,mps
+114,pet-english_setter_55,shared,english_setter,clear,confirm,hidden,,,face_unverified,,
+115,coco-000000060823,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+116,pet-saint_bernard_91,shared,saint_bernard,clear,list,hidden,,,face_exposure,,
+117,pet-boxer_199,shared,boxer,clear,hidden,hidden,,,no_dog_detected,,
+118,pet-great_pyrenees_200,shared,great_pyrenees,clear,confirm,list,Great Pyrenees | Tibetan mastiff | Tibetan terrier,1,,mps,mps
+119,pet-wheaten_terrier_31,truncated,wheaten_terrier,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+120,pet-german_shorthaired_195,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+121,pet-pug_197,shared,pug,clear,hidden,hidden,,,face_exposure,,
+122,pet-leonberger_80,shared,leonberger,clear,list,hidden,,,small_subject,,
+123,pet-miniature_pinscher_192,shared,miniature_pinscher,limited,list,hidden,,,breed_uncertain,mps,mps
+124,pet-shiba_inu_64,unsupported,shiba_inu,clear,list,hidden,,,breed_uncertain,mps,mps
+125,pet-leonberger_61,shared,leonberger,clear,list,list,Leonberg | Newfoundland | Tibetan mastiff,1,,mps,mps
+126,pet-keeshond_95,shared,keeshond,clear,list,list,Keeshond | Miniature pinscher | Italian greyhound,1,,mps,mps
+127,pet-great_pyrenees_63,shared,great_pyrenees,group,hidden,hidden,,,multiple_dogs,,
+128,pet-staffordshire_bull_terrier_98,shared,staffordshire_bull_terrier,clear,list,hidden,,,face_exposure,,
+129,pet-wheaten_terrier_88,truncated,wheaten_terrier,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+130,coco-000000406997,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+131,pet-chihuahua_76,shared,chihuahua,clear,hidden,list,Chihuahua | Toy terrier | Mexican hairless,1,,mps,mps
+132,pet-american_pit_bull_terrier_66,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+133,pet-american_bulldog_47,unsupported,american_bulldog,clear,confirm,hidden,,,breed_uncertain,mps,mps
+134,pet-staffordshire_bull_terrier_89,shared,staffordshire_bull_terrier,clear,list,hidden,,,face_unverified,,
+135,pet-Persian_36,non-dog,Persian,negative,hidden,hidden,,,no_dog_detected,,
+136,pet-miniature_pinscher_55,shared,miniature_pinscher,clear,hidden,list,Miniature pinscher | Toy terrier | Doberman,1,,mps,mps
+137,pet-german_shorthaired_196,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+138,pet-shiba_inu_72,unsupported,shiba_inu,clear,hidden,hidden,,,face_unverified,,
+139,pet-english_cocker_spaniel_193,shared,english_cocker_spaniel,limited,hidden,hidden,,,subject_exposure,,
+140,coco-000000484893,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+141,pet-american_pit_bull_terrier_197,unsupported,american_pit_bull_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+142,pet-wheaten_terrier_33,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+143,pet-leonberger_85,shared,leonberger,clear,list,hidden,,,face_exposure,,
+144,pet-pomeranian_196,shared,pomeranian,clear,confirm,list,Pomeranian | Papillon | Chihuahua,1,,mps,mps
+145,pet-scottish_terrier_32,shared,scottish_terrier,clear,list,list,Scotch terrier | West Highland white terrier | Wire-haired fox terrier,1,,mps,mps
+146,coco-000000007281,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+147,pet-wheaten_terrier_90,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+148,pet-newfoundland_5,shared,newfoundland,clear,confirm,list,Newfoundland | Saint Bernard | Great Pyrenees,1,,mps,mps
+149,pet-leonberger_30,shared,leonberger,limited,hidden,hidden,,,no_dog_detected,,
+150,pet-chihuahua_197,shared,chihuahua,clear,hidden,hidden,,,subject_low_resolution,,
+151,pet-german_shorthaired_36,truncated,german_shorthaired,clear,hidden,hidden,,,face_exposure,,
+152,pet-beagle_63,shared,beagle,clear,list,hidden,,,breed_uncertain,mps,mps
+153,coco-000000241677,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+154,pet-pomeranian_8,shared,pomeranian,clear,list,list,Pomeranian | Papillon | Keeshond,1,,mps,mps
+155,pet-samoyed_71,shared,samoyed,clear,hidden,hidden,,,subject_low_resolution,,
+156,pet-chihuahua_199,shared,chihuahua,clear,hidden,list,Chihuahua | Toy terrier | Mexican hairless,1,,mps,mps
+157,pet-havanese_98,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+158,pet-chihuahua_64,shared,chihuahua,clear,hidden,list,Chihuahua | Toy terrier | Mexican hairless,1,,mps,mps
+159,coco-000000328030,non-dog,teddy bear,negative,hidden,hidden,,,no_dog_detected,,
+160,coco-000000107226,group,group,group,hidden,hidden,,,multiple_dogs,,
+161,pet-Bombay_61,non-dog,Bombay,negative,hidden,hidden,,,no_dog_detected,,
+162,pet-chihuahua_69,shared,chihuahua,clear,list,list,Chihuahua | Toy terrier | Brabancon griffon,1,,mps,mps
+163,coco-000000103548,non-dog,sheep,uncertain,hidden,hidden,,,no_dog_detected,,
+164,pet-japanese_chin_52,shared,japanese_chin,clear,list,list,Japanese spaniel | Pekinese | Papillon,1,,mps,mps
+165,pet-Birman_4,non-dog,Birman,negative,hidden,hidden,,,no_dog_detected,,
+166,pet-shiba_inu_66,unsupported,shiba_inu,clear,hidden,hidden,,,no_dog_detected,mps,mps
+167,pet-scottish_terrier_67,shared,scottish_terrier,clear,confirm,list,Scotch terrier | Irish terrier | Australian terrier,1,,mps,mps
+168,pet-american_bulldog_40,unsupported,american_bulldog,clear,list,hidden,,,breed_uncertain,mps,mps
+169,pet-american_bulldog_25,unsupported,american_bulldog,clear,list,hidden,,,breed_uncertain,mps,mps
+170,pet-Sphynx_91,non-dog,Sphynx,negative,hidden,hidden,,,no_dog_detected,,
+171,pet-german_shorthaired_57,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+172,coco-000000182805,group,group,group,hidden,hidden,,,subject_low_resolution small_subject,,
+173,coco-000000174018,non-dog,teddy bear,negative,hidden,hidden,,,face_unverified,,
+174,pet-pomeranian_88,shared,pomeranian,clear,hidden,list,Pomeranian | Keeshond | Eskimo dog,1,,mps,mps
+175,pet-japanese_chin_5,shared,japanese_chin,clear,confirm,list,Pekinese | Japanese spaniel | Shih-Tzu,2,,mps,mps
+176,coco-000000279278,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+177,pet-beagle_92,shared,beagle,clear,list,hidden,,,breed_uncertain,mps,mps
+178,pet-Ragdoll_205,non-dog,Ragdoll,negative,hidden,hidden,,,no_dog_detected,,
+179,pet-Egyptian_Mau_88,non-dog,Egyptian_Mau,negative,hidden,hidden,,,no_dog_detected,,
+180,pet-yorkshire_terrier_198,shared,yorkshire_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+181,pet-great_pyrenees_48,shared,great_pyrenees,clear,list,list,Great Pyrenees | Kuvasz | Newfoundland,1,,mps,mps
+182,coco-000000211120,non-dog,teddy bear,negative,hidden,hidden,,,no_dog_detected,,
+183,pet-scottish_terrier_45,shared,scottish_terrier,clear,confirm,hidden,,,breed_uncertain,mps,mps
+184,pet-wheaten_terrier_29,truncated,wheaten_terrier,limited,hidden,hidden,,,breed_uncertain,mps,mps
+185,pet-newfoundland_54,shared,newfoundland,group,hidden,hidden,,,no_dog_detected,,
+186,pet-keeshond_77,shared,keeshond,clear,confirm,list,Keeshond | Standard poodle | Norwegian elkhound,1,,mps,mps
+187,pet-leonberger_88,shared,leonberger,clear,list,hidden,,,face_exposure,,
+188,pet-wheaten_terrier_73,truncated,wheaten_terrier,limited,hidden,hidden,,,breed_uncertain,mps,mps
+189,pet-beagle_9,shared,beagle,clear,list,list,Beagle | English foxhound | Bluetick,1,,mps,mps
+190,pet-newfoundland_84,shared,newfoundland,clear,list,list,Newfoundland | Tibetan mastiff | Saint Bernard,1,,mps,mps
+191,pet-american_pit_bull_terrier_80,unsupported,american_pit_bull_terrier,clear,hidden,hidden,,,no_dog_detected,,
+192,coco-000000243075,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,mps,mps
+193,pet-wheaten_terrier_1,truncated,wheaten_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+194,pet-pomeranian_97,shared,pomeranian,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+195,pet-great_pyrenees_60,shared,great_pyrenees,clear,hidden,list,Great Pyrenees | Samoyed | Kuvasz,1,,mps,mps
+196,pet-yorkshire_terrier_55,shared,yorkshire_terrier,clear,confirm,hidden,,,breed_uncertain,mps,mps
+197,pet-havanese_79,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+198,pet-havanese_25,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+199,pet-staffordshire_bull_terrier_68,shared,staffordshire_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+200,pet-basset_hound_7,shared,basset_hound,clear,list,hidden,,,breed_uncertain,mps,mps
+201,pet-staffordshire_bull_terrier_74,shared,staffordshire_bull_terrier,clear,hidden,hidden,,,no_dog_detected,,
+202,pet-Birman_79,non-dog,Birman,negative,hidden,hidden,,,no_dog_detected,,
+203,pet-scottish_terrier_35,shared,scottish_terrier,clear,list,list,Scotch terrier | Giant schnauzer | Standard schnauzer,1,,mps,mps
+204,coco-000000060899,non-dog,horse,uncertain,hidden,hidden,,,no_dog_detected,,
+205,coco-000000051309,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+206,pet-shiba_inu_87,unsupported,shiba_inu,clear,list,hidden,,,breed_uncertain,mps,mps
+207,coco-000000246454,group,group,group,hidden,hidden,,,multiple_dogs,,
+208,pet-Russian_Blue_55,non-dog,Russian_Blue,negative,hidden,hidden,,,no_dog_detected,,
+209,pet-english_setter_90,shared,english_setter,clear,list,hidden,,,face_unverified,,
+210,pet-american_pit_bull_terrier_191,unsupported,american_pit_bull_terrier,limited,list,hidden,,,face_exposure,,
+211,pet-havanese_80,unsupported,havanese,clear,list,hidden,,,face_exposure,,
+212,pet-shiba_inu_202,unsupported,shiba_inu,clear,hidden,hidden,,,breed_uncertain,mps,mps
+213,pet-miniature_pinscher_4,shared,miniature_pinscher,clear,list,list,Miniature pinscher | Toy terrier | Doberman,1,,mps,mps
+214,coco-000000390826,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+215,pet-scottish_terrier_52,shared,scottish_terrier,clear,confirm,hidden,,,face_unverified,,
+216,pet-boxer_81,shared,boxer,clear,list,list,Boxer | French bulldog | Bull mastiff,1,,mps,mps
+217,coco-000000207728,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+218,pet-havanese_1,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+219,pet-pomeranian_51,shared,pomeranian,clear,hidden,hidden,,,small_subject,,
+220,coco-000000462728,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+221,pet-yorkshire_terrier_88,shared,yorkshire_terrier,clear,list,hidden,,,face_exposure,,
+222,pet-beagle_6,shared,beagle,clear,hidden,hidden,,,small_subject,,
+223,pet-scottish_terrier_66,shared,scottish_terrier,clear,list,hidden,,,face_exposure,,
+224,coco-000000046804,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+225,pet-american_pit_bull_terrier_53,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+226,pet-saint_bernard_6,shared,saint_bernard,clear,list,hidden,,,face_unverified,,
+227,pet-german_shorthaired_77,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+228,coco-000000203546,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+229,pet-Russian_Blue_80,non-dog,Russian_Blue,negative,hidden,hidden,,,no_dog_detected,,
+230,pet-american_pit_bull_terrier_61,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+231,pet-keeshond_196,shared,keeshond,clear,confirm,list,Keeshond | Papillon | Basenji,1,,mps,mps
+232,pet-pomeranian_41,shared,pomeranian,clear,list,list,Pomeranian | Shih-Tzu | Briard,1,,mps,mps
+233,pet-scottish_terrier_44,shared,scottish_terrier,clear,hidden,hidden,,,no_dog_detected,,
+234,pet-shiba_inu_209,unsupported,shiba_inu,clear,hidden,hidden,,,face_unverified,,
+235,coco-000000365207,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+236,pet-chihuahua_2,shared,chihuahua,clear,confirm,hidden,,,breed_uncertain,mps,mps
+237,coco-000000206838,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+238,coco-000000235399,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+239,pet-yorkshire_terrier_7,shared,yorkshire_terrier,clear,hidden,hidden,,,subject_low_resolution,,
+240,pet-miniature_pinscher_65,shared,miniature_pinscher,clear,list,list,Miniature pinscher | Toy terrier | Doberman,1,,mps,mps
+241,pet-english_setter_194,shared,english_setter,clear,list,hidden,,,breed_uncertain,mps,mps
+242,pet-Ragdoll_5,non-dog,Ragdoll,negative,hidden,hidden,,,no_dog_detected,,
+243,pet-chihuahua_20,shared,chihuahua,clear,confirm,hidden,,,face_unverified,,
+244,pet-samoyed_8,shared,samoyed,clear,confirm,list,Samoyed | Eskimo dog | Chow,1,,mps,mps
+245,pet-samoyed_76,shared,samoyed,clear,list,list,Samoyed | Malamute | Keeshond,1,,mps,mps
+246,pet-japanese_chin_65,shared,japanese_chin,clear,list,hidden,,,breed_uncertain,mps,mps
+247,pet-leonberger_71,shared,leonberger,clear,list,list,Leonberg | Tibetan mastiff | Soft-coated wheaten terrier,1,,mps,mps
+248,coco-000000532530,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+249,pet-samoyed_82,shared,samoyed,clear,list,list,Samoyed | Eskimo dog | Chow,1,,mps,mps
+250,coco-000000489014,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+251,coco-000000140286,non-dog,horse,negative,hidden,hidden,,,subject_low_resolution small_subject,,
+252,pet-english_cocker_spaniel_29,shared,english_cocker_spaniel,clear,confirm,list,Cocker spaniel | Clumber | Sussex spaniel,1,,mps,mps
+253,pet-leonberger_191,shared,leonberger,clear,confirm,hidden,,,breed_uncertain,mps,mps
+254,pet-keeshond_19,shared,keeshond,clear,hidden,hidden,,,face_exposure,,
+255,pet-american_pit_bull_terrier_1,unsupported,american_pit_bull_terrier,limited,list,hidden,,,breed_uncertain,mps,mps
+256,pet-beagle_31,shared,beagle,clear,list,hidden,,,breed_uncertain,mps,mps
+257,pet-shiba_inu_59,unsupported,shiba_inu,clear,hidden,hidden,,,no_dog_detected,mps,mps
+258,pet-american_pit_bull_terrier_64,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+259,pet-samoyed_65,shared,samoyed,clear,confirm,list,Samoyed | Eskimo dog | Malamute,1,,mps,mps
+260,pet-staffordshire_bull_terrier_95,shared,staffordshire_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+261,pet-english_cocker_spaniel_32,shared,english_cocker_spaniel,clear,confirm,hidden,,,breed_uncertain,mps,mps
+262,pet-japanese_chin_23,shared,japanese_chin,clear,hidden,hidden,,,no_dog_detected,,
+263,pet-wheaten_terrier_41,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+264,pet-english_setter_77,shared,english_setter,clear,confirm,list,English setter | Irish setter | Staffordshire bullterrier,1,,mps,mps
+265,pet-beagle_54,shared,beagle,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+266,pet-scottish_terrier_78,shared,scottish_terrier,clear,list,hidden,,,face_exposure,,
+267,pet-boxer_30,shared,boxer,clear,list,hidden,,,breed_uncertain,mps,mps
+268,pet-leonberger_82,shared,leonberger,clear,list,list,Leonberg | Chesapeake Bay retriever | Bouvier des Flandres,1,,mps,mps
+269,pet-pomeranian_83,shared,pomeranian,clear,hidden,list,Pomeranian | Shetland sheepdog | Samoyed,1,,mps,mps
+270,pet-staffordshire_bull_terrier_85,shared,staffordshire_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+271,pet-yorkshire_terrier_9,shared,yorkshire_terrier,clear,confirm,hidden,,,breed_uncertain,mps,mps
+272,pet-american_pit_bull_terrier_60,unsupported,american_pit_bull_terrier,clear,hidden,hidden,,,subject_low_resolution,,
+273,coco-000000237864,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+274,coco-000000000285,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+275,pet-miniature_pinscher_62,shared,miniature_pinscher,clear,list,list,Miniature pinscher | Toy terrier | Doberman,1,,mps,mps
+276,pet-yorkshire_terrier_195,shared,yorkshire_terrier,clear,confirm,list,Yorkshire terrier | Australian terrier | Chihuahua,1,,mps,mps
+277,pet-newfoundland_65,shared,newfoundland,clear,list,hidden,,,breed_uncertain,mps,mps
+278,pet-newfoundland_33,shared,newfoundland,clear,list,hidden,,,face_exposure,,
+279,pet-american_pit_bull_terrier_5,unsupported,american_pit_bull_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+280,pet-chihuahua_77,shared,chihuahua,clear,confirm,list,Chihuahua | Brabancon griffon | Ibizan hound,1,,mps,mps
+281,pet-great_pyrenees_50,shared,great_pyrenees,clear,list,list,Great Pyrenees | Samoyed | Kuvasz,1,,mps,mps
+282,pet-miniature_pinscher_39,shared,miniature_pinscher,clear,hidden,list,Miniature pinscher | Chihuahua | Toy terrier,1,,mps,mps
+283,pet-boxer_99,shared,boxer,clear,confirm,hidden,,,face_exposure,,
+284,pet-boxer_28,shared,boxer,clear,list,hidden,,,face_exposure,,
+285,pet-Abyssinian_99,non-dog,Abyssinian,negative,hidden,hidden,,,no_dog_detected,,
+286,coco-000000230166,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+287,coco-000000581100,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+288,coco-000000371699,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+289,pet-yorkshire_terrier_8,shared,yorkshire_terrier,clear,confirm,list,Yorkshire terrier | Silky terrier | Australian terrier,1,,mps,mps
+290,pet-Sphynx_33,non-dog,Sphynx,negative,hidden,hidden,,,no_dog_detected,,
+291,pet-saint_bernard_23,shared,saint_bernard,clear,list,list,Saint Bernard | Bull mastiff | American Staffordshire terrier,1,,mps,mps
+292,pet-beagle_46,shared,beagle,clear,hidden,hidden,,,no_dog_detected,,
+293,coco-000000572408,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+294,pet-american_pit_bull_terrier_59,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+295,pet-samoyed_85,shared,samoyed,clear,confirm,list,Samoyed | Malamute | Siberian husky,1,,mps,mps
+296,pet-beagle_20,shared,beagle,clear,confirm,list,Beagle | Walker hound | English foxhound,1,,mps,mps
+297,pet-japanese_chin_67,shared,japanese_chin,limited,hidden,hidden,,,small_subject,,
+298,pet-scottish_terrier_53,shared,scottish_terrier,clear,list,list,Scotch terrier | Irish terrier | Miniature schnauzer,1,,mps,mps
+299,pet-american_bulldog_46,unsupported,american_bulldog,clear,confirm,hidden,,,face_unverified,,
+300,pet-Bombay_71,non-dog,Bombay,negative,hidden,hidden,,,no_dog_detected,,
+301,pet-great_pyrenees_41,shared,great_pyrenees,clear,confirm,list,Great Pyrenees | Tibetan mastiff | Tibetan terrier,1,,mps,mps
+302,pet-wheaten_terrier_94,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+303,pet-samoyed_90,shared,samoyed,clear,confirm,list,Samoyed | Malamute | Eskimo dog,1,,mps,mps
+304,coco-000000007386,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+305,pet-keeshond_83,shared,keeshond,clear,hidden,hidden,,,no_dog_detected,,
+306,pet-great_pyrenees_27,shared,great_pyrenees,clear,hidden,list,Great Pyrenees | Golden retriever | Kuvasz,1,,mps,mps
+307,pet-shiba_inu_69,unsupported,shiba_inu,clear,hidden,hidden,,,no_dog_detected,mps,mps
+308,pet-english_setter_98,shared,english_setter,clear,list,list,English setter | Clumber | Irish setter,1,,mps,mps
+309,pet-basset_hound_86,shared,basset_hound,clear,hidden,hidden,,,small_subject,,
+310,pet-american_pit_bull_terrier_26,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+311,pet-staffordshire_bull_terrier_50,shared,staffordshire_bull_terrier,clear,confirm,list,Staffordshire bullterrier | American Staffordshire terrier | Australian terrier,1,,mps,mps
+312,pet-saint_bernard_41,shared,saint_bernard,clear,hidden,hidden,,,no_dog_detected,,
+313,coco-000000269196,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+314,pet-pomeranian_79,shared,pomeranian,clear,confirm,hidden,,,face_unverified,,
+315,pet-Russian_Blue_236,non-dog,Russian_Blue,negative,hidden,hidden,,,no_dog_detected,,
+316,pet-german_shorthaired_82,truncated,german_shorthaired,limited,hidden,hidden,,,subject_low_resolution,,
+317,coco-000000471789,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+318,pet-japanese_chin_70,shared,japanese_chin,clear,list,hidden,,,breed_uncertain,mps,mps
+319,pet-beagle_98,shared,beagle,clear,hidden,hidden,,,no_dog_detected,,
+320,coco-000000401991,group,group,group,hidden,hidden,,,no_dog_detected,,
+321,pet-english_setter_191,shared,english_setter,clear,list,list,English setter | Irish setter | Bull mastiff,1,,mps,mps
+322,pet-basset_hound_37,shared,basset_hound,clear,confirm,hidden,,,face_exposure,,
+323,pet-american_bulldog_73,unsupported,american_bulldog,clear,hidden,hidden,,,no_dog_detected,,
+324,pet-newfoundland_39,shared,newfoundland,clear,list,list,Newfoundland | Tibetan mastiff | Groenendael,1,,mps,mps
+325,pet-staffordshire_bull_terrier_52,shared,staffordshire_bull_terrier,limited,list,hidden,,,face_exposure,,
+326,pet-pug_27,shared,pug,clear,hidden,list,Pug | Boston bull | Bull mastiff,1,,mps,mps
+327,pet-basset_hound_73,shared,basset_hound,clear,list,hidden,,,breed_uncertain,mps,mps
+328,pet-great_pyrenees_98,shared,great_pyrenees,clear,confirm,list,Great Pyrenees | Chow | Samoyed,1,,mps,mps
+329,coco-000000312586,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+330,pet-havanese_34,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+331,coco-000000125405,group,group,group,hidden,hidden,,,multiple_dogs,,
+332,coco-000000298738,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+333,pet-german_shorthaired_4,truncated,german_shorthaired,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+334,pet-boxer_2,shared,boxer,clear,list,list,Boxer | Bull mastiff | Norfolk terrier,1,,mps,mps
+335,pet-saint_bernard_58,shared,saint_bernard,clear,list,list,Saint Bernard | Tibetan mastiff | Leonberg,1,,mps,mps
+336,coco-000000226408,non-dog,teddy bear,uncertain,hidden,hidden,,,no_dog_detected,,
+337,pet-samoyed_59,shared,samoyed,clear,hidden,list,Samoyed | Malamute | Eskimo dog,1,,mps,mps
+338,coco-000000104603,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+339,pet-american_bulldog_48,unsupported,american_bulldog,clear,list,hidden,,,face_unverified,,
+340,pet-english_setter_29,shared,english_setter,clear,list,list,English setter | Clumber | Brittany spaniel,1,,mps,mps
+341,pet-pomeranian_98,shared,pomeranian,clear,hidden,hidden,,,no_dog_detected,,
+342,pet-english_cocker_spaniel_83,shared,english_cocker_spaniel,clear,confirm,hidden,,,breed_uncertain,mps,mps
+343,pet-scottish_terrier_58,shared,scottish_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+344,pet-British_Shorthair_9,non-dog,British_Shorthair,negative,hidden,hidden,,,no_dog_detected,,
+345,pet-pug_45,shared,pug,clear,list,list,Pug | Boston bull | Italian greyhound,1,,mps,mps
+346,coco-000000395388,non-dog,sheep,uncertain,hidden,hidden,,,no_dog_detected,,
+347,coco-000000289343,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+348,pet-great_pyrenees_80,shared,great_pyrenees,clear,hidden,hidden,,,breed_uncertain,mps,mps
+349,pet-Bombay_50,non-dog,Bombay,negative,hidden,hidden,,,no_dog_detected,,
+350,coco-000000088951,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+351,coco-000000395801,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+352,pet-boxer_198,shared,boxer,clear,list,list,Boxer | Bull mastiff | French bulldog,1,,mps,mps
+353,pet-english_cocker_spaniel_48,shared,english_cocker_spaniel,clear,confirm,list,Cocker spaniel | Tibetan terrier | Clumber,1,,mps,mps
+354,pet-boxer_67,shared,boxer,clear,list,hidden,,,face_unverified,,
+355,pet-Siamese_210,non-dog,Siamese,negative,hidden,hidden,,,no_dog_detected,,
+356,pet-pug_196,shared,pug,clear,hidden,hidden,,,face_exposure,,
+357,pet-german_shorthaired_52,truncated,german_shorthaired,clear,hidden,hidden,,,small_subject,,
+358,coco-000000360325,non-dog,sheep,negative,hidden,hidden,,,no_dog_detected,,
+359,pet-keeshond_199,shared,keeshond,clear,confirm,list,Keeshond | German shepherd | Norwegian elkhound,1,,mps,mps
+360,pet-saint_bernard_2,shared,saint_bernard,clear,list,list,Saint Bernard | Soft-coated wheaten terrier | English springer,1,,mps,mps
+361,pet-Siamese_64,non-dog,Siamese,negative,hidden,hidden,,,no_dog_detected,,
+362,pet-leonberger_59,shared,leonberger,clear,hidden,list,Leonberg | German shepherd | Flat-coated retriever,1,,mps,mps
+363,pet-saint_bernard_78,shared,saint_bernard,group,hidden,hidden,,,multiple_dogs,,
+364,coco-000000160556,non-dog,teddy bear,uncertain,hidden,hidden,,,no_dog_detected,,
+365,coco-000000563758,non-dog,teddy bear,negative,hidden,hidden,,,face_unverified,,
+366,pet-Maine_Coon_247,non-dog,Maine_Coon,negative,hidden,hidden,,,no_dog_detected,,
+367,pet-pomeranian_94,shared,pomeranian,clear,hidden,hidden,,,no_dog_detected,,
+368,pet-beagle_4,shared,beagle,clear,hidden,hidden,,,subject_low_resolution small_subject,,
+369,pet-pomeranian_72,shared,pomeranian,clear,hidden,hidden,,,no_dog_detected,,
+370,pet-german_shorthaired_45,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+371,coco-000000171611,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+372,pet-german_shorthaired_193,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+373,pet-american_pit_bull_terrier_24,unsupported,american_pit_bull_terrier,limited,hidden,hidden,,,breed_uncertain,mps,mps
+374,pet-japanese_chin_56,shared,japanese_chin,clear,confirm,hidden,,,face_unverified,,
+375,coco-000000439773,non-dog,teddy bear,negative,hidden,hidden,,,no_dog_detected,,
+376,pet-chihuahua_5,shared,chihuahua,clear,list,list,Chihuahua | Cardigan | Brabancon griffon,1,,mps,mps
+377,pet-american_bulldog_86,unsupported,american_bulldog,clear,list,hidden,,,breed_uncertain,mps,mps
+378,coco-000000464522,group,group,clear,list,hidden,,,breed_uncertain,mps,mps
+379,pet-beagle_78,shared,beagle,clear,hidden,list,Beagle | Walker hound | Bluetick,1,,mps,mps
+380,coco-000000375015,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,mps,mps
+381,pet-boxer_85,shared,boxer,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+382,pet-great_pyrenees_72,shared,great_pyrenees,clear,hidden,list,Great Pyrenees | Golden retriever | Kuvasz,1,,mps,mps
+383,pet-japanese_chin_60,shared,japanese_chin,clear,confirm,list,Japanese spaniel | Pekinese | Blenheim spaniel,1,,mps,mps
+384,coco-000000159458,distant,distant,uncertain,hidden,hidden,,,subject_low_resolution small_subject,,
+385,pet-saint_bernard_194,shared,saint_bernard,clear,list,list,Saint Bernard | English springer | Tibetan mastiff,1,,mps,mps
+386,pet-Birman_32,non-dog,Birman,negative,hidden,hidden,,,no_dog_detected,,
+387,pet-japanese_chin_98,shared,japanese_chin,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+388,pet-newfoundland_79,shared,newfoundland,clear,list,list,Newfoundland | Groenendael | Flat-coated retriever,1,,mps,mps
+389,coco-000000124636,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+390,coco-000000432553,group,group,limited,hidden,hidden,,,multiple_dogs,,
+391,pet-shiba_inu_3,unsupported,shiba_inu,clear,hidden,hidden,,,no_dog_detected,mps,mps
+392,pet-saint_bernard_63,shared,saint_bernard,clear,list,list,Saint Bernard | Eskimo dog | Border collie,1,,mps,mps
+393,coco-000000329219,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+394,coco-000000133778,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+395,pet-pug_33,shared,pug,clear,list,list,Pug | Bull mastiff | Brabancon griffon,1,,mps,mps
+396,pet-english_cocker_spaniel_77,shared,english_cocker_spaniel,clear,confirm,list,Cocker spaniel | Sussex spaniel | Irish water spaniel,1,,mps,mps
+397,pet-leonberger_45,shared,leonberger,clear,hidden,hidden,,,no_dog_detected,,
+398,pet-staffordshire_bull_terrier_92,shared,staffordshire_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+399,pet-newfoundland_1,shared,newfoundland,limited,confirm,hidden,,,face_exposure,,
+400,pet-japanese_chin_94,shared,japanese_chin,clear,hidden,hidden,,,small_subject,,
+401,pet-american_bulldog_63,unsupported,american_bulldog,clear,confirm,hidden,,,face_unverified,,
+402,coco-000000338624,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+403,coco-000000355240,group,group,limited,hidden,hidden,,,no_dog_detected,,
+404,pet-beagle_71,shared,beagle,clear,hidden,list,Beagle | Walker hound | Chihuahua,1,,mps,mps
+405,pet-english_cocker_spaniel_70,shared,english_cocker_spaniel,clear,confirm,list,Cocker spaniel | Clumber | Sussex spaniel,1,,mps,mps
+406,pet-Persian_62,non-dog,Persian,negative,hidden,hidden,,,no_dog_detected,,
+407,pet-pug_5,shared,pug,clear,hidden,hidden,,,face_exposure,,
+408,pet-beagle_201,shared,beagle,clear,hidden,hidden,,,breed_uncertain,mps,mps
+409,pet-boxer_58,shared,boxer,clear,confirm,list,Boxer | Labrador retriever | Greater Swiss Mountain dog,1,,mps,mps
+410,pet-american_bulldog_85,unsupported,american_bulldog,clear,confirm,hidden,,,face_unverified,,
+411,pet-staffordshire_bull_terrier_84,shared,staffordshire_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+412,coco-000000295478,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+413,pet-english_cocker_spaniel_90,shared,english_cocker_spaniel,clear,hidden,list,Cocker spaniel | English springer | Clumber,1,,mps,mps
+414,pet-samoyed_47,shared,samoyed,clear,confirm,list,Samoyed | Keeshond | Eskimo dog,1,,mps,mps
+415,pet-havanese_70,unsupported,havanese,clear,list,hidden,,,breed_uncertain,mps,mps
+416,coco-000000225184,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+417,pet-Bengal_77,non-dog,Bengal,negative,hidden,hidden,,,no_dog_detected,,
+418,pet-basset_hound_58,shared,basset_hound,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+419,pet-leonberger_51,shared,leonberger,clear,list,list,Leonberg | Newfoundland | Tibetan mastiff,1,,mps,mps
+420,pet-wheaten_terrier_62,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+421,pet-miniature_pinscher_26,shared,miniature_pinscher,clear,hidden,hidden,,,no_dog_detected,,
+422,pet-samoyed_42,shared,samoyed,clear,list,list,Samoyed | Eskimo dog | Malamute,1,,mps,mps
+423,coco-000000402992,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+424,pet-Maine_Coon_2,non-dog,Maine_Coon,negative,hidden,hidden,,,no_dog_detected,,
+425,pet-american_pit_bull_terrier_73,unsupported,american_pit_bull_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+426,pet-miniature_pinscher_200,shared,miniature_pinscher,clear,hidden,hidden,,,subject_low_resolution,,
+427,pet-english_cocker_spaniel_64,shared,english_cocker_spaniel,clear,confirm,list,Cocker spaniel | Irish setter | Welsh springer spaniel,1,,mps,mps
+428,pet-german_shorthaired_46,truncated,german_shorthaired,clear,hidden,hidden,,,breed_uncertain,mps,mps
+429,pet-Maine_Coon_52,non-dog,Maine_Coon,negative,hidden,hidden,,,no_dog_detected,,
+430,pet-newfoundland_57,shared,newfoundland,limited,list,hidden,,,small_subject,,
+431,pet-basset_hound_9,shared,basset_hound,clear,list,list,Basset | Walker hound | English foxhound,1,,mps,mps
+432,coco-000000546823,non-dog,horse,uncertain,hidden,hidden,,,no_dog_detected,,
+433,pet-newfoundland_197,shared,newfoundland,clear,list,hidden,,,breed_uncertain,mps,mps
+434,pet-keeshond_4,shared,keeshond,clear,confirm,list,Keeshond | German shepherd | Norwegian elkhound,1,,mps,mps
+435,pet-wheaten_terrier_97,truncated,wheaten_terrier,clear,hidden,hidden,,,face_unverified,,
+436,coco-000000463522,distant,distant,negative,hidden,hidden,,,no_dog_detected,,
+437,pet-english_setter_36,shared,english_setter,clear,list,hidden,,,breed_uncertain,mps,mps
+438,pet-Bengal_92,non-dog,Bengal,negative,hidden,hidden,,,no_dog_detected,,
+439,pet-wheaten_terrier_93,truncated,wheaten_terrier,clear,hidden,hidden,,,breed_uncertain,mps,mps
+440,pet-saint_bernard_50,shared,saint_bernard,clear,list,hidden,,,face_unverified,,
+441,pet-miniature_pinscher_90,shared,miniature_pinscher,clear,list,hidden,,,face_unverified,,
+442,pet-english_setter_72,shared,english_setter,clear,list,list,English setter | Irish setter | Gordon setter,1,,mps,mps
+443,pet-scottish_terrier_57,shared,scottish_terrier,limited,list,hidden,,,face_exposure,,
+444,coco-000000445658,non-dog,teddy bear,uncertain,hidden,hidden,,,no_dog_detected,,
+445,coco-000000288685,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+446,pet-staffordshire_bull_terrier_48,shared,staffordshire_bull_terrier,clear,hidden,hidden,,,subject_low_resolution small_subject,,
+447,pet-newfoundland_91,shared,newfoundland,clear,hidden,hidden,,,face_exposure,,
+448,pet-chihuahua_25,shared,chihuahua,clear,hidden,hidden,,,no_dog_detected,,
+449,pet-english_cocker_spaniel_99,shared,english_cocker_spaniel,clear,hidden,hidden,,,small_subject,,
+450,pet-wheaten_terrier_92,truncated,wheaten_terrier,limited,hidden,hidden,,,subject_low_resolution,,
+451,pet-beagle_96,shared,beagle,clear,confirm,list,Beagle | Bluetick | Walker hound,1,,mps,mps
+452,coco-000000385997,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+453,coco-000000273232,distant,distant,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+454,pet-yorkshire_terrier_6,shared,yorkshire_terrier,limited,hidden,hidden,,,subject_low_resolution,,
+455,pet-keeshond_31,shared,keeshond,clear,list,hidden,,,small_subject,,
+456,pet-boxer_3,shared,boxer,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+457,pet-german_shorthaired_41,truncated,german_shorthaired,limited,list,hidden,,,face_unverified,,
+458,pet-British_Shorthair_25,non-dog,British_Shorthair,negative,hidden,hidden,,,no_dog_detected,,
+459,pet-saint_bernard_192,shared,saint_bernard,clear,list,list,Saint Bernard | Clumber | English setter,1,,mps,mps
+460,pet-chihuahua_75,shared,chihuahua,clear,list,hidden,,,face_unverified,,
+461,coco-000000020247,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+462,coco-000000071226,group,group,limited,hidden,hidden,,,multiple_dogs,,
+463,coco-000000545958,non-dog,cow,negative,hidden,hidden,,,subject_low_resolution small_subject,,
+464,pet-miniature_pinscher_94,shared,miniature_pinscher,clear,hidden,hidden,,,breed_uncertain,mps,mps
+465,pet-basset_hound_34,shared,basset_hound,clear,list,list,Basset | Bloodhound | Redbone,1,,mps,mps
+466,pet-boxer_91,shared,boxer,clear,hidden,hidden,,,no_dog_detected,,
+467,pet-english_cocker_spaniel_57,shared,english_cocker_spaniel,clear,confirm,hidden,,,face_exposure,,
+468,pet-pug_194,shared,pug,clear,confirm,hidden,,,face_exposure,,
+469,pet-boxer_36,shared,boxer,clear,confirm,list,Boxer | Rhodesian ridgeback | Bull mastiff,1,,mps,mps
+470,pet-chihuahua_49,shared,chihuahua,clear,list,list,Chihuahua | Pekinese | French bulldog,1,,mps,mps
+471,coco-000000543581,distant,distant,uncertain,hidden,hidden,,,no_dog_detected,,
+472,pet-Bengal_23,non-dog,Bengal,negative,hidden,hidden,,,no_dog_detected,,
+473,pet-yorkshire_terrier_51,shared,yorkshire_terrier,clear,hidden,hidden,,,no_dog_detected,,
+474,pet-pomeranian_60,shared,pomeranian,clear,hidden,hidden,,,small_subject,,
+475,pet-great_pyrenees_37,shared,great_pyrenees,clear,hidden,hidden,,,breed_uncertain,mps,mps
+476,pet-leonberger_69,shared,leonberger,clear,hidden,hidden,,,no_dog_detected,,
+477,pet-havanese_64,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+478,coco-000000367680,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+479,pet-great_pyrenees_74,shared,great_pyrenees,clear,list,list,Great Pyrenees | Borzoi | Golden retriever,1,,mps,mps
+480,pet-pug_75,shared,pug,clear,list,list,Pug | Bull mastiff | Boston bull,1,,mps,mps
+481,coco-000000193674,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+482,pet-staffordshire_bull_terrier_61,shared,staffordshire_bull_terrier,clear,hidden,hidden,,,small_subject,,
+483,pet-pug_193,shared,pug,clear,list,hidden,,,face_exposure,,
+484,pet-american_bulldog_96,unsupported,american_bulldog,clear,list,hidden,,,face_unverified,,
+485,pet-scottish_terrier_9,shared,scottish_terrier,limited,list,hidden,,,face_exposure,,
+486,pet-wheaten_terrier_54,truncated,wheaten_terrier,clear,hidden,hidden,,,face_exposure,,
+487,pet-saint_bernard_83,shared,saint_bernard,clear,hidden,hidden,,,no_dog_detected,,
+488,coco-000000286458,non-dog,teddy bear,uncertain,hidden,hidden,,,no_dog_detected,,
+489,coco-000000191288,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+490,pet-Sphynx_5,non-dog,Sphynx,negative,confirm,hidden,,,face_unverified,,
+491,pet-english_cocker_spaniel_47,shared,english_cocker_spaniel,clear,confirm,hidden,,,breed_uncertain,mps,mps
+492,pet-boxer_87,shared,boxer,group,list,hidden,,,breed_uncertain,mps,mps
+493,pet-newfoundland_30,shared,newfoundland,limited,hidden,hidden,,,subject_low_resolution,,
+494,pet-beagle_37,shared,beagle,clear,confirm,hidden,,,face_unverified,,
+495,pet-havanese_49,unsupported,havanese,clear,list,hidden,,,breed_uncertain,mps,mps
+496,pet-samoyed_98,shared,samoyed,clear,hidden,list,Samoyed | Eskimo dog | Siberian husky,1,,mps,mps
+497,pet-yorkshire_terrier_42,shared,yorkshire_terrier,clear,hidden,hidden,,,no_dog_detected,,
+498,pet-samoyed_80,shared,samoyed,clear,confirm,list,Samoyed | Keeshond | Eskimo dog,1,,mps,mps
+499,pet-Ragdoll_75,non-dog,Ragdoll,negative,hidden,hidden,,,no_dog_detected,,
+500,pet-pomeranian_53,shared,pomeranian,clear,confirm,list,Pomeranian | Keeshond | Eskimo dog,1,,mps,mps
+501,pet-newfoundland_192,shared,newfoundland,limited,list,hidden,,,face_exposure,,
+502,pet-havanese_191,unsupported,havanese,limited,hidden,hidden,,,face_exposure,,
+503,pet-pug_23,shared,pug,clear,list,list,Pug | Brabancon griffon | Basset,1,,mps,mps
+504,pet-scottish_terrier_72,shared,scottish_terrier,clear,list,list,Scotch terrier | Sealyham terrier | Irish terrier,1,,mps,mps
+505,pet-Siamese_42,non-dog,Siamese,negative,hidden,hidden,,,no_dog_detected,,
+506,pet-shiba_inu_24,unsupported,shiba_inu,clear,list,hidden,,,breed_uncertain,mps,mps
+507,pet-samoyed_58,shared,samoyed,clear,list,list,Samoyed | Chow | Eskimo dog,1,,mps,mps
+508,pet-pug_80,shared,pug,clear,list,list,Pug | Bull mastiff | Silky terrier,1,,mps,mps
+509,pet-scottish_terrier_46,shared,scottish_terrier,clear,hidden,hidden,,,no_dog_detected,,
+510,pet-miniature_pinscher_49,shared,miniature_pinscher,clear,confirm,hidden,,,face_unverified,,
+511,pet-miniature_pinscher_1,shared,miniature_pinscher,clear,list,list,Miniature pinscher | Chihuahua | Ibizan hound,1,,mps,mps
+512,pet-pomeranian_43,shared,pomeranian,clear,confirm,list,Pomeranian | Papillon | Samoyed,1,,mps,mps
+513,pet-Egyptian_Mau_219,non-dog,Egyptian_Mau,negative,hidden,hidden,,,no_dog_detected,,
+514,pet-english_cocker_spaniel_3,shared,english_cocker_spaniel,clear,list,list,Cocker spaniel | Sussex spaniel | Clumber,1,,mps,mps
+515,coco-000000065485,distant,distant,limited,hidden,hidden,,,no_dog_detected,,
+516,pet-British_Shorthair_42,non-dog,British_Shorthair,negative,hidden,hidden,,,no_dog_detected,,
+517,pet-japanese_chin_57,shared,japanese_chin,clear,hidden,hidden,,,no_dog_detected,,
+518,pet-pug_87,shared,pug,clear,hidden,hidden,,,face_exposure,,
+519,pet-keeshond_198,shared,keeshond,limited,hidden,hidden,,,subject_low_resolution small_subject,,
+520,pet-great_pyrenees_62,shared,great_pyrenees,clear,list,list,Great Pyrenees | Kuvasz | Newfoundland,1,,mps,mps
+521,pet-samoyed_54,shared,samoyed,clear,list,list,Samoyed | Eskimo dog | Keeshond,1,,mps,mps
+522,pet-yorkshire_terrier_96,shared,yorkshire_terrier,clear,list,hidden,,,breed_uncertain,mps,mps
+523,pet-basset_hound_99,shared,basset_hound,clear,list,list,Basset | Walker hound | Norfolk terrier,1,,mps,mps
+524,pet-shiba_inu_1,unsupported,shiba_inu,limited,hidden,hidden,,,small_subject,,
+525,pet-american_bulldog_57,unsupported,american_bulldog,clear,confirm,hidden,,,face_unverified,,
+526,pet-basset_hound_42,shared,basset_hound,clear,confirm,list,Basset | Bloodhound | Walker hound,1,,mps,mps
+527,coco-000000526706,non-dog,cow,negative,hidden,hidden,,,no_dog_detected,,
+528,pet-english_setter_53,shared,english_setter,limited,hidden,hidden,,,small_subject,,
+529,coco-000000471450,non-dog,bear,negative,hidden,hidden,,,subject_low_resolution small_subject,,
+530,pet-basset_hound_60,shared,basset_hound,clear,hidden,hidden,,,face_unverified,,
+531,pet-english_cocker_spaniel_78,shared,english_cocker_spaniel,clear,hidden,hidden,,,subject_low_resolution small_subject,,
+532,pet-pug_195,shared,pug,clear,hidden,hidden,,,subject_low_resolution,,
+533,pet-newfoundland_44,shared,newfoundland,clear,list,hidden,,,face_exposure,,
+534,pet-havanese_84,unsupported,havanese,clear,confirm,hidden,,,breed_uncertain,mps,mps
+535,pet-pomeranian_193,shared,pomeranian,clear,hidden,list,Pomeranian | Pekinese | Briard,1,,mps,mps
+536,coco-000000434996,non-dog,teddy bear,negative,hidden,hidden,,,no_dog_detected,,
+537,pet-yorkshire_terrier_95,shared,yorkshire_terrier,clear,list,list,Yorkshire terrier | Australian terrier | Silky terrier,1,,mps,mps
+538,coco-000000512836,group,group,group,hidden,hidden,,,no_dog_detected,,
+539,pet-havanese_41,unsupported,havanese,clear,hidden,hidden,,,no_dog_detected,,
+540,coco-000000307658,non-dog,bear,negative,hidden,hidden,,,no_dog_detected,,
+541,coco-000000308545,non-dog,horse,negative,hidden,hidden,,,no_dog_detected,,
+542,pet-newfoundland_2,shared,newfoundland,clear,confirm,hidden,,,breed_uncertain,mps,mps
+543,pet-japanese_chin_83,shared,japanese_chin,clear,confirm,hidden,,,breed_uncertain,mps,mps
+544,pet-saint_bernard_191,shared,saint_bernard,clear,list,list,Saint Bernard | Tibetan mastiff | Beagle,1,,mps,mps

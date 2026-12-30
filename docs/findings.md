@@ -1,10 +1,18 @@
 # Findings and prototype closeout
 
-**Model work is closed for this prototype as of 2026-09-12.** BreedFrame demonstrates a local, bounded investigation with visible evidence and persisted cases. Useful breed reporting did not meet the owner's criteria in the final comparison. No further experiment is scheduled.
+**The original model investigation closed on September 12, 2026.** It established that a bounded local agent could collect evidence and save cases. It missed the target for useful breed reports.
 
-The experimentation produced a working prototype and documented the measured limits of its design. The current default is Qwen3 4B, the original ViT and the 0.5 score / 0.15 margin reporting gate. ResNet and two-photo agreement remain experimental policies. [Original purpose and contract](spec.md) · [Architecture and closure decision](adr/001-local-inference.md).
+## What changed after the original investigation
 
-The current [Scout interface](usage.md) presents the latest visual match and model score with tentative wording, alongside visible tool activity and saved-case controls. This presentation update leaves the model, gate, and recorded experiment outcomes unchanged. A visible tentative match can accompany a stored `inconclusive` outcome; it doesn't establish useful breed-report coverage.
+Scout now checks whether a single dog is visible and whether the classifiers agree enough to show three possible matches. The [paired comparison](remote-comparison.md) found 1,333 fewer unwanted lists and 463 fewer correct answers on clear, supported photos. On the 606 clear photos where both versions offered suggestions, only two more lists contained the reference breed. Withholding names accounts for most of the change.
+
+[ADR 002](adr/002-guarded-breed-suggestions.md) explains the decision. [Issue 58](https://github.com/lilabrooks/breedframe/issues/58) tracks the outstanding work on clear-photo coverage and false suggestions.
+
+## Original decision and follow-up evidence
+
+The experimentation produced a working prototype and documented the measured limits of its design. The experiments closed with Qwen3 4B, the original ViT and the 0.5 score / 0.15 margin reporting gate. The ResNet single-report and two-photo agreement policies remained experimental. [Original purpose and contract](spec.md) · [Architecture and closure decision](adr/001-local-inference.md).
+
+After closeout, Scout added Apple Vision subject checks and required attempts on usable follow-ups. The owner approved ResNet-50 for tentative suggestions, stronger safeguards on unclear and unsupported views, a detection retry and an extra check for partially visible dogs. See the [51-photo check](resnet-suggestions.md), [larger comparison](public-followup.md), [first suitability checks](photo-suitability.md), [detector retry](recovered-matches.md), [lookalike and dark-face verification](photo-screen.md) and [second dog results](second-dogs.md). The findings below describe the original configurations.
 
 ## The reporting tradeoff
 
@@ -51,4 +59,4 @@ The [independent review](review-product-value-and-stopping.md) supports stopping
 
 Completion means the README leads to these findings, the demo narrative distinguishes current and historical behavior, prior next-step proposals are marked closed, and the repository is recorded in Git. Historical protocols, results and reviews remain intact. No further model result is required to finish.
 
-Model work reopens only through an explicit owner decision to pursue a practical tool with a defined input population, use case and effort budget. A new model release or hypothesis may inform that decision; it does not automatically restart the project. Further questions remain documented without becoming an active backlog.
+The closeout reserved new model work for an explicit owner decision with a defined scope. The owner later authorized the single-dog exploration described above. Other proposals in the original reviews remain historical.

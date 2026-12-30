@@ -14,6 +14,7 @@ command -v uv >/dev/null || { echo 'Install uv first: https://docs.astral.sh/uv/
 mkdir -p .runtime models data
 export UV_CACHE_DIR="$PWD/.runtime/uv-cache"
 uv sync --locked --python "$(cat .python-version)"
+sh scripts/build_detector.sh
 sh scripts/install_ollama.sh
 HF_HOME="$PWD/.runtime/huggingface" .venv/bin/python scripts/download_classifier.py
 .venv/bin/python scripts/check_processor.py
@@ -24,7 +25,7 @@ trap cleanup EXIT INT TERM
 if ! curl -fsS http://127.0.0.1:11434/api/version >/dev/null 2>&1; then
   sh scripts/serve_ollama.sh > .runtime/setup-ollama.log 2>&1 &
   runtime_pid=$!
-  for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS http://127.0.0.1:11434/api/version >/dev/null 2>&1; then break; fi
     sleep 1
   done

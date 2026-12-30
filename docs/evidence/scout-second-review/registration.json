@@ -1,0 +1,25 @@
+{
+  "registered_utc": "2026-12-30T18:58:09.279982+00:00",
+  "sha256": {
+    "review-plan.md": "9ec90921e4b49a4954da52b8b8ebfeaab86a9d80fb5223912befa8c0209591c3",
+    "blind-ratings.csv": "966c4758c5286639765cca9bcd51cec408e88e154f274e53bab610c8a1c91916",
+    "review.json": "141b6e1f9b6a85ecbfd629aeecbb126465be39c87c9487ff122999c679f5aeae",
+    "selected.json": "dd6adf0e7e17b7b33c575eae1edc9517d36318ce86cad24fe3a4abc00f9d8fb3"
+  },
+  "shared_counts": {
+    "Oxford-IIIT-test": {
+      "shared": 456,
+      "primary": 408,
+      "second": 418,
+      "both": 397,
+      "dark_second": 130
+    },
+    "ImageNetV2-matched": {
+      "shared": 546,
+      "primary": 265,
+      "second": 274,
+      "both": 243,
+      "dark_second": 75
+    }
+  }
+}

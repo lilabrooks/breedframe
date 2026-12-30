@@ -1,0 +1,45 @@
+$ make check
+uv sync --locked --python "3.11"
+Resolved 78 packages in 23ms
+Checked 55 packages in 19ms
+uv run --no-sync --python "3.11" ruff check breedframe scripts tests
+All checks passed!
+uv run --no-sync --python "3.11" ruff format --check breedframe scripts tests
+58 files already formatted
+uv run --no-sync --python "3.11" pytest -q
+........................................................................ [ 27%]
+........................................................................ [ 54%]
+........................................................................ [ 81%]
+................................................                         [100%]
+264 passed in 20.69s
+node --check breedframe/static/app.js
+node --check breedframe/static/agent-flow.js
+node --test tests/test_agent_flow.cjs
+✔ a rejected photo shows the specific retake instruction while paused (1.622917ms)
+✔ crop hints pad a single box, stay in the image, and never choose a dog in a group (0.590209ms)
+✔ finished status uses the guarded summary, even with saved high-scoring guesses (0.061416ms)
+✔ idle and queued cases do not invent an active decision (0.040458ms)
+✔ running cases distinguish choosing from an executing tool (0.068709ms)
+✔ terminal and paused states override stale running events (0.057042ms)
+✔ cancellation waits for the bounded call without claiming it has stopped (0.07325ms)
+✔ inconclusive completion and user-saved reports retain their meaning (0.368ms)
+✔ early stops retain their recorded reason (0.065ms)
+✔ a new follow-up uses current status rather than a previous report (0.079167ms)
+✔ action attribution uses recorded provenance and never invents a model choice (0.051209ms)
+✔ each running tool names the actual work without inventing a completion percentage (0.066875ms)
+✔ returned evidence is marked received while the controller chooses again (0.02675ms)
+✔ failed results are never marked as received evidence (0.018542ms)
+✔ a follow-up does not show stale activity from the previous photo (0.025209ms)
+✔ request and connection indicators stop when the corresponding condition clears (0.029792ms)
+✔ direct classification has a busy state separate from the agent loop (0.03375ms)
+✔ cancellation remains visibly pending only while work is active (0.029917ms)
+✔ readiness fails closed until both components are explicitly available (0.071125ms)
+✔ connection failure and recovery have no fake investigation activity (0.05ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.125625

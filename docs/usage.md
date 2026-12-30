@@ -1,12 +1,14 @@
 # Using Scout
 
-Scout is BreedFrame's local investigation agent. Its language model chooses actions from recorded measurements and rankings. A separate vision model reads the photo. Open the local app after following the [setup instructions](setup.md).
+BreedFrame lets you explore computer vision with local models on your Mac. Use Scout to follow a photo from dog detection to a breed comparison. Two classifiers rank breeds, two additional models check for lookalikes, obstructions and other dogs, and a text model chooses the next action. Open the local app after following the [setup instructions](setup.md).
 
-If Scout’s local models aren’t ready, a visible setup panel identifies the missing component and explains how to start it. New investigations and inference actions stay disabled until both models are available. Choose **Check again** after setup; the page also rechecks automatically. You can still reopen saved cases while the app server is reachable.
+If Scout’s local models aren’t ready, a visible setup panel identifies the missing component and explains how to start it. New investigations and inference actions stay disabled until all required models are available. Choose **Check again** after setup; the page also rechecks automatically. You can still reopen saved cases while the app server is reachable.
 
 ## Start with a photo
 
 The workspace starts empty. Choose or drop a JPEG, PNG, or WebP image, then use the upload button to begin. Each file can be up to 12 MiB. **Try a demo photo** provides full-resolution and low-resolution versions of the public Beagle photo; either button starts real local work.
+
+Choose a photo with **only one dog in frame**. Scout uses a [second detector](second-dogs.md) to look for partially visible dogs. A small fragment can still escape detection. If you see another dog at the edge, use a different photo or select a region that leaves the other dog out entirely.
 
 Add up to **3 photos of the same dog**, one at a time. Another angle can provide additional evidence. Mixing photos of different dogs or breeds in one case won't give a reliable comparison, so use **Start a separate case** for each dog. The photo badge counts photos already added; you don't need all 3 to begin.
 
@@ -15,7 +17,7 @@ Add up to **3 photos of the same dog**, one at a time. Another angle can provide
 **Scout’s activity** shows the repeating loop:
 
 1. **Choose an action:** Scout reads the recorded evidence and selects a permitted tool.
-2. **Run the tool:** image checks measure size, brightness, and detail; the Vision Transformer ranks matches across 120 breed classes; assessment code assembles the recorded results.
+2. **Run the tool.** Pixel checks measure size, brightness and detail. When available, Apple Vision looks for dogs locally. ViT compares 120 classes. ResNet-50 ranks possible matches on the same photo or selected region if the subject passes the pixel checks. A local image model checks for unsupported lookalikes and possible obstructions. Dark fur can pass if there is sufficient detail around the eyes and nose. [How the screen works](photo-screen.md).
 3. **Return evidence:** the tool's result becomes available for Scout's next choice. Scout can continue, request another photo, or finish.
 
 The live banner names the current work and stays visible as you scroll. **View activity** returns to the step cards. Action counts reflect attempts within the per-photo budget, rather than a percentage-complete estimate. Motion respects the system's reduced-motion preference.
@@ -24,17 +26,23 @@ The action timeline records which action ran, who chose it, its result, and timi
 
 ## Read the assessment
 
-When the current photo has been classified, **Assessment** starts with its top visual match and model score. The pictured demo returned Beagle at 17.5%. That number describes the model's output across its known classes; it isn't a calibrated probability that the dog is a Beagle, or an ancestry percentage.
+**Possible visual matches** shows three breeds in ResNet-50 order when Scout can see one dog clearly and both models support the list. Each name gets equal emphasis. The actual breed can still be missing. A saved outcome may remain `inconclusive` when there is too little evidence to name a single breed.
 
-![Completed Scout demo assessment showing Beagle at a 17.5% model score, tentative-match guidance, source event, and alternative rankings](screenshots/scout-assessment.png)
+**Photo not suitable** means Scout couldn’t verify one clear dog or enough visible detail. Follow the retake tip. Move closer, keep the eyes and muzzle clear and use even light on the face. You can select one dog from a group. The selection must pass its own checks.
 
-This is a current UI capture from a real local demo on 2026-09-12. [Capture details and photo attribution](screenshots/README.md).
+**No reliable breed match** can appear even for a clear dog. The models may disagree, have weak evidence or lack the breed. Try a different angle. Scout can still mistake an unfamiliar dog for a similar breed.
 
-Low or closely ranked scores receive tentative wording. Alternative breeds are competing matches, not components of a breed mixture. The source line identifies the photo, whole image or selected region, and event used for the summary.
+Older saved cases may ask **Is one real dog clearly visible?** Confirmation applies only to that recorded view. New assessments do not offer a confirmation shortcut around failed checks.
 
-Expand **Notes and assessment details** for uncertainty and the underlying reporting outcome, and **Ranking history across photos** for earlier results. The reporting gate is unchanged: a visible tentative match can accompany an internally `inconclusive` outcome. The [findings](findings.md) retain the measured limitations.
+A **visual match** needs a finished assessment, one clear detected subject, a leading ViT score of at least 0.5, a lead of at least 0.15 over the next class, a complete label and no disagreement between usable views. These thresholds are uncalibrated. The detector can mistake a statue for a dog or miss a real one.
 
-Adding a follow-up photo starts a new assessment with the earlier evidence retained. Until that photo is classified, the UI says it has no classification result. If recorded views disagree, the summary identifies the latest result and explains the disagreement. Scout may inspect a follow-up and finish without classifying it; another photo doesn't guarantee another ranking.
+Open **See breed rankings and model scores** for the recorded list. ResNet-50 keeps the original scores across all classes. The scores do not estimate breed probability or ancestry. [Current screenshots](screenshots/README.md) show both a tentative list and a rejected group photo.
+
+Use **Compare photos and raw guesses** to review earlier views or a region alongside the original. Only usable views contribute to comparison. If they disagree, Scout withholds a breed. A crop and its parent still count as one photo.
+
+**Notes and assessment details** shows the recorded outcome. Older saved rankings without a subject check remain available for inspection. Reopening a case does not rerun any model or rewrite its history. See [findings](findings.md) for the limits of the evidence.
+
+Scout checks every follow-up and selected region before ranking it. If it misses the dog or cannot locate facial features, Scout can try once more with extra space around the photo. The breed models still see your original photo or selection. A recovered view can show three possibilities but cannot produce a single-breed headline. If the detector is unavailable, Scout explains the setup problem and keeps names hidden.
 
 ## Start over or manage saved cases
 
@@ -51,9 +59,9 @@ Reset and deletion controls wait for active work to stop. **Clear saved cases** 
 ## Continue, inspect a region, or recover
 
 - **Follow-up requests:** supply another view of the same dog when Scout asks. If you can't, use **I can’t provide another photo** to close the stopped case with its available evidence. Completed cases can also accept another photo within the limit.
-- **Regions:** expand **Select a dog region**, draw a box or enter percentage bounds, then choose **Analyze selected region**. This requests classification of your selected pixels. BreedFrame doesn't detect or select the dog for you. One region is allowed per photo and uses its remaining action budget.
-- **Direct comparison:** **Compare with direct classification** makes a separate vision-model call on the current whole photo. It doesn't establish that either path is accurate.
+- Expand **Select one dog**. If Scout suggests a box, check that the ears, face, body and paws are inside. Draw a new box or edit its percentage bounds, then choose **Analyze selected region**. With no detection or several detections you choose the subject from scratch. Scout checks the selected pixels again. One selection per photo uses the remaining action budget.
+- **Direct classifier guesses** is available only when the whole photo already has visible matches. This separate ViT comparison never changes the assessment.
 - **Cancellation and retry:** **Cancel investigation** waits for the current bounded call to return and retains completed observations. Where offered, **Retry remaining actions** keeps the attempts and time already consumed. A connection-loss message means progress can't currently be confirmed; reconnect before deciding what to do next.
-- **Downloads:** **Download assessment** exports the readable summary and its evidence. **Open execution record** exposes the saved JSON case and events.
+- **Download assessment** uses the same decision as the headline. **Download assessment with all guesses** includes rankings from usable views. **Open execution record** shows the saved JSON. New rejected views do not store breed names.
 
 The default budget is 6 attempts and 240 seconds per photo. See [development and runtime limits](development.md#runtime-limits) for failure handling and storage details.

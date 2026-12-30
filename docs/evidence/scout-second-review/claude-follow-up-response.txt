@@ -1,0 +1,25 @@
+**Assessment**
+
+The arithmetic is consistent: 63 + 38 = 101, and 19 + 10 + 2 + 2 = 33. The causes overlap, though, and most are unvalidated. Face lighting is the largest recoverable-looking signal: 23 of the 63 breed-skipped withholdings, including 7 of 8 pugs. Breed evidence (38) is the largest single class, but the replays show roughly one-for-one trades. Each relaxation that recovers hits also exposes comparable unsupported or limited photos.
+
+**Correction applied:** the 35 hits are 35 of 36 stored rankings among the 38 breed-evidence failures, not 35 of 101. The historical rankings came from earlier policies and are selected, so they don't estimate the current policy's performance.
+
+**Evidence vs. conjecture**
+- *Evidence:* the counts, the isolated replays, and the concentration of lighting stops among pugs.
+- *Conjecture:* that dark facial fur causes the lighting failures. The coat tag is one reader's judgment, and pugs may share photo sources or indoor lighting, which could confound it.
+
+**Priority investigation**
+
+Using existing data only, cross-tabulate the blinded dark-facial-fur tag against face-lighting failure for clear supported photos. Stratify by an exposure measure that excludes the face, such as background or body luminance. Change no thresholds.
+
+*Falsifiable prediction:* if coat darkness drives the failures, dark-tagged photos with normal background exposure should fail the face floor at a clearly higher rate than light-tagged photos with similar exposure. If the rates are similar, or failures concentrate in photos that are also underexposed overall, the hypothesis is wrong and the gate is working as intended.
+
+*Strongest counterargument:* the lighting gate may be correctly withholding these photos. Dark fur can hide the eye and muzzle detail that breed identification relies on. The visual review found distinct eyes and muzzle on only 59 of 101. Passing the lighting check could expose photos that are still hard to classify, so this investigation would not by itself make the breed call reliable.
+
+**Implications for the 33 previous successes**
+- **19 lost to breed support:** not recoverable without accepting the unsupported exposures the replays show. The loss reflects the current evidence bar, not a defect.
+- **10 lost to lighting:** the only group the coat hypothesis plausibly affects, so they are the natural test set if the investigation holds. They were stopped by the lighting rule, which is not evidence that rule was wrong.
+- **2 face verification, 2 size:** no specific hypothesis from this review.
+- All 33 were correct against labels, so they are useful known-positive cases. They should not be read as losses the policy ought to recover.
+
+**Caveats:** the blinded public-photo test has no results, and nothing here predicts it. The 39 visual cautions are fallible judgments, not relabels.
