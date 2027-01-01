@@ -59,6 +59,10 @@ A full model replay is a separate operation. [The replay script](evidence/remote
 
 ## Dependency updates
 
+[CodeQL advanced setup](../.github/workflows/codeql.yml) scans GitHub Actions, JavaScript/TypeScript and Python on pull requests to `main`, pushes to `main` and Fridays at 03:53 UTC. The Swift detector is outside this scan. Keep GitHub's default CodeQL setup off while this workflow handles uploads.
+
+To verify Dependabot coverage, inspect the first commit of a new Dependabot PR before pushing any changes. Confirm that `dependabot[bot]` triggered the `pull_request` run and that all three analyses uploaded results. A neutral summary alone leaves coverage unverified. Check the three results again on the merged commit.
+
 [The project manifest](../pyproject.toml) pins **torch 2.16.0 and torchvision 0.29.2**. The installed torchvision 0.29.2 package declares `torch>=2.14.0`. BreedFrame tests the exact pair in [the lockfile](../uv.lock). Check the installed package requirements again when upgrading either library.
 
 [Dependabot configuration](../.github/dependabot.yml) proposes weekly uv and GitHub Actions updates. Torch and torchvision share version-update and security-update groups. Review both package requirements together when changing the pair. The configuration has no major-version ignore rules or automatic merges. [GitHub's option reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) describes the grouping behavior.
