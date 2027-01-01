@@ -17,7 +17,7 @@ jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 15
+    timeout-minutes: ${{ matrix.language == 'swift' && 25 || 15 }}
     strategy:
       fail-fast: false
       matrix:
@@ -41,6 +41,21 @@ jobs:
         with:
           persist-credentials: false
 
+      # Resolve the SDK and inspect the compiler before build tracing starts.
+      - name: Select the Swift toolchain
+        if: matrix.language == 'swift'
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+        run: |
+          swiftc="$(xcrun --find swiftc)"
+          sdk="$(xcrun --sdk macosx --show-sdk-path)"
+          "$swiftc" --version
+          {
+            echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+            echo "SWIFTC=$swiftc"
+            echo "SWIFT_SDK=$sdk"
+          } >> "$GITHUB_ENV"
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
         with:
@@ -51,13 +66,8 @@ jobs:
       # CodeQL needs a fresh compilation and must fail on compiler errors.
       - name: Compile the Swift detector
         if: matrix.language == 'swift'
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
         run: |
-          swiftc="$(xcrun --find swiftc)"
-          "$swiftc" --version
-          "$swiftc" -sdk "$(xcrun --sdk macosx --show-sdk-path)" \
-            scripts/detect_dogs.swift -o "$RUNNER_TEMP/detect-dogs"
+          "$SWIFTC" -sdk "$SWIFT_SDK" scripts/detect_dogs.swift -o "$RUNNER_TEMP/detect-dogs"
 
       - name: Analyze and upload results
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
