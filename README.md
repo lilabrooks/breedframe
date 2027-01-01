@@ -1,13 +1,15 @@
 # BreedFrame
 
-**BreedFrame is an exploration of computer vision with local models on Apple Silicon.** Use a dog photo to see how object detection, image quality checks and breed classification work together. Inspect the evidence at each step and see how a different view changes the result.
+**BreedFrame explores computer vision with local models.** Use a dog photo to see how object detection, image quality checks and breed classification work together. Inspect the evidence at each step and see how a different view changes the result.
 
 [![CI](https://github.com/lilabrooks/breedframe/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/lilabrooks/breedframe/actions/workflows/ci.yml?query=branch%3Amain)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version)
 [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-555555?logo=apple&logoColor=white)](docs/setup.md)
 [![MIT license](https://img.shields.io/badge/License-MIT-3B7A57)](LICENSE)
 
-[Run Scout on your Mac](#run-it) with a demo photo or one of your own. Scout can show three possible visual matches, ask for a better view or do both. Photos and case history stay on your Mac.
+**Running Scout requires an Apple Silicon Mac with macOS 14 or later.** [Try a demo photo or one of your own](#run-it). Scout can show three possible visual matches, ask for a better view or do both. Photos and case history stay on your Mac.
+
+**Without a Mac**, you can [walk through Scout’s screens](docs/screenshots/README.md), [explore the results](#measured-results) or [reproduce the comparison](docs/development.md#reproduce-the-scout-comparison) with Python 3.11 using the included records. On Ubuntu, you can also [run the tests](#verify-and-develop) without installing Scout.
 
 **What improved?** The earlier classifier always ranked breeds, even for a cat. Scout now checks for one visible dog, enough facial detail and support from two breed classifiers. In a replay of public photos, these checks prevented 1,333 of the 1,379 unwanted lists the earlier app showed.
 
@@ -27,6 +29,8 @@
 ## Run it
 
 Use an **Apple Silicon Mac with macOS 14 or later**, the Xcode Command Line Tools, Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/). First-time setup needs internet access and several GB of free space. BreedFrame was tested on an M4 MacBook Air with 16 GB of memory.
+
+Before ranking breeds, Scout checks for one dog and visible facial features using [a Swift helper](scripts/detect_dogs.swift) that requires Apple Vision on macOS. Setup can finish even if the detector fails to compile. If you see **Dog detection unavailable**, [check the detector setup](docs/setup.md#when-scout-is-unavailable) before trying a photo.
 
 From the repository root, run setup once and wait for **Setup complete**. Rerun setup if you installed BreedFrame before the new vision checks.
 
@@ -122,13 +126,15 @@ Setup downloads the models. The startup script restricts outbound traffic to loo
 
 ## Verify and develop
 
-With Python 3.11, uv and Node.js installed, run the same checks as [GitHub Actions](.github/workflows/ci.yml).
+With Python 3.11, uv and Node.js installed, run the same command as the [Repository checks job](.github/workflows/ci.yml).
 
 ```sh
 make check
 ```
 
-This syncs the [locked dependencies](uv.lock), then runs Ruff, pytest, JavaScript syntax checks and Node tests. CI uses Node.js 26 and generated test weights. It does not exercise the full macOS app. [Development and reproducibility](docs/development.md) covers [processor verification](tests/fixtures/vit/README.md), integration checks, storage and runtime limits.
+This syncs the [locked dependencies](uv.lock), then runs Ruff, pytest, JavaScript syntax checks and Node tests. The Ubuntu job uses Node.js 26 and generated test weights. A separate [CodeQL workflow](.github/workflows/codeql.yml) compiles the Swift detector on macOS for static analysis. Neither job runs Apple Vision on photos.
+
+[Development and reproducibility](docs/development.md) covers [processor verification](tests/fixtures/vit/README.md), integration checks, storage and runtime limits.
 
 With setup complete and Ollama running, try the [CLI](scripts/run_case.py) in a separate terminal.
 

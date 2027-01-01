@@ -1,12 +1,16 @@
 # Set up the local models
 
+**Scout requires an Apple Silicon Mac running macOS 14 or later.** The bundled setup checks for Apple Silicon, the launcher uses the macOS sandbox and the detector uses Apple Vision. Running the classifier on a CPU still leaves Scout dependent on Apple Vision for dog and pose checks.
+
+Without a supported Mac, skip setup. You can [reproduce the published comparison with Python 3.11](development.md#reproduce-the-scout-comparison) or [run the repository checks on Ubuntu](development.md#checks).
+
 Scout uses Qwen3 4B to choose actions, a 120-class Vision Transformer for evidence and ResNet-50 for tentative breed suggestions. SigLIP 2 screens for unsupported lookalikes and visibility issues. RT-DETRv2 looks for an additional dog. Setup installs all five models locally. Only the small lookalike coefficient file ships with the code.
 
 ## First run
 
-Use an Apple Silicon Mac with Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed. The prototype was exercised on an M4 MacBook Air with 16 GB memory. Allow several GB of free disk space and an internet connection for setup.
+Install Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/). The prototype was exercised on an M4 MacBook Air with 16 GB memory. Allow several GB of free disk space and an internet connection for setup.
 
-Local dog and pose checks require macOS 14 or later and the Xcode Command Line Tools (`xcode-select --install`). Setup and startup run `sh scripts/build_detector.sh`, which compiles the Apple Vision helper into `.runtime/detect-dogs` when missing or stale. The additional detector uses a separate checkpoint. If you set up Scout before this change, rerun setup once before restarting.
+Local dog and pose checks require the Xcode Command Line Tools (`xcode-select --install`). Setup and startup [build the Swift helper](../scripts/build_detector.sh) when its executable is missing or out of date. Scout uses Apple Vision to locate the dog and check its pose. RT-DETRv2 checks for additional dogs later and cannot replace Apple Vision. If your installation predates RT-DETRv2, rerun setup before restarting.
 
 From the repository root, run:
 
@@ -20,6 +24,7 @@ Setup selects Python **3.11** from [`.python-version`](../.python-version) and i
 
 | Local path | Contents |
 |---|---|
+| `.runtime/detect-dogs` | Swift helper for Apple Vision dog and pose checks |
 | `.runtime/ollama/` | Bundled Ollama runtime |
 | `models/ollama/` | Project-local Qwen3 weights |
 | `models/vit/` | `model.safetensors`, `config.json`, and `preprocessor_config.json` for the ViT |
@@ -60,10 +65,11 @@ Ctrl-C stops processes launched by the startup script. Saved cases remain in `da
 
 If the app is reachable but its models are unavailable, a setup panel identifies the affected component. Upload, demo, retry, region analysis, and direct classification stay disabled. Existing saved cases and reports remain accessible while the app itself is reachable. The page rechecks every 10 seconds, on window focus, and before a new inference request. **Check again** retries immediately.
 
-**LOCAL MODELS READY** refers to the controller, ViT, ResNet-50, SigLIP 2, RT-DETRv2 and the lookalike coefficients. The separate dog and pose checks run during inspection. If they cannot run, Scout explains the setup problem and keeps names hidden. Check the startup terminal for compiler errors, verify `xcrun swiftc --version`, then restart and try a new photo. Saved cases keep their original inspections.
+**LOCAL MODELS READY** refers to the controller, ViT, ResNet-50, SigLIP 2, RT-DETRv2 and the lookalike coefficients. Scout checks the Apple Vision helper separately during photo inspection. If it cannot run, Scout withholds breed names for that view. Saved cases keep their original inspections.
 
 | Message or symptom | What to do |
 |---|---|
+| **Dog detection unavailable** in the terminal or **The local dog detector was unavailable** in Scout | Check for compiler errors. Verify `xcrun swiftc --version` and install missing tools with `xcode-select --install`. Restart with `sh scripts/start.sh` to retry the build, then start a new case with the full-resolution demo. |
 | Ollama is not running or reachable | Keep the startup terminal open. If it exited, run `sh scripts/start.sh` and inspect any terminal error. |
 | Ollama is using a different model directory | Stop the other server on port 11434 from its own terminal. Restart BreedFrame with `sh scripts/start.sh` to use the project-local store. |
 | Default `qwen3:4b` is missing or its digest changed | Stop BreedFrame and follow the default controller repair steps below. |
