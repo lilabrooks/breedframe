@@ -32,7 +32,8 @@ jobs:
             runner: ubuntu-24.04
             build-mode: none
           - language: swift
-            runner: macos-26
+            # CodeQL traces this build as x86_64. Use a native Intel runner.
+            runner: macos-26-intel
             build-mode: manual
     steps:
       - name: Check out repository

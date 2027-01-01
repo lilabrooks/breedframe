@@ -61,7 +61,7 @@ A full model replay is a separate operation. [The replay script](evidence/remote
 
 [CodeQL advanced setup](../.github/workflows/codeql.yml) scans GitHub Actions, JavaScript/TypeScript, Python and Swift on pull requests to `main`, pushes to `main` and Fridays at 03:53 UTC. Keep GitHub's default CodeQL setup off while this workflow handles uploads.
 
-The Swift job compiles [the detector](../scripts/detect_dogs.swift) with Xcode 26.3 on macOS after CodeQL starts tracing. It invokes the compiler directly because [the local build script](../scripts/build_detector.sh) may reuse a binary or continue after a compiler error. When updating Xcode, verify that CodeQL extracts the Swift file and uploads the `/language:swift` analysis.
+The Swift job compiles [the detector](../scripts/detect_dogs.swift) with Xcode 26.3 on an Intel macOS runner after CodeQL starts tracing. This checks the source without running Scout or testing Apple Silicon inference. It invokes the compiler directly because [the local build script](../scripts/build_detector.sh) may reuse a binary or continue after a compiler error. When updating Xcode, verify that CodeQL extracts the Swift file and uploads the `/language:swift` analysis.
 
 To verify Dependabot coverage, inspect the first commit of a new Dependabot PR before pushing any changes. Confirm that `dependabot[bot]` triggered the `pull_request` run and that all four analyses uploaded results. A neutral summary alone leaves coverage unverified. Check all four results again on the merged commit.
 
