@@ -143,9 +143,9 @@ def health():
             controller_ready = True
             controller_status = "ready"
             detail = f"Pinned local controller ready: {CONTROLLER}."
-    except (ValueError, KeyError, TypeError) as exc:
+    except (ValueError, KeyError, TypeError):
         controller_status = "unavailable"
-        detail = str(exc)
+        detail = "Could not verify the pinned local controller. Check the model and run setup again."
     except httpx.HTTPError:
         pass
     missing_assets = []
@@ -222,8 +222,8 @@ def require_models():
 @app.get("/api/cases")
 def list_cases():
     result = []
-    for path in sorted(store.root.glob("*/case.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:40]:
-        case = json.loads(path.read_text())
+    for path in sorted(store.case_files(), key=lambda p: p.stat().st_mtime, reverse=True)[:40]:
+        case = store.load(path.parent.name)
         result.append({k: case[k] for k in ("id", "status", "photos")})
     return result
 

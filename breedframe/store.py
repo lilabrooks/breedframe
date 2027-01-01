@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import uuid
 import math
 import shutil
@@ -14,6 +13,23 @@ from .evidence import build_report
 from .images import normalize_image
 from .presentation import describe_assessment
 
+REGION_ID = "region-1"
+
+
+def _reject_link(path):
+    if path.is_symlink():
+        raise ValueError("Linked case files and directories are not supported.")
+    return path
+
+
+def _photo(case, photo_id):
+    # Use the same numbering as add_photo, even if saved metadata has been edited.
+    for index, photo in enumerate(case["photos"], start=1):
+        name = f"photo-{index}"
+        if photo_id == name and photo["id"] == name:
+            return name, photo
+    raise ValueError("Unknown photo ID")
+
 
 class Store:
     def __init__(self, root=DATA):
@@ -21,21 +37,37 @@ class Store:
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
 
     def directory(self, case_id):
-        if not re.fullmatch(r"[0-9a-f]{32}", case_id):
+        try:
+            name = uuid.UUID(hex=case_id).hex
+        except (ValueError, AttributeError, TypeError):
+            raise ValueError("Invalid case ID") from None
+        if name != case_id:
             raise ValueError("Invalid case ID")
-        return self.root / case_id
+        return _reject_link(self.root / name)
+
+    def case_files(self):
+        for directory in self.root.iterdir():
+            if directory.is_symlink() or not directory.is_dir():
+                continue
+            path = directory / "case.json"
+            if not path.is_symlink() and path.is_file():
+                yield path
 
     def save(self, case):
         directory = self.directory(case["id"])
         directory.mkdir(exist_ok=True, mode=0o700)
         target = directory / "case.json"
-        temp = directory / "case.tmp"
+        temp = _reject_link(directory / "case.tmp")
         temp.write_text(json.dumps(case, indent=2))
         temp.chmod(0o600)
         os.replace(temp, target)
 
     def load(self, case_id):
-        return json.loads((self.directory(case_id) / "case.json").read_text())
+        path = _reject_link(self.directory(case_id) / "case.json")
+        case = json.loads(path.read_text())
+        if case["id"] != case_id:
+            raise ValueError("Case identifier does not match its saved directory.")
+        return case
 
     def create(self, raw):
         case = dict(
@@ -63,7 +95,7 @@ class Store:
         photo_id = f"photo-{len(case['photos']) + 1}"
         directory = self.directory(case["id"])
         directory.mkdir(exist_ok=True, mode=0o700)
-        target = directory / f"{photo_id}.png"
+        target = _reject_link(directory / f"{photo_id}.png")
         target.write_bytes(normalized)
         target.chmod(0o600)
         case["photos"].append(dict(id=photo_id, **metadata))
@@ -165,13 +197,13 @@ class Store:
             raise ValueError("Select a region at least 16 pixels wide and high.")
         if bounds == (0, 0, photo["width"], photo["height"]):
             raise ValueError("The whole photo is already available. Select a smaller region.")
-        region_id = "region-1"
-        path = self.directory(case["id"]) / f"{photo['id']}-{region_id}.png"
-        with Image.open(self.photo_path(case, photo["id"])) as image:
+        source = self.photo_path(case, photo["id"])
+        path = _reject_link(source.with_name(f"{source.stem}-{REGION_ID}.png"))
+        with Image.open(source) as image:
             image.crop(bounds).save(path)
         path.chmod(0o600)
         region = dict(
-            id=region_id,
+            id=REGION_ID,
             source="user_selection",
             parent_photo_id=photo["id"],
             bounds=list(bounds),
@@ -195,10 +227,10 @@ class Store:
         return case
 
     def region_path(self, case, photo_id, region_id):
-        photo = next((p for p in case["photos"] if p["id"] == photo_id), None)
-        if not photo or not any(r["id"] == region_id for r in photo.get("regions", [])):
+        name, photo = _photo(case, photo_id)
+        if region_id != REGION_ID or not any(r["id"] == REGION_ID for r in photo.get("regions", [])):
             raise ValueError("Unknown user-selected region.")
-        return self.directory(case["id"]) / f"{photo_id}-{region_id}.png"
+        return _reject_link(self.directory(case["id"]) / f"{name}-{REGION_ID}.png")
 
     def delete(self, case):
         self.require_stopped(case)
@@ -211,10 +243,8 @@ class Store:
 
     def clear(self):
         cases = []
-        for path in self.root.glob("*/case.json"):
+        for path in self.case_files():
             case = self.load(path.parent.name)
-            if case["id"] != path.parent.name:
-                raise ValueError("Case identifier does not match its saved directory.")
             self.require_stopped(case)
             cases.append(case)
         # Validate every case before deleting any, including cases beyond the UI's recent list.
@@ -223,13 +253,12 @@ class Store:
         return len(cases)
 
     def photo_path(self, case, photo_id):
-        if photo_id not in {p["id"] for p in case["photos"]}:
-            raise ValueError("Unknown photo ID")
-        return self.directory(case["id"]) / f"{photo_id}.png"
+        name, _ = _photo(case, photo_id)
+        return _reject_link(self.directory(case["id"]) / f"{name}.png")
 
     def recover(self):
-        for target in self.root.glob("*/case.json"):
-            case = json.loads(target.read_text())
+        for target in self.case_files():
+            case = self.load(target.parent.name)
             if case.get("baseline", {}).get("status") == "running":
                 case["baseline"] = {
                     "status": "failed",

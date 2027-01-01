@@ -9,6 +9,7 @@ from PIL import Image, ImageOps
 from .config import MAX_UPLOAD
 
 Image.MAX_IMAGE_PIXELS = 20_000_000
+UPLOAD_FORMATS = ("JPEG", "PNG", "WEBP")
 
 
 def normalize_image(raw: bytes) -> tuple[bytes, dict]:
@@ -17,8 +18,8 @@ def normalize_image(raw: bytes) -> tuple[bytes, dict]:
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         try:
-            with Image.open(io.BytesIO(raw)) as im:
-                if im.format not in {"JPEG", "PNG", "WEBP"} or getattr(im, "n_frames", 1) != 1:
+            with Image.open(io.BytesIO(raw), formats=UPLOAD_FORMATS) as im:
+                if im.format not in UPLOAD_FORMATS or getattr(im, "n_frames", 1) != 1:
                     raise ValueError("Use a single-frame JPEG, PNG or WebP.")
                 if im.width * im.height > Image.MAX_IMAGE_PIXELS:
                     raise ValueError("Image exceeds 20 megapixels.")

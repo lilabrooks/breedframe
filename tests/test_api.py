@@ -103,6 +103,56 @@ def test_concurrent_work_is_rejected(client):
         api.busy.release()
 
 
+@pytest.mark.parametrize("case_id", ["A" * 32, "a" * 31, "a" * 33, "12345678-1234-1234-1234-123456789abc"])
+def test_only_canonical_case_ids_are_accepted(client, case_id):
+    assert client.get(f"/api/cases/{case_id}").status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("filename", "suffix"),
+    [
+        ("case.json", ""),
+        ("photo-1.png", "/photos/photo-1"),
+        ("photo-1-region-1.png", "/photos/photo-1/regions/region-1"),
+    ],
+)
+def test_case_reads_reject_linked_files(client, tmp_path, filename, suffix):
+    case = api.store.create(photo())
+    case["photos"][0]["regions"] = [{"id": "region-1"}]
+    api.store.save(case)
+    outside = tmp_path / "outside"
+    outside.write_text(json.dumps(case))
+    path = api.store.directory(case["id"]) / filename
+    path.unlink(missing_ok=True)
+    path.symlink_to(outside)
+    response = client.get(f"/api/cases/{case['id']}{suffix}")
+    assert response.status_code == 422
+    assert str(outside) not in response.text
+
+
+def test_linked_case_directory_is_never_loaded(client, tmp_path):
+    case = api.store.create(photo())
+    directory = api.store.directory(case["id"])
+    outside = directory.rename(tmp_path / "outside")
+    directory.symlink_to(outside, target_is_directory=True)
+    assert client.get(f"/api/cases/{case['id']}").status_code == 422
+    assert client.get("/api/cases").json() == []
+    api.store.recover()
+    assert json.loads((outside / "case.json").read_text()) == case
+
+
+def test_saved_ids_cannot_select_other_files(client):
+    case = api.store.create(photo())
+    case["photos"][0]["id"] = "other"
+    api.store.save(case)
+    base = f"/api/cases/{case['id']}/photos"
+    assert client.get(f"{base}/other").status_code == 422
+    case["photos"][0].update(id="photo-1", regions=[{"id": "other"}])
+    api.store.save(case)
+    assert client.get(f"{base}/photo-1/regions/other").status_code == 422
+    assert client.get(f"{base}/photo-1/regions/region-1").status_code == 422
+
+
 @pytest.mark.parametrize(
     ("length", "status", "detail"),
     [
@@ -145,7 +195,7 @@ def test_health_reports_controller_and_asset_availability(
 
     def verify(*args):
         if not controller_ready:
-            raise ValueError("Controller identity mismatch.")
+            raise ValueError("private controller diagnostic")
 
     monkeypatch.setattr(api, "verify_controller", verify)
     response = client.get("/api/health")
@@ -154,7 +204,8 @@ def test_health_reports_controller_and_asset_availability(
     assert health["classifier_ready"] is (missing_asset is None)
     assert health["ready"] is (controller_ready and missing_asset is None)
     if not controller_ready:
-        assert health["detail"] == "Controller identity mismatch."
+        assert "private controller diagnostic" not in response.text
+        assert "run setup again" in health["detail"]
 
 
 def test_background_error_retains_evidence_and_releases_job(client, monkeypatch):
@@ -291,6 +342,7 @@ def test_clear_cases_rejects_mismatched_saved_identifiers_before_deleting(client
     other.update(status="complete", id=case["id"])
     other_path = next(p for p in api.store.root.glob("*/case.json") if p.parent.name != case["id"])
     other_path.write_text(json.dumps(other))
+    assert client.get(f"/api/cases/{other_path.parent.name}").status_code == 422
     assert client.request("DELETE", "/api/cases", json={}).status_code == 422
     assert api.store.load(case["id"]) == case
     assert other_path.exists()

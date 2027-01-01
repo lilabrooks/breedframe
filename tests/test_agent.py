@@ -170,6 +170,27 @@ def test_untrusted_images_and_identifiers(tmp_path):
     assert meta["width"] == 320
 
 
+def test_upload_does_not_invoke_tiff_decoder(monkeypatch):
+    stream = io.BytesIO()
+    Image.new("I", (8, 8)).save(stream, "TIFF")
+
+    def unexpected_decoder(*args):
+        pytest.fail("Unexpected TIFF decoder invocation")
+
+    monkeypatch.setitem(Image.OPEN, "TIFF", (unexpected_decoder, Image.OPEN["TIFF"][1]))
+    with pytest.raises(ValueError, match="cannot be safely decoded"):
+        normalize_image(stream.getvalue())
+
+
+@pytest.mark.parametrize("format_name", ["JPEG", "PNG", "WEBP"])
+def test_allowed_upload_formats_are_normalized(format_name):
+    stream = io.BytesIO()
+    Image.new("RGB", (8, 8)).save(stream, format_name)
+    normalized, _ = normalize_image(stream.getvalue())
+    with Image.open(io.BytesIO(normalized)) as image:
+        assert (image.format, image.mode) == ("PNG", "RGB")
+
+
 def test_deadline_no_fabricated_tool_event(tmp_path):
     store = Store(tmp_path)
     case = store.create(photo())
