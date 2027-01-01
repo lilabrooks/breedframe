@@ -9,6 +9,11 @@ name: CodeQL
   schedule:
     - cron: "53 3 * * 5"
 
+# Supersede older runs on the same PR. Every push and weekly scan gets its own group.
+concurrency:
+  group: codeql-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
   security-events: write
@@ -56,6 +61,14 @@ jobs:
             echo "SWIFT_SDK=$sdk"
           } >> "$GITHUB_ENV"
 
+      # Only SDK imports go into this job-local cache before tracing.
+      - name: Warm Swift SDK modules
+        if: matrix.language == 'swift'
+        run: |
+          printf '%s\n' 'import Foundation' 'import Vision' > "$RUNNER_TEMP/imports.swift"
+          "$SWIFTC" -sdk "$SWIFT_SDK" -module-cache-path "$RUNNER_TEMP/swift-modules" \
+            -typecheck "$RUNNER_TEMP/imports.swift"
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
         with:
@@ -67,7 +80,8 @@ jobs:
       - name: Compile the Swift detector
         if: matrix.language == 'swift'
         run: |
-          "$SWIFTC" -sdk "$SWIFT_SDK" scripts/detect_dogs.swift -o "$RUNNER_TEMP/detect-dogs"
+          "$SWIFTC" -sdk "$SWIFT_SDK" -module-cache-path "$RUNNER_TEMP/swift-modules" \
+            scripts/detect_dogs.swift -o "$RUNNER_TEMP/detect-dogs"
 
       - name: Analyze and upload results
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
