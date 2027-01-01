@@ -28,6 +28,8 @@
 
 Use an **Apple Silicon Mac with macOS 14 or later**, the Xcode Command Line Tools, Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/). First-time setup needs internet access and several GB of free space. BreedFrame was tested on an M4 MacBook Air with 16 GB of memory.
 
+Before ranking breeds, Scout checks for one dog and visible facial features using [a Swift helper](scripts/detect_dogs.swift) that requires Apple Vision on macOS. Setup can finish even if the detector fails to compile. If you see **Dog detection unavailable**, [check the detector setup](docs/setup.md#when-scout-is-unavailable) before trying a photo.
+
 From the repository root, run setup once and wait for **Setup complete**. Rerun setup if you installed BreedFrame before the new vision checks.
 
 ```sh
@@ -122,13 +124,15 @@ Setup downloads the models. The startup script restricts outbound traffic to loo
 
 ## Verify and develop
 
-With Python 3.11, uv and Node.js installed, run the same checks as [GitHub Actions](.github/workflows/ci.yml).
+With Python 3.11, uv and Node.js installed, run the same command as the [Repository checks job](.github/workflows/ci.yml).
 
 ```sh
 make check
 ```
 
-This syncs the [locked dependencies](uv.lock), then runs Ruff, pytest, JavaScript syntax checks and Node tests. CI uses Node.js 26 and generated test weights. It does not exercise the full macOS app. [Development and reproducibility](docs/development.md) covers [processor verification](tests/fixtures/vit/README.md), integration checks, storage and runtime limits.
+This syncs the [locked dependencies](uv.lock), then runs Ruff, pytest, JavaScript syntax checks and Node tests. The Ubuntu job uses Node.js 26 and generated test weights. A separate [CodeQL workflow](.github/workflows/codeql.yml) compiles the Swift detector on macOS for static analysis. Neither job runs Apple Vision on photos.
+
+[Development and reproducibility](docs/development.md) covers [processor verification](tests/fixtures/vit/README.md), integration checks, storage and runtime limits.
 
 With setup complete and Ollama running, try the [CLI](scripts/run_case.py) in a separate terminal.
 
