@@ -1,12 +1,16 @@
 # Set up the local models
 
+**Scout requires an Apple Silicon Mac running macOS 14 or later.** The bundled setup checks for Apple Silicon, the launcher uses the macOS sandbox and the detector uses Apple Vision. Running the classifier on a CPU still leaves Scout dependent on Apple Vision for dog and pose checks.
+
+Without a supported Mac, skip setup. You can [reproduce the published comparison with Python 3.11](development.md#reproduce-the-scout-comparison) or [run the repository checks on Ubuntu](development.md#checks).
+
 Scout uses Qwen3 4B to choose actions, a 120-class Vision Transformer for evidence and ResNet-50 for tentative breed suggestions. SigLIP 2 screens for unsupported lookalikes and visibility issues. RT-DETRv2 looks for an additional dog. Setup installs all five models locally. Only the small lookalike coefficient file ships with the code.
 
 ## First run
 
-Use an Apple Silicon Mac with Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed. The prototype was exercised on an M4 MacBook Air with 16 GB memory. Allow several GB of free disk space and an internet connection for setup.
+Install Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/). The prototype was exercised on an M4 MacBook Air with 16 GB memory. Allow several GB of free disk space and an internet connection for setup.
 
-Local dog and pose checks require macOS 14 or later and the Xcode Command Line Tools (`xcode-select --install`). Setup and startup [build the Swift helper](../scripts/build_detector.sh) when its executable is missing or out of date. Scout uses Apple Vision to locate the dog and check its pose. RT-DETRv2 checks for additional dogs later and cannot replace Apple Vision. If your installation predates RT-DETRv2, rerun setup before restarting.
+Local dog and pose checks require the Xcode Command Line Tools (`xcode-select --install`). Setup and startup [build the Swift helper](../scripts/build_detector.sh) when its executable is missing or out of date. Scout uses Apple Vision to locate the dog and check its pose. RT-DETRv2 checks for additional dogs later and cannot replace Apple Vision. If your installation predates RT-DETRv2, rerun setup before restarting.
 
 From the repository root, run:
 

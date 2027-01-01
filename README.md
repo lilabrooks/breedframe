@@ -1,13 +1,15 @@
 # BreedFrame
 
-**BreedFrame is an exploration of computer vision with local models on Apple Silicon.** Use a dog photo to see how object detection, image quality checks and breed classification work together. Inspect the evidence at each step and see how a different view changes the result.
+**BreedFrame explores computer vision with local models.** Use a dog photo to see how object detection, image quality checks and breed classification work together. Inspect the evidence at each step and see how a different view changes the result.
 
 [![CI](https://github.com/lilabrooks/breedframe/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/lilabrooks/breedframe/actions/workflows/ci.yml?query=branch%3Amain)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version)
 [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-555555?logo=apple&logoColor=white)](docs/setup.md)
 [![MIT license](https://img.shields.io/badge/License-MIT-3B7A57)](LICENSE)
 
-[Run Scout on your Mac](#run-it) with a demo photo or one of your own. Scout can show three possible visual matches, ask for a better view or do both. Photos and case history stay on your Mac.
+**Running Scout requires an Apple Silicon Mac with macOS 14 or later.** [Try a demo photo or one of your own](#run-it). Scout can show three possible visual matches, ask for a better view or do both. Photos and case history stay on your Mac.
+
+**Without a Mac**, you can [walk through Scout’s screens](docs/screenshots/README.md), [explore the results](#measured-results) or [reproduce the comparison](docs/development.md#reproduce-the-scout-comparison) with Python 3.11 using the included records. On Ubuntu, you can also [run the tests](#verify-and-develop) without installing Scout.
 
 **What improved?** The earlier classifier always ranked breeds, even for a cat. Scout now checks for one visible dog, enough facial detail and support from two breed classifiers. In a replay of public photos, these checks prevented 1,333 of the 1,379 unwanted lists the earlier app showed.
 

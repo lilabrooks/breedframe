@@ -1,6 +1,6 @@
 # Using Scout
 
-BreedFrame lets you explore computer vision with local models on your Mac. Use Scout to follow a photo from dog detection to a breed comparison. Two classifiers rank breeds, two additional models check for lookalikes, obstructions and other dogs, and a text model chooses the next action. Open the local app after following the [setup instructions](setup.md).
+Scout requires an Apple Silicon Mac running macOS 14 or later. Use Scout to follow a photo from dog detection to a breed comparison. Two classifiers rank breeds, two additional models check for lookalikes, obstructions and other dogs, and a text model chooses the next action. Open the local app after following the [setup instructions](setup.md).
 
 If Scout’s local models aren’t ready, a visible setup panel identifies the missing component and explains how to start it. New investigations and inference actions stay disabled until all required models are available. Choose **Check again** after setup; the page also rechecks automatically. You can still reopen saved cases while the app server is reachable.
 
