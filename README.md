@@ -89,7 +89,12 @@ Breed uncertainty accounts for 230 of the 465 lost matches. The [first priority]
 
 The browser talks to FastAPI on `127.0.0.1:8765`. [Scout’s agent loop](breedframe/agent.py) sends text descriptions of the evidence and allowed actions to Qwen3 through Ollama on `127.0.0.1:11434`. A Swift helper runs Apple Vision. A persistent Python worker runs the four vision models locally with PyTorch and Transformers.
 
-![The browser sends photos to the local app. Scout coordinates Ollama, Apple Vision, the vision worker and the local case store.](docs/diagrams/breedframe-architecture.svg)
+<a href="docs/diagrams/breedframe-architecture.svg">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/diagrams/breedframe-architecture-mobile.svg">
+    <img src="docs/diagrams/breedframe-architecture.svg" alt="The browser sends photos to the local app. Scout coordinates Ollama, Apple Vision, the vision worker and the local case store.">
+  </picture>
+</a>
 
 ### What does the agent do?
 
@@ -104,7 +109,12 @@ Qwen3 chooses among permitted actions, including asking for another view. The ap
 | Screen | [SigLIP 2](docs/photo-screen.md) checks for unsupported lookalikes and possible obstructions. [RT-DETRv2](docs/second-dogs.md) looks for an additional dog. These checks can withhold the list without reordering it. |
 | Present | Scout can show three tentative suggestions even when the recorded outcome is inconclusive. Naming a single leading breed requires stronger evidence and a completed assessment. |
 
-![The inference path from image quality and subject checks through breed ranking, screening and the decision to show or withhold names.](docs/diagrams/breedframe-inference.svg)
+<a href="docs/diagrams/breedframe-inference.svg">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/diagrams/breedframe-inference-mobile.svg">
+    <img src="docs/diagrams/breedframe-inference.svg" alt="The inference path from image quality and subject checks through breed ranking, screening and the decision to show or withhold names.">
+  </picture>
+</a>
 
 [Editable diagrams](docs/diagrams/breedframe-architecture.drawio) · [Diagram notes](docs/diagrams/README.md) · [Local inference decision](docs/adr/001-local-inference.md) · [Breed suggestion decision](docs/adr/002-guarded-breed-suggestions.md)
 

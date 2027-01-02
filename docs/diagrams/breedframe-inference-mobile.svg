@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="825" viewBox="0 0 320 660" role="img" aria-labelledby="title desc">
+  <title id="title">BreedFrame · From photo to assessment</title>
+  <desc id="desc">Scout inspects the photo, compares breed rankings and screens the scene. It can withhold names, show three tentative matches or report one leading match when the evidence meets stricter requirements.</desc>
+  <rect width="320" height="660" fill="#fff"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#192941">
+    <text x="14" y="31" font-weight="bold" font-size="22">From photo to assessment</text>
+    <g fill="none" stroke="#49617e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 156v18m-5-5 5 5 5-5"/>
+      <path d="M160 285v18m-5-5 5 5 5-5"/>
+      <path d="M160 414v18m-5-5 5 5 5-5"/>
+    </g>
+    <g transform="translate(10 48)">
+      <rect width="300" height="108" rx="10" fill="#edf3ff" stroke="#5478c1"/>
+      <text x="14" y="26" font-weight="bold" fill="#284f96">1. Inspect the view</text>
+      <text x="14" y="51">Scout checks image quality.</text>
+      <text x="14" y="73">Apple Vision looks for one</text>
+      <text x="14" y="95">dog and its facial features.</text>
+    </g>
+    <g transform="translate(10 177)">
+      <rect width="300" height="108" rx="10" fill="#edf3ff" stroke="#5478c1"/>
+      <text x="14" y="26" font-weight="bold" fill="#284f96">2. Rank breeds</text>
+      <text x="14" y="51">ViT scores 120 breeds.</text>
+      <text x="14" y="73">ResNet-50 must rank a dog</text>
+      <text x="14" y="95">first with a score ≥ 0.90.</text>
+    </g>
+    <g transform="translate(10 306)">
+      <rect width="300" height="108" rx="10" fill="#e7f5f2" stroke="#46847d"/>
+      <text x="14" y="26" font-weight="bold" fill="#17635a">3. Screen the scene</text>
+      <text x="14" y="51">SigLIP 2 checks for lookalikes</text>
+      <text x="14" y="73">and obstructions. RT-DETRv2</text>
+      <text x="14" y="95">looks for a second dog.</text>
+    </g>
+    <g transform="translate(10 435)">
+      <rect width="300" height="213" rx="10" fill="#1e2c50"/>
+      <text x="14" y="28" font-weight="bold" fill="#fff">What Scout can show</text>
+      <path d="M14 40H286" stroke="#7a92b7"/>
+      <text x="14" y="65" fill="#ffcfb9" font-weight="bold">No names</text>
+      <text x="14" y="87" fill="#fff">Evidence is weak or checks fail.</text>
+      <text x="14" y="114" fill="#b6d8ff" font-weight="bold">Three tentative matches</text>
+      <text x="14" y="136" fill="#fff">In ResNet-50 order.</text>
+      <text x="14" y="163" fill="#96edda" font-weight="bold">One leading match</text>
+      <text x="14" y="185" fill="#fff">Requires stronger scores and</text>
+      <text x="14" y="205" fill="#fff">agreement across views.</text>
+    </g>
+  </g>
+</svg>
